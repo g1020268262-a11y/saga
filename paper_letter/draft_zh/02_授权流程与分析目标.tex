@@ -12,12 +12,10 @@
 
 SAGA 的授权流程如图~\ref{fig:saga-authorization-workflow} 所示。设 Provider 为 $P$，接收方和发送方代理分别为 $A$ 和 $B$，两者均已完成注册与身份绑定。
 
-\begin{figure}[tb]
+\begin{figure}[!t]
     \centering
-    \resizebox{\columnwidth}{!}{%
-        \input{figures/saga_authorization_protocol.tikz}%
-    }
-    \caption{SAGA 的授权流程：ACT 的初次签发及跨连接复用。各项检查均须通过。}
+    \input{figures/saga_authorization_protocol.tikz}
+    \caption{SAGA 的初次授权与请求处理流程。各项检查均须通过。}
     \label{fig:saga-authorization-workflow}
 \end{figure}
 

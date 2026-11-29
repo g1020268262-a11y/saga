@@ -10,12 +10,10 @@
 
 Fig.~\ref{fig:saga-authorization-workflow} illustrates SAGA's authorization workflow. Let $P$ denote the Provider, $A$ the receiver, and $B$ the sender. Both agents are registered, with their identities bound to their credentials.
 
-\begin{figure}[tb]
+\begin{figure}[!t]
     \centering
-    \resizebox{\columnwidth}{!}{%
-        \input{figures/saga_authorization_protocol.tikz}%
-    }
-    \caption{Authorization workflow of SAGA, showing initial ACT issuance and reuse on a new connection. All checks must succeed.}
+    \input{figures/saga_authorization_protocol.tikz}
+    \caption{Initial authorization and request processing in SAGA. All checks must succeed.}
     \label{fig:saga-authorization-workflow}
 \end{figure}
 
