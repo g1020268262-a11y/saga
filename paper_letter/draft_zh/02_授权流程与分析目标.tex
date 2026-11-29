@@ -13,17 +13,21 @@
 SAGA 的授权流程如图~\ref{fig:saga-authorization-workflow} 所示。设 Provider 为 $P$，接收方和发送方代理分别为 $A$ 和 $B$，两者均已完成注册与身份绑定。
 
 \begin{figure}[tb]
-  \centering
-  \input{figures/saga_authorization_compact.tikz}
-  \caption{SAGA 的授权流程。}
-  \label{fig:saga-authorization-workflow}
+    \centering
+    \resizebox{\columnwidth}{!}{%
+        \input{figures/saga_authorization_protocol.tikz}%
+    }
+    \caption{SAGA 的授权流程：ACT 的初次签发及跨连接复用。各项检查均须通过。}
+    \label{fig:saga-authorization-workflow}
 \end{figure}
 
-接收方的代理接触策略（Agent Contact Policy，ACP）通过代理标识符（AID）的匹配模式及预算定义通信许可。当多条规则匹配时，应采用最匹配规则对应的预算。$A$ 将预先生成并签名的 OTK 公钥提交给 $P$，在本地保存对应私钥。$P$ 核验发送方的登记身份与 TLS 客户端证书，并根据接触策略确定其 OTK 领取额度，按发送方身份维护剩余额度~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
+接收方的代理接触策略（Agent Contact Policy，ACP）通过代理标识符（AID）的匹配模式及预算定义通信许可。当多条规则匹配时，应采用最匹配规则对应的预算。图中 $ACP_A^P$ 和 $ACP_A^A$ 分别表示 $P$ 和 $A$ 执行求值的接触策略。$q_P[A,B]$ 表示 $B$ 获取 $A$ 的 OTK 的剩余领取额度，首次发放时根据策略求值结果初始化~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
 
-$B$ 验证取得的通信材料后，与 $A$ 建立 TLS 连接并使用 OTK 申请 ACT。$A$ 消费尚未使用的 OTK，利用其对应私钥与 $B$ 的访问控制公钥（PAC）派生共享密钥，签发绑定该公钥且包含有效期与初始请求额度的 ACT。$B$ 利用自身访问控制私钥与 OTK 派生相同密钥，解密 ACT 并保存原密文及令牌元数据~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
+$P$ 保存签名后的 OTK 公钥集合 $\mathsf{Pool}_A^P$，$A$ 则维护未消费的 OTK 公钥与对应私钥之间的映射 $D_A$。发放操作从前者取出并移除 OTK，消费操作从后者取得对应私钥并删除该记录。$\operatorname{VerifyIdentity}$ 概括相应参与方执行的身份及凭证验证，OTK 签名（$\sigma_i$）由接收方所属用户的公钥验证。
 
-后续请求携带 ACT 密文，其处理受到身份绑定、有效期和剩余请求额度的约束。同一 ACT 可在不同连接中复用，新连接仍须通过接收方的身份、接触策略及 ACT 有效性检查。发送方与接收方分别维护本地请求额度，其中接收方的剩余额度由使用同一 ACT 的连接共享。ACT 请求额度独立于 $P$ 维护的 OTK 领取额度~\cite{sagaReferenceImpl2026}。
+$B$ 使用取得的 OTK 向 $A$ 申请 ACT。双方分别利用访问控制密钥与一次性密钥派生共享密钥 SDHK，其中 PAC 和 SAC 分别表示访问控制公钥与私钥，OTK 和 SOTK 分别表示一次性公钥与私钥。ACT 包含随机数（$N$）、签发时间（$T_i$）、过期时间（$T_e$）、初始请求额度 $Q_{\max}$ 及 $PAC_B$，其密文 $t$ 用于后续通信~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
+
+当 $B$ 已持有有效 ACT 时，可跳过 OTK 领取和 ACT 签发过程，在新连接中重新通过身份、接触策略及 ACT 有效性检查后复用该令牌。$q_B[t]$ 和 $q_A[t]$ 分别表示双方维护的本地剩余请求额度，其中 $q_A[t]$ 由使用同一 ACT 的连接共享。令牌的有效性检查涉及令牌存在性、有效期及相应的额度或身份绑定条件，接收方的额度检查和扣减如图中所示。ACT 请求额度独立于 $P$ 维护的 OTK 领取额度~\cite{sagaReferenceImpl2026}。
 
 \subsection{分析目标}
 \label{subsec:analysis-objectives-assumptions}

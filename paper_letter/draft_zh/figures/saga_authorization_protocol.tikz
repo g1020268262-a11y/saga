@@ -1,0 +1,83 @@
+% SAGA authorization, successful paths, abstracted from the reference implementation.
+% VerifyIdentity is role-specific; all checks must succeed. Pop removes the
+% selected signed public key. D_A maps unused OTK public keys to private keys;
+% lookup and deletion at A are performed under the OTK lock. Enc/Dec abstract
+% authenticated encryption including nonce handling. q_P defaults to the matched
+% budget on first issuance; q_A and q_B are separate local ACT counters.
+% The inset is an alternative to phases I-II for a cached, valid ACT.
+\begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{7.5}{8.1}\selectfont,
+actor/.style={draw,minimum width=29mm,minimum height=4.5mm,inner sep=0pt,font=\bfseries\fontsize{8}{9}\selectfont},
+life/.style={densely dashed,black!65,line width=.4pt},
+msg/.style={-{Latex[length=1.6mm,width=1mm]},line width=.5pt},
+lab/.style={fill=white,inner sep=.25mm},
+local/.style={fill=white,anchor=north,align=left,inner xsep=.6mm,inner ysep=.25mm},
+op/.style={local,draw,line width=.4pt,inner ysep=.45mm},
+phase/.style={anchor=west,fill=white,inner sep=.3mm,font=\bfseries\fontsize{8}{9}\selectfont}]
+\path[use as bounding box] (0,0) rectangle (160,124);
+\draw[life] (27,4.7)--(27,35.4);
+\draw[life] (80,4.7)--(80,119.5);
+\draw[life] (133,4.7)--(133,119.5);
+\node[actor] at (27,2.4){Provider $P$};
+\node[actor] at (80,2.4){Sender $B$};
+\node[actor] at (133,2.4){Receiver $A$};
+\node[local] at (27,5.4){$\mathsf{Pool}_A^P=\{(OTK_A^i,\sigma_i)\}_i$};
+\node[local] at (133,5.4){$D_A=\{OTK_A^i\mapsto SOTK_A^i\}_i$};
+\node[local] at (80,5.4){Registered agents};
+\draw[line width=.4pt] (0,10.8)--(160,10.8);
+\node[phase] at (.5,10.8){I. Contact policy and OTK issuance};
+\draw[msg] (80,16.2)--node[lab,above]{OTK request $(aid_B,aid_A)$ via mTLS} (27,16.2);
+\node[op] at (34,17.0){\begin{tabular}{@{}l@{}}
+$\operatorname{VerifyIdentity}(B)$\\
+$\operatorname{Match}(ACP_A^P,aid_B)>0,\quad q_P[A,B]>0$\\
+$(OTK_A^i,\sigma_i)\gets\operatorname{Pop}(\mathsf{Pool}_A^P)$\\
+$q_P[A,B]\gets q_P[A,B]-1$
+\end{tabular}};
+\draw[msg] (27,35.4)--node[lab,above]{Identity of $A$, signed $OTK_A^i$} (80,35.4);
+\node[local] at (80,36.3){$\operatorname{VerifyIdentity}(A)$};
+\draw[line width=.4pt] (0,41.5)--(160,41.5);
+\node[phase] at (.5,41.5){II. OTK consumption and ACT issuance};
+\draw[<->,>=Latex,line width=.5pt] (80,46.5)--node[lab,above]{Establish mTLS} (133,46.5);
+\node[local] at (80,47.5){$\operatorname{Verify}_{pk_{u_A}}(OTK_A^i,\sigma_i)$};
+\draw[msg] (80,53.5)--node[lab,above]{Identity of $B$, $OTK_A^i$} (133,53.5);
+\node[op] at (121,54.7){\begin{tabular}{@{}l@{}}
+$\operatorname{Match}(ACP_A^A,aid_B)\ge0$\\
+$\operatorname{VerifyIdentity}(B)$\\
+$SOTK_A^i\gets D_A[OTK_A^i];\quad \operatorname{Delete}(D_A[OTK_A^i])$\\
+$SDHK_A\gets\operatorname{KDF}(\operatorname{DH}(SOTK_A^i,PAC_B))$\\
+$ACT\gets(N,T_i,T_e,Q_{\max},PAC_B)$\\
+$t\gets\operatorname{Enc}_{SDHK_A}(ACT);\quad\operatorname{Store}_A(t,ACT)$
+\end{tabular}};
+\draw[msg] (133,77.5)--node[lab,above]{ACT ciphertext $t$} (80,77.5);
+\node[local] at (80,78.5){\begin{tabular}{@{}l@{}}
+$SDHK_B\gets\operatorname{KDF}(\operatorname{DH}(SAC_B,OTK_A^i))$\\
+$\operatorname{Store}_B(t,\operatorname{Dec}_{SDHK_B}(t))$
+\end{tabular}};
+\draw[line width=.4pt] (0,87)--(160,87);
+\node[phase] at (.5,87){III. ACT reuse and request processing};
+% Optional new-connection path, shown separately to avoid implying that every
+% request establishes a new connection. The same token t is echoed by A.
+\draw[densely dashed,line width=.4pt] (1,90.5) rectangle (61,119.8);
+\node[anchor=west,font=\bfseries\fontsize{7.5}{8.1}\selectfont,inner sep=.5mm] at (2,92.4){New connection: reuse valid $t$ (skip I--II)};
+\node[font=\bfseries\fontsize{7.5}{8.1}\selectfont] at (8,96.4){$B$};
+\node[font=\bfseries\fontsize{7.5}{8.1}\selectfont] at (54,96.4){$A$};
+\draw[life] (8,98)--(8,118);
+\draw[life] (54,98)--(54,118);
+\draw[<->,>=Latex,line width=.5pt] (8,101.2)--node[lab,above]{mTLS} (54,101.2);
+\draw[msg] (8,105.7)--node[lab,above]{Identity of $B$, $t$} (54,105.7);
+\node[local,anchor=north east,inner xsep=.3mm] at (59.5,106.5){\begin{tabular}{@{}l@{}}
+$\operatorname{Match}(ACP_A^A,aid_B)\ge0$\\
+$\operatorname{VerifyIdentity}(B)$\\
+$\operatorname{Valid}_A(t,PAC_B),\ q_A[t]>0$
+\end{tabular}};
+\draw[msg] (54,118)--node[lab,above]{$t$} (8,118);
+% Main request path (after initial issuance or successful reuse).
+\node[local, font=\bfseries\fontsize{7.5}{8.1}\selectfont] at (115,89){Requests after issuance or reuse};
+\node[local] at (80,93){$\operatorname{Valid}_B(t)$};
+\draw[msg] (80,99)--node[lab,above]{$(t,msg)$} (133,99);
+\node[local] at (81,100.4){$q_B[t]\gets\max(0,q_B[t]-1)$};
+\node[op] at (129,100.4){$\operatorname{Valid}_A(t,PAC_B),\quad q_A[t]>0$};
+\node[op] at (129,106){$q_A[t]\gets\max(0,q_A[t]-1)$};
+\node[local] at (129,111){$r\gets\operatorname{Process}(msg)$};
+\draw[msg] (133,118)--node[lab,above]{$(t,r)$} (80,118);
+\node[anchor=west,inner sep=.2mm] at (1,122.1){$q_A[t]$: shared by all connections using $t$; $q_B[t]$: sender-local quota.};
+\end{tikzpicture}

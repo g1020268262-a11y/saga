@@ -11,17 +11,21 @@
 Fig.~\ref{fig:saga-authorization-workflow} illustrates SAGA's authorization workflow. Let $P$ denote the Provider, $A$ the receiver, and $B$ the sender. Both agents are registered, with their identities bound to their credentials.
 
 \begin{figure}[tb]
-  \centering
-  \input{figures/saga_authorization_compact.tikz}
-  \caption{Authorization workflow of SAGA.}
-  \label{fig:saga-authorization-workflow}
+    \centering
+    \resizebox{\columnwidth}{!}{%
+        \input{figures/saga_authorization_protocol.tikz}%
+    }
+    \caption{Authorization workflow of SAGA, showing initial ACT issuance and reuse on a new connection. All checks must succeed.}
+    \label{fig:saga-authorization-workflow}
 \end{figure}
 
-The receiver's ACP (Agent Contact Policy) defines contact permission through AID (agent identifier) patterns and budgets. When multiple rules match, the most specific matching rule determines the budget. Agent $A$ uploads pre-generated, signed OTK public keys to $P$ and retains the corresponding private keys. The Provider verifies the sender's registered identity and TLS (Transport Layer Security) client certificate, determines its OTK retrieval quota from the contact policy, and maintains the remaining quota for each sender~\cite{syros2025sagaV2,sagaReferenceImpl2026}.
+The receiver's ACP (Agent Contact Policy) defines contact permission through AID (agent identifier) patterns and budgets. When multiple rules match, the most specific matching rule determines the budget. In the figure, $ACP_A^P$ and $ACP_A^A$ denote the contact policies evaluated by $P$ and $A$, respectively. The remaining OTK retrieval quota $q_P[A,B]$ is initialized from the evaluated policy budget upon the first issuance to $B$ for contacting $A$~\cite{syros2025sagaV2,sagaReferenceImpl2026}.
 
-After verifying the retrieved material, $B$ establishes a TLS connection with $A$ and uses the OTK to request an ACT. Agent $A$ consumes the unused OTK, derives a shared key from the corresponding private key and $B$'s PAC (public access control key), and issues an ACT bound to that PAC with a validity period and an initial request quota. Agent $B$ derives the same key using its private access control key and the OTK, decrypts the ACT, and retains the ciphertext and token metadata~\cite{syros2025sagaV2,sagaReferenceImpl2026}.
+The Provider maintains a pool of signed public OTKs, $\mathsf{Pool}_A^P$, whereas $A$ maintains a mapping $D_A$ from unused public OTKs to their corresponding private keys. Issuance removes an OTK from the former, while consumption retrieves the corresponding private key and removes its entry from the latter. The operation $\operatorname{VerifyIdentity}$ abstracts the identity and credential checks performed by each party. An OTK signature ($\sigma_i$) is verified using the public signing key of the receiver's owner.
 
-Subsequent requests carry the ACT ciphertext and are subject to identity binding, expiration, and remaining request quotas. An ACT can be reused across connections, with identity, local contact permission, and ACT validity checked at each new connection. The sender and receiver maintain separate local request quotas, and connections using the same ACT share the receiver's remaining quota. The ACT request quota is independent of the OTK retrieval quota maintained by $P$~\cite{sagaReferenceImpl2026}.
+Agent $B$ uses the retrieved OTK to request an ACT from $A$. Both parties derive the shared key SDHK using access control and one-time keys, where PAC and SAC denote the public and private access control keys, respectively, and OTK and SOTK denote the corresponding one-time public and private keys. An ACT contains a nonce ($N$), issuance and expiration times ($T_i$ and $T_e$), an initial request quota $Q_{\max}$, and $PAC_B$. Its ciphertext $t$ is used in subsequent communication~\cite{syros2025sagaV2,sagaReferenceImpl2026}.
+
+When $B$ already holds a valid ACT, it can bypass OTK retrieval and ACT issuance and reuse the token on a new connection after identity, contact-policy, and ACT validity checks. The remaining request quotas maintained separately by $B$ and $A$ are denoted by $q_B[t]$ and $q_A[t]$, respectively. Connections using the same ACT share $q_A[t]$. Token validation checks token presence, expiration, and the applicable quota or identity-binding conditions; the receiver's quota check and deduction are shown in the figure. The ACT request quota is independent of the OTK retrieval quota maintained by $P$~\cite{sagaReferenceImpl2026}.
 
 \subsection{Analysis Objectives}
 \label{subsec:analysis-objectives-assumptions}
