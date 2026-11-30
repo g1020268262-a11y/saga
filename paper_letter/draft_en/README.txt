@@ -1,8 +1,8 @@
 SAGA English manuscript in the complete IEICE Letter template
-Date: 2026-11-29 (native single-column V5 diagram replacement)
+Date: 2026-11-29 (authorization figure disabled; historical text-only Section 2.1 restored)
 
 Source: ../draft_zh
-Chinese source for this synchronization: 3433f4c (缩减), plus the current working-tree simplifications to the Summary and Subsection 4.3 on 2026-11-26.
+Section 2.1 restoration source (both languages): ae1a4f54837e6e8e4f08124972a5653a79f47620 (缩减-final). Only its four prose paragraphs are restored; other sections retain the current working-tree versions. No new translation or rewriting was performed.
 Main source: main.tex
 Preview: main.pdf
 Layout: bundled official IEICE Transactions v2.3 class, with the letter option.
@@ -10,8 +10,8 @@ Includes the LETTER heading, working title, author list, affiliation footnote, a
 Author and affiliation details are reused from ../main.tex.
 Working title: Formal and Empirical Analysis of SAGA's Authorization Mechanism.
 
-Current page count: 5 pages including the title block, summary, five sections, and references.
-The English body and references end in the left column of page 5. Replacing the scaled diagram with the native 80 x 178 mm V5 diagram changes the English total from 4 to 5 pages and the Chinese total from 3 to 4 pages. The Chinese body ends on page 3, with references on page 4. No prose was changed to offset the figure height.
+Current page count: 4 pages including the title block, summary, five sections, and references.
+The English body ends on page 4, right column, 94.21 mm from the page top; references begin there at 98.71 mm. The total changes from 5 to 4 pages. Chinese total pages change from 4 to 3; the body ends on page 3, right column, at 77.65 mm and references begin there at 82.21 mm. Under the four-page body threshold specified for this task, the restored English body fits; it still enters the right column of page 4 and is slightly longer than a strict 3.5-page endpoint. No other content was shortened.
 Publication identifiers, volume/issue, and publication year retain the class's default placeholders.
 No manuscript receipt or revision dates have been invented.
 
@@ -21,18 +21,20 @@ Build from the repository root in PowerShell:
 The build reuses ../ieice_template and ../references.bib.
 The summary and all five sections are translated from the current Chinese source.
 The updated ACP Tamarin analysis and the second-stage Chinese revisions are included.
-Subsection 2.1 includes the V5 diagram in figure[!t], directly inputting figures/saga_authorization_protocol.tikz without resizebox. It shows normal initial authorization and request processing; ACT reuse remains described in the unchanged Section 2.1 prose. The caption has been updated to remove the former reuse-inset claim.
-The new source figure is 80 x 178 mm with 8 pt nominal body text; it is no longer scaled to about 3.9 pt. The .tikz/.pdf/.png files retain the supplied SAGA_single_v5.zip bytes. Only the input filename is changed in the standalone .tex. The former active assets are backed up in ../draft_zh/build/single_v5_20261129/previous_zh_assets and previous_en_assets; compact and other historical figures remain unchanged. Main.tex and template settings are unchanged.
+Subsection 2.1 now contains the exact text-only paragraphs from the specified historical commit. Its authorization figure environment, caption, label, input command and in-text references are no longer present. No figure-only Pop/Store/Valid or state-mapping explanations remain in the current prose.
+All detailed, compact, wide and single-column V1-V6 figure sources, PDFs, PNGs, standalone entries, historical explanations and validation records are retained as historical designs and possible alternatives. The current Letter does not include an authorization workflow figure. No drawing asset was deleted or overwritten; figures/README.md has a current-status note above the unchanged historical V6 record.
 Subsection 3.1 follows SAGA_Letter_3.1中英文定点压缩方案.docx and displays only policy_budget_agreement; the other properties remain described in prose.
 The displayed Tamarin lemmas and TLA+ quota invariant match the current Chinese manuscript. The full Clamp, ACheck, and ADebit definitions are omitted from both versions; their behavior is described in prose.
 The complete title/author/affiliation block and the template's default typography and margins are retained.
 The current synchronization follows the Chinese simplifications to the Summary, introduction, workflow, ACT model, and results. It retains independent abbreviation expansions in the Summary and main text, along with the template typography and margins.
 The reference implementation, formal models, and historical evidence are unchanged.
 Layout refinement: raggedbottom keeps normal heading and paragraph spacing instead of stretching it to align column bottoms. The xurl package permits line breaks in long AIDs without altering their characters. Column widths, fonts, font sizes, margins, and body leading are unchanged.
-Verification (2026-11-29 V5): both standalone entries and both complete manuscripts compile without errors, undefined references, or layout warnings. All four Chinese and five English pages plus the standalone rendering were inspected; no clipping or overlaps were observed. Fig. 1 is on page 1 in Chinese and page 2 in English. The Chinese body ends on page 3, right column, 259.15 mm from the top; references start on page 4, left column, at 32.71 mm. The English body ends on page 5, left column, at 85.96 mm; references start there at 90.46 mm. Prose, Section 2.2, other sections, models, experiments, and the template are unchanged. The English body still extends beyond four pages.
-Word counts (unchanged by this layout-only update): English Subsection 2.1 has 308 text words; Sections 1-5 have 2612. These counts exclude Summary, headings, captions, mathematics, bibliography, and verbatim. The 2026-11-28 integration record is retained in the previous build folder.
+Verification (2026-11-29 text restoration): both complete manuscripts compile successfully with no LaTeX/BibTeX errors, undefined citations/references, missing glyphs, Overfull or Underfull warnings. All three Chinese and four English pages were visually inspected. The text-only workflow remains semantically complete; Section 2.2, all other sections, main.tex, templates, reference data, formal definitions, models, implementation, experiments and evidence retain their restoration-baseline bytes. Historical citation keys and bibliography numbering are preserved. Research models and experiments were not rerun.
+Word counts (TeXcount text words; excludes Summary, headings, captions, mathematics, bibliography and verbatim): English Section 2.1 changes from 246 to 318 words, and Sections 1-5 from 2550 to 2622. Chinese mixed character/word counts change from 448 to 522 in Section 2.1 and from 4427 to 4501 in Sections 1-5. The increase restores the previously approved full prose; no new wording was added.
 
 Academic language revision report: ../academic_expression_review_20261126.txt
 
 Original translation baseline hashes and structural verification (predating the above revisions):
   build/translation_20261125/translation-check.json
+
+Pre-existing workspace state: the 79 historical planning/reference-study deletions already present before restoration are preserved without restoration or further deletion. Earlier uncommitted V6 changes outside the permitted restoration paths are also preserved. No Git staging, commit, push, checkout or repository-wide rollback was performed.

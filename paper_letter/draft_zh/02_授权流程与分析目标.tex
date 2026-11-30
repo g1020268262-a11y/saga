@@ -10,22 +10,13 @@
 \subsection{授权流程}
 \label{subsec:authorization-workflow}
 
-SAGA 的授权流程如图~\ref{fig:saga-authorization-workflow} 所示。设 Provider 为 $P$，接收方和发送方代理分别为 $A$ 和 $B$，两者均已完成注册与身份绑定。
+SAGA 的通信授权包括接触策略匹配与 OTK 发放、OTK 消费与 ACT 签发以及 ACT 请求处理三个阶段。设 Provider 为 $P$，接收方和发送方代理分别为 $A$ 和 $B$，两者均已完成注册与身份绑定。
 
-\begin{figure}[!t]
-    \centering
-    \input{figures/saga_authorization_protocol.tikz}
-    \caption{SAGA 的初次授权与请求处理流程。各项检查均须通过。}
-    \label{fig:saga-authorization-workflow}
-\end{figure}
+用户为 $A$ 配置代理接触策略（Agent Contact Policy，ACP），每条规则包含代理标识符（AID）的匹配模式及对应的预算值。当多条规则匹配同一身份时，应采用最匹配的规则对应的预算~\cite{syros2025sagaV2,sagaReferenceImpl2026}。$A$ 预先生成 OTK，将签名后的公钥材料提交给 $P$，并在本地保存对应私钥。$B$ 请求通信材料时，$P$ 核验其登记身份与 TLS 客户端证书，根据接触策略确定其初始领取额度，并检查剩余额度。检查通过且 OTK 可用时，$P$ 发放一枚 OTK，扣减 $B$ 的领取额度，并将该 OTK 从可发放集合中移除。$P$ 按发送方身份维护 OTK 领取额度，$A$ 则独立维护 OTK 的消费状态。
 
-接收方的代理接触策略（Agent Contact Policy，ACP）通过代理标识符（AID）的匹配模式及预算定义通信许可。当多条规则匹配时，应采用最匹配规则对应的预算。图中 $ACP_A^P$ 和 $ACP_A^A$ 分别表示 $P$ 和 $A$ 执行求值的接触策略。$q_P[A,B]$ 表示 $B$ 获取 $A$ 的 OTK 的剩余领取额度，首次发放时根据策略求值结果初始化~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
+$B$ 验证取得的通信材料后，与 $A$ 建立 TLS 连接并提交身份材料和 OTK。$A$ 验证当前连接者的身份与本地接触许可，确认提交的 OTK 尚未消费后，将其从本地尚未消费的 OTK 集合中移除。随后，$A$ 使用对应的 OTK 私钥与 $B$ 的访问控制公钥（PAC）派生共享密钥，生成绑定该公钥、包含有效期与初始请求额度的 ACT，并保存其活动记录。ACT 经共享密钥加密后返回，$B$ 利用自身访问控制私钥与 OTK 派生相同密钥，解密并保存 ACT~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
 
-$P$ 保存签名后的 OTK 公钥集合 $\mathsf{Pool}_A^P$，$A$ 则维护未消费的 OTK 公钥与对应私钥之间的映射 $D_A$。发放操作从前者取出并移除 OTK，消费操作从后者取得对应私钥并删除该记录。$\operatorname{VerifyIdentity}$ 概括相应参与方执行的身份及凭证验证，OTK 签名（$\sigma_i$）由接收方所属用户的公钥验证。
-
-$B$ 使用取得的 OTK 向 $A$ 申请 ACT。双方分别利用访问控制密钥与一次性密钥派生共享密钥 SDHK，其中 PAC 和 SAC 分别表示访问控制公钥与私钥，OTK 和 SOTK 分别表示一次性公钥与私钥。ACT 包含随机数（$N$）、签发时间（$T_i$）、过期时间（$T_e$）、初始请求额度 $Q_{\max}$ 及 $PAC_B$，其密文 $t$ 用于后续通信~\cite{syros2025sagaV2,sagaReferenceImpl2026}。
-
-当 $B$ 已持有有效 ACT 时，可跳过 OTK 领取和 ACT 签发过程，在新连接中重新通过身份、接触策略及 ACT 有效性检查后复用该令牌。$q_B[t]$ 和 $q_A[t]$ 分别表示双方维护的本地剩余请求额度，其中 $q_A[t]$ 由使用同一 ACT 的连接共享。令牌的有效性检查涉及令牌存在性、有效期及相应的额度或身份绑定条件，接收方的额度检查和扣减如图中所示。ACT 请求额度独立于 $P$ 维护的 OTK 领取额度~\cite{sagaReferenceImpl2026}。
+后续通信中，$B$ 携带 ACT 提交请求，$A$ 核验令牌绑定的访问控制公钥、有效期及剩余请求额度，通过后扣减额度并处理请求。ACT 可在不同连接中复用，其初始请求额度由 $A$ 设置，剩余额度由 $A$ 统一维护，与 $P$ 维护的 OTK 领取额度相互独立~\cite{sagaReferenceImpl2026}。
 
 \subsection{分析目标}
 \label{subsec:analysis-objectives-assumptions}

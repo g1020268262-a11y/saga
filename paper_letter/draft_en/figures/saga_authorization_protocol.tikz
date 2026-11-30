@@ -1,58 +1,57 @@
-% Abstracted normal authorization path; based on SAGA v2 and reference implementation.
+% Normal initial authorization path; based on SAGA v2 and reference implementation.
+% q_P defaults to the matched budget if unset. Pop fails on missing entries.
+% N is freshly sampled; Store initializes local quota. See integration notes.
 \begin{tikzpicture}[x=1mm,y=-1mm,font=\fontsize{8}{9.5}\selectfont,
 actor/.style={draw,minimum width=23mm,minimum height=4.5mm,inner sep=0pt,font=\bfseries\fontsize{9}{10}\selectfont},
 life/.style={densely dashed,line width=.4pt,black!70},
 msg/.style={-{Latex[length=1.5mm,width=1mm]},line width=.5pt},
 tls/.style={{Latex[length=1.5mm]}-{Latex[length=1.5mm]},line width=.5pt},
 lab/.style={fill=white,inner sep=.25mm,font=\fontsize{8}{9.5}\selectfont},
-local/.style={fill=white,anchor=north west,align=left,inner xsep=.8mm,inner ysep=.5mm},
+local/.style={fill=white,anchor=north west,align=left,inner xsep=.8mm,inner ysep=.35mm},
 op/.style={local,draw,line width=.4pt},
 phase/.style={anchor=center,fill=white,inner sep=.3mm,font=\bfseries\fontsize{8.5}{10}\selectfont}]
-\path[use as bounding box] (0,0) rectangle (80,178);
-\draw[life] (12,5.3)--(12,176);
-\draw[life] (68,5.3)--(68,50);
+\path[use as bounding box] (0,0) rectangle (80,149);
+\draw[life] (12,5.3)--(12,147);
+\draw[life] (68,5.3)--(68,44);
 \node[actor] at (12,3){Sender $B$};
 \node[actor] at (68,3){Provider $P$};
 \draw[line width=.4pt] (0,9)--(80,9);
 \node[phase] at (40,9){I. Policy Evaluation and OTK Issuance};
-\draw[tls] (12,17)--node[lab,above]{Establish mTLS} (68,17);
-\draw[msg] (12,24)--node[lab,above]{Contact request $(aid_B,aid_A)$} (68,24);
-\node[op] (p) at (22,25.5){$\operatorname{VerifyIdentity}(B)$\\
-$b\gets\operatorname{Match}(ACP_A^P,aid_B),\ b>0$\\
-$q_P[A,B]\gets b\ \text{if unset}$\\
+\draw[tls] (12,15)--node[lab,above]{Establish mTLS} (68,15);
+\draw[msg] (12,21)--node[lab,above]{Contact request $(aid_B,aid_A)$} (68,21);
+\node[op] (p) at (22,22){$\operatorname{VerifyIdentity}(B)$\\
+$\operatorname{Match}(ACP_A^P,aid_B)>0$\\
 $q_P[A,B]>0$\\
 $(OTK_A^i,\sigma_i)\gets\operatorname{Pop}(Pool_A^P)$\\
 $q_P[A,B]\gets q_P[A,B]-1$};
-\draw[line width=.4pt] (p.east)--(68,36);
-\draw[msg] (68,50)--node[lab,above]{Identity of $A$, $(OTK_A^i,\sigma_i)$} (12,50);
-\node[op] at (1,51.1){$\operatorname{VerifyIdentity}(A)$};
-\draw[line width=.4pt] (0,58)--(80,58);
-\node[phase] at (40,58){II. OTK Use and ACT Issuance};
-\node[actor] at (68,64){Receiver $A$};
-\draw[life] (68,66.3)--(68,176);
-\draw[tls] (12,72)--node[lab,above]{Establish mTLS} (68,72);
-\node[op] at (1,73){$\operatorname{Verify}_{pk_{u_A}}(OTK_A^i,\sigma_i)$};
-\draw[msg] (12,83)--node[lab,above]{$(ID_B,\sigma_B^{Prov},OTK_A^i)$} (68,83);
-\node[op] (a) at (16,84){\textbf{A:} $\operatorname{Match}(ACP_A^A,aid_B)\ge0$\\
+\draw[line width=.4pt] (p.east)--(68,30.5);
+\draw[msg] (68,44)--node[lab,above]{Identity of $A$, $(OTK_A^i,\sigma_i)$} (12,44);
+\node[op] at (1,45){$\operatorname{VerifyIdentity}(A)$};
+\draw[line width=.4pt] (0,51)--(80,51);
+\node[phase] at (40,51){II. OTK Use and ACT Issuance};
+\node[actor] at (68,56){Receiver $A$};
+\draw[life] (68,58.3)--(68,147);
+\draw[tls] (12,64)--node[lab,above]{Establish mTLS} (68,64);
+\node[op] at (1,65){$\operatorname{Verify}_{pk_{u_A}}(OTK_A^i,\sigma_i)$};
+\draw[msg] (12,74)--node[lab,above]{$(ID_B,\sigma_B^{Prov},OTK_A^i)$} (68,74);
+\node[op] (a) at (16,75){\textbf{A:} $\operatorname{Match}(ACP_A^A,aid_B)\ge0$\\
 $\operatorname{VerifyIdentity}(B)$\\
-$OTK_A^i\in\operatorname{dom}(D_A)$\\
-$SOTK_A^i\gets D_A[OTK_A^i]$\\
-$\operatorname{Delete}(D_A[OTK_A^i])$\\
-$SDHK_A\gets\operatorname{KDF}(\operatorname{DH}(SOTK_A^i,PAC_B))$};
-\node[op] (a2) at (24,108){$N\xleftarrow{\$}\mathcal R$\\
+$SOTK_A^i\gets\operatorname{Pop}(D_A,OTK_A^i)$\\
+$SDHK_A\gets\operatorname{KDF}(\operatorname{DH}(SOTK_A^i,PAC_B))$\\
 $\tau\gets(N,T_i,T_e,Q_{\max},PAC_B)$\\
-$t\gets\operatorname{Enc}_{SDHK_A}(\tau)$; $\operatorname{Store}_A(t,\tau)$};
-\draw[line width=.4pt] (a2.east)--(68,114);
-\draw[msg] (68,126)--node[lab,above]{$t$} (12,126);
-\node[op] at (1,127){$SDHK_B\gets\operatorname{KDF}(\operatorname{DH}(SAC_B,OTK_A^i))$\\
+$t\gets\operatorname{Enc}_{SDHK_A}(\tau)$\\
+$\operatorname{Store}_A(t,\tau)$};
+
+\draw[msg] (68,105)--node[lab,above]{$t$} (12,105);
+\node[op] at (1,106){$SDHK_B\gets\operatorname{KDF}(\operatorname{DH}(SAC_B,OTK_A^i))$\\
 $\operatorname{Store}_B(t,\operatorname{Dec}_{SDHK_B}(t))$};
-\draw[line width=.4pt] (0,140)--(80,140);
-\node[phase] at (40,140){III. ACT Validation and Quota Control};
-\node[op] at (1,143){$\operatorname{Valid}_B(t)$};
-\draw[msg] (12,151)--node[lab,above]{$(t,msg)$} (68,151);
-\node[op] at (0.5,152){$q_B[t]\gets$\\$\max(0,q_B[t]-1)$};
-\node[op] at (34,152){$t\in Active_A,\ now\le T_e$\\$PAC(t)=PAC_B,\ q_A[t]>0$};
-\node[op] at (34,161){$q_A[t]\gets\max(0,q_A[t]-1)$};
-\node[op] at (43,166){$r\gets\operatorname{Process}(msg)$};
-\draw[msg] (68,176)--node[lab,above]{$(t,r)$} (12,176);
+\draw[line width=.4pt] (0,116)--(80,116);
+\node[phase] at (40,116){III. ACT Validation and Quota Control};
+\node[op] at (1,119){$\operatorname{Valid}_B(t)$};
+\draw[msg] (12,126)--node[lab,above]{$(t,msg)$} (68,126);
+\node[op] at (0.5,127){$q_B[t]\gets$\\$\max(0,q_B[t]-1)$};
+\node[op] at (34,127){$t\in Active_A,\ now\le T_e$\\$PAC(t)=PAC_B,\ q_A[t]>0$};
+\node[op] at (34,135){$q_A[t]\gets\max(0,q_A[t]-1)$};
+\node[op] at (43,140){$r\gets\operatorname{Process}(msg)$};
+\draw[msg] (68,147)--node[lab,above]{$(t,r)$} (12,147);
 \end{tikzpicture}
