@@ -5,18 +5,18 @@
 \section{Formal Modeling and Verification Setup}
 \label{sec:formal-modeling-analysis-setup}
 
-We construct separate Tamarin symbolic models of contact-policy matching and OTK issuance and use, and a TLA$^{+}$ model of ACT request quota control. We check their security properties using Tamarin and TLC (the TLA$^{+}$ model checker).
+Tamarin uses linear facts to represent ordered rule traversal, bounded quotas, and one-time key consumption alongside cryptographic operations. We use this representation to build separate symbolic models for contact-policy matching and for OTK issuance and use. When an authorized sender reuses a valid ACT across concurrent connections, quota enforcement depends on the interleaving of operations on shared state. We model this behavior in TLA$^{+}$ and use TLC to check the cumulative request admission bound.
 
 Both Tamarin models represent the binding between a sender's identity and its PAC using initial facts. Private facts carrying both endpoints' identities represent authenticated TLS communication. The models represent cryptographic operations using the DH (Diffie--Hellman) equational theory, a domain-separated hash-based KDF (key derivation function), and ideal symmetric encryption. The ACT plaintext includes the sender's PAC, modeling the binding between the token and the sender's public access control key.
 
 \subsection{Contact-Policy Matching Model}
 \label{subsec:policy-evaluation-model}
 
-A contact policy evaluates an ordered rule set against the sender's AID to determine a budget. The most specific matching rule takes precedence when several rules match~\cite{syros2025sagaV2,sagaReferenceImpl2026}. The model generator identifies matching rules, computes their scores, and encodes their order, budgets, and score comparisons in Tamarin.
+A contact policy selects a budget for the sender's AID from ordered rules, giving priority to the most specific match~\cite{syros2025sagaV2,sagaReferenceImpl2026}. The generator computes matches and specificity scores for fixed and wildcard AID components, then encodes rule order, budgets, and score comparisons.
 
-Linear facts track the current rule position, stored best score, and budget. We define two rule-selection processes: one follows the specified rule priorities, and the other follows the state-update logic of the matching function in the reference implementation. Each step uses the score comparison to select or skip the current rule and advances to the next position. The modeled Provider and receiver separately execute the process based on the implementation logic. Results from the independent policy evaluator and the matching function in the reference implementation, obtained for the same inputs, are used to check the model's expected evaluation and its evaluation under the implementation logic, respectively.
+To trace policy discrepancies through OTK issuance, ACT issuance and decryption, and request acceptance, Tamarin models both specified and implemented rule selection. Linear facts track the current position, best score, and budget as each selector traverses the rules. The modeled Provider and receiver execute the implementation selector. An independent evaluator and the reference matcher cross-check the respective outcomes on identical inputs.
 
-The model captures authorization of the first communication between two fixed agents. Following the reference implementation, the Provider requires a positive budget, whereas the receiver rejects only negative budgets~\cite{sagaReferenceImpl2026}. Budget agreement is expressed by the following Tamarin lemma:
+The model covers first contact between two fixed agents and uses nonzero rule budgets. The Provider requires a positive budget, whereas the receiver rejects only negative budgets~\cite{sagaReferenceImpl2026}. Section~\ref{subsec:otk-issuance-use} discusses this boundary in the reference implementation. The following Tamarin lemma checks budget agreement:
 
 \begingroup
 \renewcommand{\verbatimsize}{\footnotesize}
@@ -41,7 +41,7 @@ Verification covers both rule orders of a name-wildcard deny rule with a fixed U
 
 The model includes Provider $P$, receiver $A$, and senders $B,C$. Initially, $A$ holds two OTKs, and $B$ and $C$ each have an OTK retrieval quota of one, without replenishment. Linear facts represent the Provider's per-sender retrieval quotas, available OTKs, and the receiver's unconsumed OTKs. Issuing an OTK uses the sender's retrieval credit and removes the key from the Provider's available set; issuing an ACT consumes the corresponding OTK at the receiver. Persistent facts record OTK public keys held by each sender.
 
-The threat model permits $B$ to forward an OTK public key to $C$ after retrieving it. We consider executions in which $C$, after exhausting its OTK retrieval quota, uses the forwarded key to request an ACT with its own registered identity, PAC, and private key. Each OTK can be forwarded at most once in the model. In the baseline configuration, both the Provider and receiver authorize $B,C$ to communicate. In the controls, either OTK forwarding is disabled or both the Provider and receiver deny access to $C$.
+The threat model permits $B$ to forward a retrieved OTK public key once. In the baseline, both parties authorize $B$ and $C$, each with one retrieval credit. The controls disable forwarding or explicitly deny $C$ at both authorization checks. The model represents denial as a policy outcome and covers no zero-budget configuration. Forwarding lets $C$ obtain an ACT bound to its own PAC without relying on $B$ to relay subsequent requests.
 
 The model checks the original per-sender OTK issuance limit, together with the requirement that each OTK be issued and consumed at most once. Beyond these original constraints, it checks whether an OTK was issued to the sender that successfully uses it. With each sender's retrieval quota set to $1$, it also checks whether that sender successfully uses at most one distinct OTK. Successful use requires ACT issuance by the receiver, decryption by the sender, and acceptance by the receiver of the first application request using that ACT. The following Tamarin lemma expresses the identity requirement:
 

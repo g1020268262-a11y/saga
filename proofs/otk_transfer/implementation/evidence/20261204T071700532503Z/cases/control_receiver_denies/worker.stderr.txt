@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "D:\Users\10202\Desktop\saga\saga\agent.py", line 954, in handle_i_agent_connection
+    raise Exception(f"Access control failed: {i_aid} is not allowed to contact this agent.")
+Exception: Access control failed: senderc@example.com:agent is not allowed to contact this agent.

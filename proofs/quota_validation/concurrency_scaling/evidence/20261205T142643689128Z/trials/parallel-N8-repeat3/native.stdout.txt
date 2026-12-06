@@ -1,0 +1,295 @@
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [ACCESS] No valid received token found. For initiator@example.com:agent. Generating new one.
+22:26:46 [ACCESS] Derived SDHK: [REDACTED]
+22:26:46 [ACCESS] Generated token: [REDACTED]
+22:26:46 [OVERHEAD] agent:token_recv: 0.0
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [AGENT] Starting conversation with initiator@example.com:agent.
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.0
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [ACCESS] Remaining token quota: 49
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 48
+22:26:46 [AGENT] Received: 'request-1'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 47
+22:26:46 [AGENT] Received: 'request-2'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 46
+22:26:46 [AGENT] Received: 'request-3'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 45
+22:26:46 [AGENT] Received: 'request-4'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 44
+22:26:46 [AGENT] Received: 'request-5'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 43
+22:26:46 [AGENT] Received: 'request-6'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 42
+22:26:46 [AGENT] Received: 'request-7'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 41
+22:26:46 [AGENT] Received: 'request-8'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 40
+22:26:46 [AGENT] Received: 'request-9'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 39
+22:26:46 [AGENT] Received: 'request-10'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 38
+22:26:46 [AGENT] Received: 'request-11'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 37
+22:26:46 [AGENT] Received: 'request-12'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 36
+22:26:46 [AGENT] Received: 'request-13'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 35
+22:26:46 [AGENT] Received: 'request-14'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 34
+22:26:46 [AGENT] Received: 'request-15'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 33
+22:26:46 [AGENT] Received: 'request-16'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 32
+22:26:46 [AGENT] Received: 'request-17'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 31
+22:26:46 [AGENT] Received: 'request-18'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 30
+22:26:46 [AGENT] Received: 'request-19'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 29
+22:26:46 [AGENT] Received: 'request-20'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 28
+22:26:46 [AGENT] Received: 'request-21'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 27
+22:26:46 [AGENT] Received: 'request-22'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 26
+22:26:46 [AGENT] Received: 'request-23'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 25
+22:26:46 [AGENT] Received: 'request-24'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 24
+22:26:46 [AGENT] Received: 'request-25'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 23
+22:26:46 [AGENT] Received: 'request-26'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 22
+22:26:46 [AGENT] Received: 'request-27'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 21
+22:26:46 [AGENT] Received: 'request-28'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 20
+22:26:46 [AGENT] Received: 'request-29'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 19
+22:26:46 [AGENT] Received: 'request-30'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 18
+22:26:46 [AGENT] Received: 'request-31'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 17
+22:26:46 [AGENT] Received: 'request-32'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 16
+22:26:46 [AGENT] Received: 'request-33'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 15
+22:26:46 [AGENT] Received: 'request-34'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 14
+22:26:46 [AGENT] Received: 'request-35'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 13
+22:26:46 [AGENT] Received: 'request-36'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 12
+22:26:46 [AGENT] Received: 'request-37'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 11
+22:26:46 [AGENT] Received: 'request-38'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 10
+22:26:46 [AGENT] Received: 'request-39'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 9
+22:26:46 [AGENT] Received: 'request-40'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 8
+22:26:46 [AGENT] Received: 'request-41'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 7
+22:26:46 [AGENT] Received: 'request-42'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 6
+22:26:46 [AGENT] Received: 'request-43'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 5
+22:26:46 [AGENT] Received: 'request-44'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 4
+22:26:46 [AGENT] Received: 'request-45'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 3
+22:26:46 [AGENT] Received: 'request-46'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 2
+22:26:46 [AGENT] Received: 'request-47'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ACCESS] Remaining token quota: 1
+22:26:46 [AGENT] Received: 'request-48'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.0
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [NETWORK] Incoming connection from ('127.0.0.1', 23456).
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's stamp from the Provider.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's user certificate.
+22:26:46 [CRYPTO] Verifying initiator@example.com:agent's signature.
+22:26:46 [OVERHEAD] agent:communication_proto_recv: 0.0
+22:26:46 [ACCESS] Valid token found. Will accept conversation.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.
+22:26:46 [ACCESS] Remaining token quota: 0
+22:26:46 [AGENT] Received: 'request-0'
+22:26:46 [AGENT] Sent: 'continue'
+22:26:46 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+22:26:46 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+22:26:46 [OVERHEAD] agent:communication_conv_recv: 0.015625
+22:26:46 [OVERHEAD] agent:llm_backend_recv: 0.0
+22:26:46 [NETWORK] Attempting to close connection.
+22:26:46 [NETWORK] Connection succesfully closed.

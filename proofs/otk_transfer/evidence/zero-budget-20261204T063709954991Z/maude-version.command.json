@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/maude",
+    "--version"
+  ],
+  "cwd": "/mnt/d/Users/10202/Desktop/saga",
+  "exit_code": 0,
+  "timeout": false,
+  "launch_error": null,
+  "elapsed_seconds": 0.087,
+  "warning_detected": false
+}

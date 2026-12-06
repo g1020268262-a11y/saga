@@ -1,0 +1,10 @@
+[model/scenario_A_budget1] parse and prove
+[model/scenario_A_budget1] 13 verdicts
+[model/scenario_B_budget0] parse and prove
+[model/scenario_B_budget0] 16 verdicts
+[model/control_no_forward] parse and prove
+[model/control_no_forward] 16 verdicts
+[model/control_receiver_denies] parse and prove
+[model/control_receiver_denies] 16 verdicts
+[model/control_ACT_quota0] parse and prove
+[model/control_ACT_quota0] 18 verdicts

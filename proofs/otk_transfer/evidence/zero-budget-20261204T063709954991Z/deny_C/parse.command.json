@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "-DDENY_C",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--parse-only",
+    "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/evidence/zero-budget-20261204T063709954991Z/inputs/proofs/otk_transfer/saga_otk_transfer.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "cwd": "/mnt/d/Users/10202/Desktop/saga",
+  "exit_code": 0,
+  "timeout": false,
+  "launch_error": null,
+  "elapsed_seconds": 0.146,
+  "warning_detected": false
+}

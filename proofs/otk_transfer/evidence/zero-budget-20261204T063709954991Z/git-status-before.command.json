@@ -1,0 +1,13 @@
+{
+  "command": [
+    "git",
+    "status",
+    "--short"
+  ],
+  "cwd": "/mnt/d/Users/10202/Desktop/saga",
+  "exit_code": 0,
+  "timeout": false,
+  "launch_error": null,
+  "elapsed_seconds": 13.794,
+  "warning_detected": false
+}

@@ -1,0 +1,48 @@
+{
+  "N": 2,
+  "repeat": 1,
+  "mode": "parallel",
+  "initial_quota": 50,
+  "analytical_candidate_if_all_parallel_requests_execute": 51,
+  "worker_errors": [],
+  "integrity_problems": [],
+  "workers": [
+    {
+      "index": 1,
+      "sent_response_count": 2,
+      "application_responses": 1,
+      "thread": "connection-1",
+      "alive": false
+    },
+    {
+      "index": 2,
+      "sent_response_count": 2,
+      "application_responses": 1,
+      "thread": "connection-2",
+      "alive": false
+    }
+  ],
+  "ACT_sha256": "91d316646bf968169f4ec2be9009ea33da34bfee16a2991367a17685ee1daa55",
+  "decrypted_initial_quota": 50,
+  "ACT_initial_record_matches_decryption": true,
+  "serial_prefix": {
+    "requests_submitted": 49,
+    "backend_calls": 49,
+    "remaining": 1,
+    "application_responses": 49
+  },
+  "native_lines": {
+    "before_debit_lock": 604,
+    "before_debit_assignment": 605,
+    "after_debit_assignment": 606
+  },
+  "barrier_broken": false,
+  "total_backend_calls": 51,
+  "tail_backend_calls": 2,
+  "final_remaining_quota": 0,
+  "total_application_responses": 51,
+  "successful_check_arrivals": 2,
+  "observed_backend_excess_over_initial_quota": 1,
+  "native_stderr_empty": true,
+  "schedule_and_evidence_complete": true
+}

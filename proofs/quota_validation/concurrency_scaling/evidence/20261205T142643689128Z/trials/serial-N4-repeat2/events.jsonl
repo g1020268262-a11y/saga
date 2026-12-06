@@ -1,0 +1,16 @@
+{"seq": 1, "stage": "ACT_issued", "thread": "MainThread", "thread_id": 28140, "quota": 50, "decryption_matches_A": true}
+{"seq": 2, "stage": "serial_prefix_complete", "thread": "MainThread", "thread_id": 28140, "requests_submitted": 49, "backend_calls": 49, "remaining": 1, "application_responses": 49}
+{"seq": 3, "stage": "native_validity_check_return", "thread": "connection-1", "thread_id": 34252, "valid": true, "remaining": 1}
+{"seq": 4, "stage": "native_validity_check_return", "thread": "connection-1", "thread_id": 34252, "valid": true, "remaining": 1}
+{"seq": 5, "stage": "after_successful_check_before_debit_lock", "thread": "connection-1", "thread_id": 34252, "remaining": 1}
+{"seq": 6, "stage": "before_native_debit", "thread": "connection-1", "thread_id": 34252, "remaining": 1}
+{"seq": 7, "stage": "after_native_debit", "thread": "connection-1", "thread_id": 34252, "remaining": 0}
+{"seq": 8, "stage": "native_backend_call_entered", "thread": "connection-1", "thread_id": 34252}
+{"seq": 9, "stage": "native_backend_call_returned", "thread": "connection-1", "thread_id": 34252, "total": 50}
+{"seq": 10, "stage": "connection_returned", "thread": "connection-1", "thread_id": 34252, "index": 1, "application_responses": 1}
+{"seq": 11, "stage": "native_validity_check_return", "thread": "connection-2", "thread_id": 15960, "valid": false, "remaining": 0}
+{"seq": 12, "stage": "connection_returned", "thread": "connection-2", "thread_id": 15960, "index": 2, "application_responses": 0}
+{"seq": 13, "stage": "native_validity_check_return", "thread": "connection-3", "thread_id": 17564, "valid": false, "remaining": 0}
+{"seq": 14, "stage": "connection_returned", "thread": "connection-3", "thread_id": 17564, "index": 3, "application_responses": 0}
+{"seq": 15, "stage": "native_validity_check_return", "thread": "connection-4", "thread_id": 19732, "valid": false, "remaining": 0}
+{"seq": 16, "stage": "connection_returned", "thread": "connection-4", "thread_id": 19732, "index": 4, "application_responses": 0}

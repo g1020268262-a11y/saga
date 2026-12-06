@@ -1,5 +1,11 @@
-SAGA English manuscript in the complete IEICE Letter template
-Date: 2026-11-29 (authorization figure disabled; historical text-only Section 2.1 restored)
+SAGA English manuscript in the IEICE Transactions D Letter template
+Date: 2026-12-03 (target journal switched to Information and Systems / ISS)
+
+Target journal: IEICE Transactions on Information and Systems (Section D / ISS).
+Both current manuscript entries use the shared official IEICE class with the letter option and field D. The English running header is INF. & SYST.; the Chinese draft retains its existing plain page style. No manuscript text or template layout parameters were changed for this switch.
+For ordinary D Letter initial submission, the complete manuscript, including references, must fit within four pages. The historical body-only threshold mentioned in the restoration record below is not the D submission criterion.
+
+Authorization-figure removal and text-only Section 2.1 restoration record (2026-11-29):
 
 Source: ../draft_zh
 Section 2.1 restoration source (both languages): ae1a4f54837e6e8e4f08124972a5653a79f47620 (缩减-final). Only its four prose paragraphs are restored; other sections retain the current working-tree versions. No new translation or rewriting was performed.

@@ -1,0 +1,293 @@
+{
+  "source": "traces.json",
+  "source_sha256": "31c3f81a51afd4d17693ebf285106c073e71050a409567ba68f40636a9a28446",
+  "lemma": "zero_budget_C_first_request_without_issue",
+  "graph_label": "trace_Saga_OTK_Transfer_SL2-AS0-CL0-A1-C1-NB_zero_budget_C_first_request_without_issue-Sender_Requests_Access-Initialize_C_Policy-Initialize_C_Quota-Sender_Requests_Access-Setup-Setup-Setup-Setup_case_1-Sender_Receives_OTK-Sender_Receives_OTK-B_Forwards_OTK_To_C-Setup-Sender_Requests_Token-Setup-Initialize_C_Policy-Setup-Sender_Requests_Token-Receiver_Issues_Token-Sender_Sends_Application_Request-Setup-Receiver_Issues_Token",
+  "checks": {
+    "no_ProviderIssue_to_C_in_native_witness": true,
+    "exactly_one_ProviderIssue_to_B": true,
+    "B_issued_key_matches_C_accepted_key": true,
+    "exactly_one_B_to_C_forward_of_matching_key": true,
+    "C_receives_that_forwarded_key": true,
+    "ACT_issuance_matches_C_key_token_and_PAC": true,
+    "C_decryption_matches_key_token_and_PAC": true,
+    "single_C_acceptance_in_native_witness_hence_no_earlier_C_acceptance": true,
+    "native_dependencies_order_issue_forward_receive_ACT_decrypt_accept": true
+  },
+  "accepted_binding": {
+    "receiver": "'A'",
+    "sender": "'C'",
+    "OTK": "exp('g',~otk1)",
+    "ACT": "~token",
+    "PAC": "exp('g',~csk)"
+  },
+  "provider_issue_counts": {
+    "'B'": 1
+  },
+  "observed_Provider_rejections_to_C": [
+    {
+      "node": "#deny",
+      "name": "ProviderRejectExhausted",
+      "terms": [
+        "'A'",
+        "'C'"
+      ],
+      "show": "ProviderRejectExhausted( 'A', 'C' )"
+    }
+  ],
+  "nodes_one_topological_order": [
+    {
+      "node": "#vr.1",
+      "rule": "Setup",
+      "actions": [
+        "Setup( )",
+        "LongTermKey( 'B', ~bsk )",
+        "LongTermKey( 'C', ~csk )"
+      ]
+    },
+    {
+      "node": "#vr",
+      "rule": "Sender_Requests_Access",
+      "actions": [
+        "AccessRequested( 'A', 'C', ~request )"
+      ]
+    },
+    {
+      "node": "#vr.2",
+      "rule": "Initialize_C_Policy",
+      "actions": []
+    },
+    {
+      "node": "#vr.4",
+      "rule": "Sender_Requests_Access",
+      "actions": [
+        "AccessRequested( 'A', 'B', ~request.1 )"
+      ]
+    },
+    {
+      "node": "#deny",
+      "rule": "Provider_Rejects_Exhausted_Request",
+      "actions": [
+        "ProviderRejectExhausted( 'A', 'C' )"
+      ]
+    },
+    {
+      "node": "#ib",
+      "rule": "Provider_Issues_OTK",
+      "actions": [
+        "ProviderIssue( 'A', 'B', 'g'^~otk1 )",
+        "ProviderQuotaExhausted( 'A', 'B' )"
+      ]
+    },
+    {
+      "node": "#vr.5",
+      "rule": "Sender_Receives_OTK",
+      "actions": [
+        "OTKReceived( 'A', 'B', 'g'^~otk1 )"
+      ]
+    },
+    {
+      "node": "#f",
+      "rule": "B_Forwards_OTK_To_C",
+      "actions": [
+        "ForwardOTK( 'A', 'B', 'C', 'g'^~otk1 )"
+      ]
+    },
+    {
+      "node": "#r",
+      "rule": "C_Receives_Forwarded_OTK",
+      "actions": [
+        "ForwardReceived( 'A', 'B', 'C', 'g'^~otk1 )"
+      ]
+    },
+    {
+      "node": "#vr.6",
+      "rule": "Sender_Requests_Token",
+      "actions": [
+        "TokenRequested( 'A', 'C', 'g'^~otk1, ~sid )"
+      ]
+    },
+    {
+      "node": "#ti",
+      "rule": "Receiver_Issues_Token",
+      "actions": [
+        "ReceiverTokenIssued( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+      ]
+    },
+    {
+      "node": "#dec",
+      "rule": "Sender_Decrypts_Token",
+      "actions": [
+        "ClientDecryptedToken( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+      ]
+    },
+    {
+      "node": "#vr.7",
+      "rule": "Sender_Sends_Application_Request",
+      "actions": [
+        "ClientSendsRequest( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+      ]
+    },
+    {
+      "node": "#accepted",
+      "rule": "Receiver_Accepts_Application_Request",
+      "actions": [
+        "RequestAccepted( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+      ]
+    }
+  ],
+  "native_edges": [
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#dec:c0",
+      "jgeTarget": "#vr.7:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#f:c0",
+      "jgeTarget": "#r:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#ib:c1",
+      "jgeTarget": "#vr.5:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#r:c0",
+      "jgeTarget": "#vr.6:p1"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#ti:c0",
+      "jgeTarget": "#dec:p1"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#ti:c1",
+      "jgeTarget": "#accepted:p2"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr:c0",
+      "jgeTarget": "#deny:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c0",
+      "jgeTarget": "#vr.4:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c0",
+      "jgeTarget": "#vr.5:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c1",
+      "jgeTarget": "#r:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c1",
+      "jgeTarget": "#vr:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c1",
+      "jgeTarget": "#vr.6:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c2",
+      "jgeTarget": "#ib:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c3",
+      "jgeTarget": "#accepted:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c3",
+      "jgeTarget": "#ti:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c4",
+      "jgeTarget": "#ib:p2"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.1:c6",
+      "jgeTarget": "#vr.2:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.1:c7",
+      "jgeTarget": "#ib:p3"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.1:c8",
+      "jgeTarget": "#deny:p2"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.1:c9",
+      "jgeTarget": "#ib:p4"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.1:c11",
+      "jgeTarget": "#ti:p3"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.2:c0",
+      "jgeTarget": "#deny:p1"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.2:c1",
+      "jgeTarget": "#ti:p2"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.4:c0",
+      "jgeTarget": "#ib:p0"
+    },
+    {
+      "jgeRelation": "PersistentFact",
+      "jgeSource": "#vr.5:c0",
+      "jgeTarget": "#f:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.5:c1",
+      "jgeTarget": "#f:p1"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.6:c0",
+      "jgeTarget": "#ti:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.6:c1",
+      "jgeTarget": "#dec:p0"
+    },
+    {
+      "jgeRelation": "ProtoFact",
+      "jgeSource": "#vr.7:c0",
+      "jgeTarget": "#accepted:p0"
+    },
+    {
+      "jgeRelation": "LessAtoms",
+      "jgeSource": "#deny",
+      "jgeTarget": "#f"
+    }
+  ],
+  "ordering_note": "One topological order of the native partial schedule; not a unique total schedule.",
+  "absence_note": "Absence checks concern this native witness; the separate all-traces zero_budget_C_never_issued lemma checks the configuration-wide issuance claim."
+}

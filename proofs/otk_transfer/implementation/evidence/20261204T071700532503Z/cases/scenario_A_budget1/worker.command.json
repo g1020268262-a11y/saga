@@ -1,0 +1,19 @@
+{
+  "command": [
+    "D:\\Users\\10202\\Desktop\\saga\\proofs\\consumer_validation\\.runtime\\venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\Users\\10202\\Desktop\\saga\\proofs\\otk_transfer\\implementation\\run_experiment.py",
+    "--worker",
+    "scenario_A_budget1",
+    "--uri",
+    "mongodb://127.0.0.1:50060",
+    "--runtime",
+    "D:\\Users\\10202\\Desktop\\saga\\proofs\\otk_transfer\\implementation\\.runtime\\scenario_A_budget1-f9xnvsrz",
+    "--case-output",
+    "D:\\Users\\10202\\Desktop\\saga\\proofs\\otk_transfer\\implementation\\evidence\\20261204T071700532503Z\\cases\\scenario_A_budget1"
+  ],
+  "cwd": "D:\\Users\\10202\\Desktop\\saga",
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 2.312
+}

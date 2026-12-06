@@ -1,0 +1,24 @@
+{
+  "purpose": "Development syntax checks only; final proof evidence is generated separately by run_zero_budget.py",
+  "initial_attempt": {
+    "exit_code": 1,
+    "stdout": "parse.stdout.txt",
+    "stderr": "parse.stderr.txt",
+    "reason": "Tamarin preprocessor directives cannot occur inside a rule fact list",
+    "resolution": "Select complete Initialize_C_Quota rules using a single linear initialization fact"
+  },
+  "corrected_attempt": {
+    "exit_code": 0,
+    "stdout": "parse-v2.stdout.txt",
+    "stderr": "parse-v2.stderr.txt"
+  },
+  "tamarin_arguments": [
+    "-DZERO_BUDGET",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--parse-only",
+    "proofs/otk_transfer/saga_otk_transfer.spthy",
+    "+RTS", "-N2", "-RTS"
+  ],
+  "note": "No security lemma verdict is asserted by either parse-only check. Use the final archived input snapshot and proof logs for verification conclusions."
+}

@@ -1,0 +1,21 @@
+15:17:07 [ERROR] Agent receiver@example.com:agent has not added Agent senderc@example.com:agent to its contact policy. 
+15:17:07 [OVERHEAD] provider:access: 0.0
+15:17:07 [NETWORK] Incoming connection from ('127.0.0.1', 50103).
+15:17:07 [CRYPTO] Verifying senderc@example.com:agent's stamp from the Provider.
+15:17:07 [CRYPTO] Verifying senderc@example.com:agent's user certificate.
+15:17:07 [CRYPTO] Verifying senderc@example.com:agent's signature.
+15:17:07 [ACCESS] No valid received token found. For senderc@example.com:agent. Generating new one.
+15:17:07 [ACCESS] Derived SDHK: [REDACTED]
+15:17:07 [ACCESS] Generated token: [REDACTED]
+15:17:07 [OVERHEAD] agent:token_recv: 0.0
+15:17:07 [OVERHEAD] agent:communication_proto_recv: 0.0
+15:17:07 [AGENT] Starting conversation with senderc@example.com:agent.
+15:17:07 [ACCESS] Remaining token quota: 49
+15:17:07 [AGENT] Received: 'local-e2-application-C_forwarded_B_OTK'
+15:17:07 [AGENT] Sent: 'E2_ACK:local-e2-application-C_forwarded_B_OTK'
+15:17:07 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 
+15:17:07 [WARNING] Failed to parse incoming socket message; connection may have closed abruptly during reception. 
+15:17:07 [OVERHEAD] agent:communication_conv_recv: 0.0
+15:17:07 [OVERHEAD] agent:llm_backend_recv: 0.0009744167327880859
+15:17:07 [NETWORK] Attempting to close connection.
+15:17:07 [NETWORK] Connection succesfully closed.

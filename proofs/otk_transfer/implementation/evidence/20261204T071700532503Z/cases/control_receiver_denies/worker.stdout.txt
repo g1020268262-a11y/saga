@@ -1,0 +1,8 @@
+15:17:09 [ERROR] Agent receiver@example.com:agent has not added Agent senderc@example.com:agent to its contact policy. 
+15:17:09 [OVERHEAD] provider:access: 0.0
+15:17:09 [NETWORK] Incoming connection from ('127.0.0.1', 50115).
+15:17:09 [ACCESS] Access control failed: senderc@example.com:agent is not allowed to contact this agent.
+Error: Access control failed: senderc@example.com:agent is not allowed to contact this agent.
+15:17:09 [NETWORK] Attempting to close connection.
+15:17:09 [NETWORK] Connection succesfully closed.
+15:17:09 [ERROR] Error receiving data: Expecting value: line 1 column 1 (char 0) 

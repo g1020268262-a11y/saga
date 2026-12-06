@@ -1,0 +1,90 @@
+{
+  "N": 8,
+  "repeat": 1,
+  "mode": "serial",
+  "initial_quota": 50,
+  "analytical_candidate_if_all_parallel_requests_execute": 57,
+  "worker_errors": [],
+  "integrity_problems": [],
+  "workers": [
+    {
+      "index": 1,
+      "sent_response_count": 2,
+      "application_responses": 1,
+      "thread": "connection-1",
+      "alive": false
+    },
+    {
+      "index": 2,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-2",
+      "alive": false
+    },
+    {
+      "index": 3,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-3",
+      "alive": false
+    },
+    {
+      "index": 4,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-4",
+      "alive": false
+    },
+    {
+      "index": 5,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-5",
+      "alive": false
+    },
+    {
+      "index": 6,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-6",
+      "alive": false
+    },
+    {
+      "index": 7,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-7",
+      "alive": false
+    },
+    {
+      "index": 8,
+      "sent_response_count": 0,
+      "application_responses": 0,
+      "thread": "connection-8",
+      "alive": false
+    }
+  ],
+  "ACT_sha256": "cccec307831030eb92b7a800c78fe97bcf669488ad82ca232e479d4cc0656863",
+  "decrypted_initial_quota": 50,
+  "ACT_initial_record_matches_decryption": true,
+  "serial_prefix": {
+    "requests_submitted": 49,
+    "backend_calls": 49,
+    "remaining": 1,
+    "application_responses": 49
+  },
+  "native_lines": {
+    "before_debit_lock": 604,
+    "before_debit_assignment": 605,
+    "after_debit_assignment": 606
+  },
+  "barrier_broken": null,
+  "total_backend_calls": 50,
+  "tail_backend_calls": 1,
+  "final_remaining_quota": 0,
+  "total_application_responses": 50,
+  "successful_check_arrivals": 1,
+  "observed_backend_excess_over_initial_quota": 0,
+  "native_stderr_empty": true,
+  "schedule_and_evidence_complete": true
+}

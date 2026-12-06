@@ -1,0 +1,178 @@
+{
+  "created_utc": "20261204T063709954991Z",
+  "repository_head": "d3b8346f9d4fc0ac9eb6c539e006eb1308732763",
+  "cases": [
+    "zero_budget",
+    "zero_budget_no_forwarding",
+    "zero_budget_deny_C",
+    "forwarding",
+    "no_forwarding",
+    "deny_C"
+  ],
+  "model_scope": "A/B/C; two OTKs; ideal mTLS; C issuance credit 0 in ZERO_BUDGET, B credit 1; explicit OTK forwarding only",
+  "model_sha256": "18b4b9090ceb124aa2efefc44ee91348ad3872a1eaa7e5f5aa774b8d87d3eb23",
+  "runner_sha256": "f3122328da8d1d96376ebb26844903a25c3498b570653fe21c1e30d7fe77ae5a",
+  "source_sha256": {
+    "saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+    "saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+    "saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+    "saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+    "saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23"
+  },
+  "input_hashes": {
+    "proofs/otk_transfer/saga_otk_transfer.spthy": {
+      "live_sha256": "18b4b9090ceb124aa2efefc44ee91348ad3872a1eaa7e5f5aa774b8d87d3eb23",
+      "snapshot_sha256": "18b4b9090ceb124aa2efefc44ee91348ad3872a1eaa7e5f5aa774b8d87d3eb23"
+    },
+    "proofs/otk_transfer/run_zero_budget.py": {
+      "live_sha256": "f3122328da8d1d96376ebb26844903a25c3498b570653fe21c1e30d7fe77ae5a",
+      "snapshot_sha256": "f3122328da8d1d96376ebb26844903a25c3498b570653fe21c1e30d7fe77ae5a"
+    },
+    "saga/provider/provider.py": {
+      "live_sha256": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+      "snapshot_sha256": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e"
+    },
+    "saga/agent.py": {
+      "live_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+      "snapshot_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5"
+    },
+    "saga/common/crypto.py": {
+      "live_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+      "snapshot_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b"
+    },
+    "saga/common/contact_policy.py": {
+      "live_sha256": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+      "snapshot_sha256": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97"
+    },
+    "saga/config.py": {
+      "live_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+      "snapshot_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23"
+    }
+  },
+  "tools": {
+    "tamarin": {
+      "path": "/home/linuxbrew/.linuxbrew/Cellar/tamarin-prover/1.12.0/bin/tamarin-prover",
+      "sha256": "feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419"
+    },
+    "maude": {
+      "path": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+      "sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb"
+    }
+  },
+  "tool_version_commands": {
+    "tamarin": {
+      "command": [
+        "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+        "--version",
+        "+RTS",
+        "-N2",
+        "-RTS"
+      ],
+      "cwd": "/mnt/d/Users/10202/Desktop/saga",
+      "exit_code": 0,
+      "timeout": false,
+      "launch_error": null,
+      "elapsed_seconds": 0.202,
+      "warning_detected": false
+    },
+    "maude": {
+      "command": [
+        "/home/linuxbrew/.linuxbrew/bin/maude",
+        "--version"
+      ],
+      "cwd": "/mnt/d/Users/10202/Desktop/saga",
+      "exit_code": 0,
+      "timeout": false,
+      "launch_error": null,
+      "elapsed_seconds": 0.087,
+      "warning_detected": false
+    }
+  },
+  "inputs_changed_during_run": [],
+  "tool_executables_changed_during_run": [],
+  "artifacts": {
+    "REPORT.zh-CN.md": "b365a72edf335ac4092a4d78c00707d38f4bd3a6b1f154b3e9c036910567b474",
+    "deny_C/parse.command.json": "58ec75fddecac7239f987de37f5c2e98c8f2d0391ce2bd95f00ab4a27b293080",
+    "deny_C/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "deny_C/parse.stdout.txt": "c3f7c49ad401d45dde6a4456fe9037ea16e3abba81bf5ce8eefe1ddb1cfb1d5f",
+    "deny_C/proof.spthy": "cfb1a4bcb0442c58257bf0f4b7e3a95a2f429bff6e377c04ea75695baa1a225e",
+    "deny_C/results.json": "e8902cfcfabd6ee3fdf08c0b35757d1a9d6c2f3409f6aa9a65b67b5bee5add91",
+    "deny_C/traces.dot": "7149e6fbb93847c8cac15ac9e70d66a1f7bf6a37f0ac1cb8330f84b78b038b82",
+    "deny_C/traces.json": "f21f1c0fe4d2865f9de9f29163664fd09a4229e100e779aecc6923658cccade3",
+    "deny_C/verify.command.json": "a189ca21a4448b2604a20f071e454eefc2ec4adb37b56fc9c7f4eabb9fd22c32",
+    "deny_C/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "deny_C/verify.stdout.txt": "3a5ca161468c9ab69d0485f5a26259b7ab9cfd0f092fb03b9ea85f0eb100d27a",
+    "forwarding/parse.command.json": "cbf773ddf63bcead404962e76ba4b6bcdc7c25be68c5d9bbf34e578173e13102",
+    "forwarding/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "forwarding/parse.stdout.txt": "f58f019e0c851906b4d6e17b76b4a661f07b13d29ebb5ab274bec3c789d2decc",
+    "forwarding/proof.spthy": "82744699c68a409a55bc67ddaf24da67777d86b95cc59d134219e48dc85a46a8",
+    "forwarding/results.json": "d6668e1925340f010807cad185b9ccd7411b9a9260abc38c57125eadda17656c",
+    "forwarding/traces.dot": "c9fdfdf2edfa3bd4623b736f0c06450cc8054bd7309d42cf461ae398fc978583",
+    "forwarding/traces.json": "5b8e28d8a5b9f62c2c44986f235c2eda09df4700337667c46b6cff510471e338",
+    "forwarding/verify.command.json": "67dc10073058c8bcfced8690e4f131ba5f3255c304db75e0417b3a04933f2724",
+    "forwarding/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "forwarding/verify.stdout.txt": "690dd8d17f2e464a8a331c381f990b7621d65108d3cfa4772c365f0a2d4026d1",
+    "git-head.command.json": "5aef6ec8ad482ac40c4642e17f19dede88fe06aa8c5105370515d6da4e7528f0",
+    "git-head.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git-head.stdout.txt": "fed643ff898cf4cb96188ba21889f6999a5f187bf69a2fcd63609db2331fdcb2",
+    "git-status-before.command.json": "a630c87a7a667a9a922327acf6687a8a0e40fa8fd84bb5cfa3eca0594616ce62",
+    "git-status-before.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git-status-before.stdout.txt": "44f3df1075f338b288c24614c248eeb592a983c0c70de51e8a218fe5d566e25e",
+    "inputs/proofs/otk_transfer/run_zero_budget.py": "f3122328da8d1d96376ebb26844903a25c3498b570653fe21c1e30d7fe77ae5a",
+    "inputs/proofs/otk_transfer/saga_otk_transfer.spthy": "18b4b9090ceb124aa2efefc44ee91348ad3872a1eaa7e5f5aa774b8d87d3eb23",
+    "inputs/saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+    "inputs/saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+    "inputs/saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+    "inputs/saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+    "inputs/saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+    "maude-version.command.json": "46656b48e30e0b91db68ed3562c016d9e981680862346357afb63913f6f53ce7",
+    "maude-version.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maude-version.stdout.txt": "eb41f86c3d67299b46490cde10158a521148fdc03641aa14a93fa2797becd78c",
+    "no_forwarding/parse.command.json": "ca4cb5b99717f79293d276c31ae93fe8d918e7f9914539ac2f3e95918b0a0e9f",
+    "no_forwarding/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "no_forwarding/parse.stdout.txt": "9d9af3fcbfdaed17703cc5dc2eac6494cb97d179dee97fee4a97f1f7ddd5d71f",
+    "no_forwarding/proof.spthy": "2386a868cdbbee2123354b009aec7ea7baa140dc71d3b78c3e5c956f7c7660e2",
+    "no_forwarding/results.json": "00c9c2bbd46fd5453a336c05b9151aba7706cf65eff00574cad13b6e2ffa6028",
+    "no_forwarding/traces.dot": "ea073501835f64c5fbb7e8bc3853f117d6420fed905eb4e25b017e0f6cf08fbd",
+    "no_forwarding/traces.json": "eea3fb4ab909dbf3ddc06a8ddf16f5155407c093a0dcaea175d3042beff58ab5",
+    "no_forwarding/verify.command.json": "aade6efdab842154ebd34365e38bd1a09f58289f654fee61b47ea4b75dd12505",
+    "no_forwarding/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "no_forwarding/verify.stdout.txt": "6e7ab436a9a87a2169dde2e183575934a27b1d3c2829274a690df0cea0acf4dc",
+    "summary.json": "18180a9d801ce6bf22f4d6556a872ac1d803c2734348c5d7343f7bcf70ae7baa",
+    "tamarin-version.command.json": "5bab120f2b92a71f38b42fef61ec7a46bcbbc36b27a98c008ab60dc5926d8df4",
+    "tamarin-version.stderr.txt": "4e856bdda95ff243a080b71fb24088436156f1d6d575746d60607657e3ba2290",
+    "tamarin-version.stdout.txt": "7aa557e0db5dcb9094e33308fbb0253bcde6178eb5e0b2a75a788c5ef38539db",
+    "zero_budget/parse.command.json": "5fd2b0b82f3122b6a5c16697420484ac91b579b98cdc3c125c4452b173990cb2",
+    "zero_budget/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "zero_budget/parse.stdout.txt": "a3e246de45f05b1999c4e78c4d6d85f3089ff87370a502e2f282879012b4df80",
+    "zero_budget/proof.spthy": "8f35833d0d8590c39d7936408cb8a8716f6dcf14bf8a5194b5755565bb77a120",
+    "zero_budget/results.json": "4981d952fd13762d83be005006d85a5b659b44e72a821fa2e722f1bffcf593ae",
+    "zero_budget/traces.dot": "9ef7f27a93b6fd67ad9ae247e772b67a20dea6a33995157c510d968e77c7cdcb",
+    "zero_budget/traces.json": "31c3f81a51afd4d17693ebf285106c073e71050a409567ba68f40636a9a28446",
+    "zero_budget/verify.command.json": "8a43af997cbe6d5733db31ed9a9177dfed8e79278c7afd02989553753d78ff73",
+    "zero_budget/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "zero_budget/verify.stdout.txt": "cfb7ecbf016b5b68019f10dab4686169bb6f43e711c7bf21e6aa9fe98bbed49e",
+    "zero_budget/witness.json": "e9b7eef528da3a6a04bbc996ab8f2eaa2481c3fca365dc1c7e44b5eb239d83c8",
+    "zero_budget/witness.zh-CN.md": "1847d44ee7581a4655b259983f130fb4e0a143f3ae595f1056bcea58ab13cefd",
+    "zero_budget_deny_C/parse.command.json": "07c46135b323bda89e91523af99fb0bfbb0fe106e1e6a5d52e09995e7b9eeeae",
+    "zero_budget_deny_C/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "zero_budget_deny_C/parse.stdout.txt": "7847015c71dc59b86feb17e93fa1119f29a8fdf054bfaba6948b7fb5bb369329",
+    "zero_budget_deny_C/proof.spthy": "be6847a54f1e715b3f48b329d6e7ede52b2643cfe666a0336eb9abe983ba371e",
+    "zero_budget_deny_C/results.json": "f874700465befa573cac0530de72c1760acc6c4f1be9de86843209740e1f5d14",
+    "zero_budget_deny_C/traces.dot": "7149e6fbb93847c8cac15ac9e70d66a1f7bf6a37f0ac1cb8330f84b78b038b82",
+    "zero_budget_deny_C/traces.json": "f21f1c0fe4d2865f9de9f29163664fd09a4229e100e779aecc6923658cccade3",
+    "zero_budget_deny_C/verify.command.json": "4a3fb2cab50b8fa563bc8206d1ea26ae5ea79ad8dfd64001fca63eb57e54f2b0",
+    "zero_budget_deny_C/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "zero_budget_deny_C/verify.stdout.txt": "7ec76e51f98600a44c8d64d0360a92dc2614a93cd294f3b2134be2eb1b73113a",
+    "zero_budget_no_forwarding/parse.command.json": "d847740e39162e8397bf27fca0787be388de94b318562cb0349e85100f39aad0",
+    "zero_budget_no_forwarding/parse.stderr.txt": "51e00fc06756945712b91fead45d77c6576c52367a029b98e059ce81d0cdf556",
+    "zero_budget_no_forwarding/parse.stdout.txt": "b71b5801b1d27a2f0e8c6f1126c22d61288810fc4968ad5d87d672f7cf74c41a",
+    "zero_budget_no_forwarding/proof.spthy": "82d4331e0e0c1b3d2137b3975d803dcf4c1274c46c60fed545ce3350e0cfd63c",
+    "zero_budget_no_forwarding/results.json": "87dca3cc50a62cb446250815ab9ca0e58a87354220e3f8fddf9b3a89fca0a2e2",
+    "zero_budget_no_forwarding/traces.dot": "7149e6fbb93847c8cac15ac9e70d66a1f7bf6a37f0ac1cb8330f84b78b038b82",
+    "zero_budget_no_forwarding/traces.json": "f21f1c0fe4d2865f9de9f29163664fd09a4229e100e779aecc6923658cccade3",
+    "zero_budget_no_forwarding/verify.command.json": "b6c0707c3fab42afde40e561bf6b20285e990a5fa4a4710d7b70e7bd9b73ea85",
+    "zero_budget_no_forwarding/verify.stderr.txt": "b9b07b663aa127a7aaa51f888801bf25f3ef2f5ce43cbe06d01c6b988960f260",
+    "zero_budget_no_forwarding/verify.stdout.txt": "35252a08f3b755a67b14cbc754eb60b2210ad51e5b542766afedd4d4094dd063"
+  }
+}

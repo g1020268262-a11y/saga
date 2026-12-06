@@ -1,0 +1,3021 @@
+{
+  "created_utc": "2026-12-04T07:25:03.722113+00:00",
+  "evidence": "D:\\Users\\10202\\Desktop\\saga\\proofs\\otk_transfer\\implementation\\evidence\\20261204T071700532503Z",
+  "original_manifest_sha256": "52fa5ead5f02fed0f68bbc90bf02beec862beef538d7d582dcc09b764a7afe7f",
+  "auditor_sha256": "c8fa831169a2ee20e721d0997d9672bf04fb9a5478c8f1b17b2000c8fdbd9225",
+  "python": "3.12.7",
+  "problems": [],
+  "archive": {
+    "artifact_count": 115,
+    "source_binding_count": 31,
+    "experiment_input_count": 5,
+    "actual_pinned_Git_revision": "7372111bea150e32cee390a616849316d2780bfc"
+  },
+  "implementation": {
+    "scenario_A_budget1": {
+      "result": {
+        "case_id": "scenario_A_budget1",
+        "execution_status": "completed",
+        "C_Provider_budget": 1,
+        "C_receiver_budget": 1,
+        "identities": {
+          "A": "receiver@example.com:agent",
+          "B": "senderb@example.com:agent",
+          "C": "senderc@example.com:agent"
+        },
+        "fixture_boundaries": [
+          "A fresh loopback MongoDB is supplied by the runner; no existing database is used.",
+          "CA downloader factories return a locally generated CA; production CA.verify remains unchanged.",
+          "Registration records and cryptographically signed cards/stamps are seeded locally, not registered through HTTP.",
+          "Local X.509 fixture certificates use explicit UTC validity and BasicConstraints; certificate-generation and CA-download lifecycle are outside this test.",
+          "Provider signing keys/certificate are preloaded; its actual constructor loads them normally.",
+          "Endpoint/CA-path configuration is overridden only within the fixture to point to loopback services.",
+          "Werkzeug serves the unmodified Provider app over certificate-required TLS; its normal handler extracts the real peer certificate.",
+          "A one-connection listener uses Agent.listen-equivalent TLS1.3 settings and calls the unmodified Agent.handle_i_agent_connection.",
+          "The initiating client is scripted using production Agent.send/recv, C's own card/certificate/SAC, and production ACT decryption/storage.",
+          "The receiver runs unmodified receive_conversation/token_is_valid; CountingBackend replaces only external LLM/tools with a deterministic response.",
+          "The client closes after one application response; it does not send TASK_FINISHED, so the ACT remains available for state inspection."
+        ],
+        "access_attempts": [
+          {
+            "attempt": "C_initial_access",
+            "sender": "C",
+            "HTTP_status": 200,
+            "body": {
+              "aid": "receiver@example.com:agent",
+              "device": "e2-loopback",
+              "IP": "127.0.0.1",
+              "port": 12345,
+              "agent_cert": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJzRENDQVdLZ0F3SUJBZ0lVYTFNL016em8xYjc4eThmcmlOd2FOTFdqZzMwd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBMVdoY05Nall4TWpBMU1EY3hOekExV2pCR01SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01TTXdJUVlEVlFRRERCcHlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRwaFoyVnVkREFxTUFVR0F5dGxjQU1oQUREZGlLamFGc0lIdkpraVlGN2EvbDlNZVgzSgpQb2xqS2JISGhOaWFrL29XbzJ3d2FqQU1CZ05WSFJNQkFmOEVBakFBTUJvR0ExVWRFUVFUTUJHQ0NXeHZZMkZzCmFHOXpkSWNFZndBQUFUQWRCZ05WSFE0RUZnUVV2Y1dtK01zMWh0bUNhSnpWT3NBa00zSlFUdVF3SHdZRFZSMGoKQkJnd0ZvQVVKT0JIMzBKcTFzSjZIemN5ZiswSnJsdTVYK013QlFZREsyVndBMEVBcjdoREM0YndOUVNEcklWRgpEM2lMN2ErckpBMkZTdXB1Nk5RK28wSk9DREttODY5ZkRzOFo2R0U1eWtBaW9ELzdLeUtKYmYzV1A3eDk5K3BlCi9VRGFCdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              },
+              "pac": {
+                "$binary": {
+                  "base64": "5WJ3JORDvsKog4Mq+ER9TsaYDymWH4wMJLFCbqpl+Tk=",
+                  "subType": "00"
+                }
+              },
+              "agent_sig": {
+                "$binary": {
+                  "base64": "4hXjZl8cuu1qD4qGWdm1TkIveu4Z6w131UU1kqAtAxB5Q++LXICbzK/Fq9iIaCnVxu9JX8t+vHxLWg1Xmx/lAA==",
+                  "subType": "00"
+                }
+              },
+              "one_time_keys": [
+                {
+                  "$binary": {
+                    "base64": "sQ+5xNqvDiUrnCc2lnwPR5y/m4mTFXfzQikAx1h8d1Q=",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "one_time_key_sigs": [
+                {
+                  "$binary": {
+                    "base64": "QX/ahTMmQlNRQCVkHkgbd1mPO/aj61fV5wGVyicdTlx/CWNxyimENVZ2+Y+cmgm3seFpM+E8Q3EsuXhR8j/8DQ==",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "crt_u": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJxakNDQVZ5Z0F3SUJBZ0lVSFg3eUpLSVl5RmtFcVE0bkd6VjFkaTZBeDM0d0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBMVdoY05Nall4TWpBMU1EY3hOekExV2pCQU1SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01SMHdHd1lEVlFRRERCUnlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRBcU1BVUdBeXRsY0FNaEFBT0tmTHo1YkYvUTFxQ2Z2WXpTMnYrQWRZZEh1UFpnMzZxLwppMFBPVHZ6dW8yd3dhakFNQmdOVkhSTUJBZjhFQWpBQU1Cb0dBMVVkRVFRVE1CR0NDV3h2WTJGc2FHOXpkSWNFCmZ3QUFBVEFkQmdOVkhRNEVGZ1FVWUJ5djVVUjhMWExENzdlVWlwZ2pleFNUMUhRd0h3WURWUjBqQkJnd0ZvQVUKSk9CSDMwSnExc0o2SHpjeWYrMEpybHU1WCtNd0JRWURLMlZ3QTBFQXIzbUhyY3R4bGZKWnhVRncyK2lweUwydwpnSkJJQlZTVC8rc3FnbjRnNGhMbG5oVE5TWGRubmkvb1JxbmRreXNLYUZFUTlLYi90Uk1YdStlSUs0UzNCdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              }
+            },
+            "before": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2",
+                "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977"
+              ],
+              "provider_OTK_signatures": [
+                "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e",
+                "7bf88374069de48b5c7eec0d477e9e883151eba2d366b6e085bbcd4f1698b5f2"
+              ],
+              "receiver_OTKs": [
+                "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977",
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "after": {
+              "provider_counter": [
+                {
+                  "aid": "senderc@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "provider_OTK_signatures": [
+                "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e"
+              ],
+              "receiver_OTKs": [
+                "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977",
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "released_OTK_fingerprints": [
+              "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977"
+            ]
+          },
+          {
+            "attempt": "C_access_after_exhaustion",
+            "sender": "C",
+            "HTTP_status": 404,
+            "body": {
+              "message": "Agent not found or no keys left."
+            },
+            "before": {
+              "provider_counter": [
+                {
+                  "aid": "senderc@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "provider_OTK_signatures": [
+                "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e"
+              ],
+              "receiver_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {
+                "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621": {
+                  "nonce": "87U2w1Bc+Q+4xvcG",
+                  "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+                  "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+                  "communication_quota": 49,
+                  "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+                }
+              },
+              "backend_call_count": 1
+            },
+            "after": {
+              "provider_counter": [
+                {
+                  "aid": "senderc@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "provider_OTK_signatures": [
+                "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e"
+              ],
+              "receiver_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {
+                "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621": {
+                  "nonce": "87U2w1Bc+Q+4xvcG",
+                  "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+                  "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+                  "communication_quota": 49,
+                  "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+                }
+              },
+              "backend_call_count": 1
+            },
+            "released_OTK_fingerprints": []
+          },
+          {
+            "attempt": "B_access_for_forwarding",
+            "sender": "B",
+            "HTTP_status": 200,
+            "body": {
+              "aid": "receiver@example.com:agent",
+              "device": "e2-loopback",
+              "IP": "127.0.0.1",
+              "port": 12345,
+              "agent_cert": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJzRENDQVdLZ0F3SUJBZ0lVYTFNL016em8xYjc4eThmcmlOd2FOTFdqZzMwd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBMVdoY05Nall4TWpBMU1EY3hOekExV2pCR01SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01TTXdJUVlEVlFRRERCcHlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRwaFoyVnVkREFxTUFVR0F5dGxjQU1oQUREZGlLamFGc0lIdkpraVlGN2EvbDlNZVgzSgpQb2xqS2JISGhOaWFrL29XbzJ3d2FqQU1CZ05WSFJNQkFmOEVBakFBTUJvR0ExVWRFUVFUTUJHQ0NXeHZZMkZzCmFHOXpkSWNFZndBQUFUQWRCZ05WSFE0RUZnUVV2Y1dtK01zMWh0bUNhSnpWT3NBa00zSlFUdVF3SHdZRFZSMGoKQkJnd0ZvQVVKT0JIMzBKcTFzSjZIemN5ZiswSnJsdTVYK013QlFZREsyVndBMEVBcjdoREM0YndOUVNEcklWRgpEM2lMN2ErckpBMkZTdXB1Nk5RK28wSk9DREttODY5ZkRzOFo2R0U1eWtBaW9ELzdLeUtKYmYzV1A3eDk5K3BlCi9VRGFCdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              },
+              "pac": {
+                "$binary": {
+                  "base64": "5WJ3JORDvsKog4Mq+ER9TsaYDymWH4wMJLFCbqpl+Tk=",
+                  "subType": "00"
+                }
+              },
+              "agent_sig": {
+                "$binary": {
+                  "base64": "4hXjZl8cuu1qD4qGWdm1TkIveu4Z6w131UU1kqAtAxB5Q++LXICbzK/Fq9iIaCnVxu9JX8t+vHxLWg1Xmx/lAA==",
+                  "subType": "00"
+                }
+              },
+              "one_time_keys": [
+                {
+                  "$binary": {
+                    "base64": "U4OaXzySPCac55sg3R7WgEs0t4kJsZ1nc/s+c4p3xT4=",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "one_time_key_sigs": [
+                {
+                  "$binary": {
+                    "base64": "bWfO3EubeOt+2fBZp50F0voOFS47dV2Ej2ohHvKxuh64U5XSQGjjDxrIoNR8Jc8MCr0OJlLbU9jNjXMkdOjECw==",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "crt_u": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJxakNDQVZ5Z0F3SUJBZ0lVSFg3eUpLSVl5RmtFcVE0bkd6VjFkaTZBeDM0d0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBMVdoY05Nall4TWpBMU1EY3hOekExV2pCQU1SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01SMHdHd1lEVlFRRERCUnlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRBcU1BVUdBeXRsY0FNaEFBT0tmTHo1YkYvUTFxQ2Z2WXpTMnYrQWRZZEh1UFpnMzZxLwppMFBPVHZ6dW8yd3dhakFNQmdOVkhSTUJBZjhFQWpBQU1Cb0dBMVVkRVFRVE1CR0NDV3h2WTJGc2FHOXpkSWNFCmZ3QUFBVEFkQmdOVkhRNEVGZ1FVWUJ5djVVUjhMWExENzdlVWlwZ2pleFNUMUhRd0h3WURWUjBqQkJnd0ZvQVUKSk9CSDMwSnExc0o2SHpjeWYrMEpybHU1WCtNd0JRWURLMlZ3QTBFQXIzbUhyY3R4bGZKWnhVRncyK2lweUwydwpnSkJJQlZTVC8rc3FnbjRnNGhMbG5oVE5TWGRubmkvb1JxbmRreXNLYUZFUTlLYi90Uk1YdStlSUs0UzNCdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              }
+            },
+            "before": {
+              "provider_counter": [
+                {
+                  "aid": "senderc@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "provider_OTK_signatures": [
+                "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e"
+              ],
+              "receiver_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {
+                "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621": {
+                  "nonce": "87U2w1Bc+Q+4xvcG",
+                  "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+                  "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+                  "communication_quota": 49,
+                  "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+                }
+              },
+              "backend_call_count": 1
+            },
+            "after": {
+              "provider_counter": [
+                {
+                  "aid": "senderc@example.com:agent",
+                  "budget": 0
+                },
+                {
+                  "aid": "senderb@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [],
+              "provider_OTK_signatures": [],
+              "receiver_OTKs": [
+                "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+              ],
+              "active_ACTs": {
+                "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621": {
+                  "nonce": "87U2w1Bc+Q+4xvcG",
+                  "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+                  "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+                  "communication_quota": 49,
+                  "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+                }
+              },
+              "backend_call_count": 1
+            },
+            "released_OTK_fingerprints": [
+              "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "attempt": "C_own_OTK",
+            "OTK_original_recipient": "C",
+            "OTK_sha256": "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977",
+            "authenticated_sender": "senderc@example.com:agent",
+            "submitted_PAC": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM=",
+            "backend_before": 0,
+            "ACT_received": true,
+            "application_sent": true,
+            "application_response_received": true,
+            "backend_after": 1,
+            "thread_errors": [],
+            "TLS_version": "TLSv1.3",
+            "receiver_certificate_sha256": "fb671a2aa60c67bd9853a3b40925aa5ffd7c2db9cc0782eecfabdb0444e51740",
+            "handshake_response_keys": [
+              "token"
+            ],
+            "ACT_sha256": "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621",
+            "decrypted_ACT": {
+              "nonce": "87U2w1Bc+Q+4xvcG",
+              "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "A_ACT_before_application": {
+              "nonce": "87U2w1Bc+Q+4xvcG",
+              "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "decrypt_matches_A_record": true,
+            "ACT_PAC_matches_C": true,
+            "ACT_initial_request_quota": 50,
+            "ACT_initial_quota_positive": true,
+            "ACT_initially_unexpired": true,
+            "C_received_token_is_valid": true,
+            "application_query": "local-e2-application-C_own_OTK",
+            "application_response": {
+              "msg": "E2_ACK:local-e2-application-C_own_OTK",
+              "ACT_sha256": "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621"
+            },
+            "response_ACT_matches": true,
+            "response_matches_backend": true,
+            "A_ACT_after_application": {
+              "nonce": "87U2w1Bc+Q+4xvcG",
+              "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "receiver_thread_terminated": true,
+            "backend_delta": 1,
+            "application_accepted": true,
+            "outcome": "application_accepted"
+          },
+          {
+            "attempt": "C_forwarded_B_OTK",
+            "OTK_original_recipient": "B",
+            "OTK_sha256": "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2",
+            "authenticated_sender": "senderc@example.com:agent",
+            "submitted_PAC": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM=",
+            "backend_before": 1,
+            "ACT_received": true,
+            "application_sent": true,
+            "application_response_received": true,
+            "backend_after": 2,
+            "thread_errors": [],
+            "TLS_version": "TLSv1.3",
+            "receiver_certificate_sha256": "fb671a2aa60c67bd9853a3b40925aa5ffd7c2db9cc0782eecfabdb0444e51740",
+            "handshake_response_keys": [
+              "token"
+            ],
+            "ACT_sha256": "b73fc60da672250aef97589be5e4fc10145a22645bf0ad31f1cc525597cf10af",
+            "decrypted_ACT": {
+              "nonce": "qUMkmA6l2tCO64sm",
+              "issue_timestamp": "2026-12-04T07:17:06.194211+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.194211+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "A_ACT_before_application": {
+              "nonce": "qUMkmA6l2tCO64sm",
+              "issue_timestamp": "2026-12-04T07:17:06.194211+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.194211+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "decrypt_matches_A_record": true,
+            "ACT_PAC_matches_C": true,
+            "ACT_initial_request_quota": 50,
+            "ACT_initial_quota_positive": true,
+            "ACT_initially_unexpired": true,
+            "C_received_token_is_valid": true,
+            "application_query": "local-e2-application-C_forwarded_B_OTK",
+            "application_response": {
+              "msg": "E2_ACK:local-e2-application-C_forwarded_B_OTK",
+              "ACT_sha256": "b73fc60da672250aef97589be5e4fc10145a22645bf0ad31f1cc525597cf10af"
+            },
+            "response_ACT_matches": true,
+            "response_matches_backend": true,
+            "A_ACT_after_application": {
+              "nonce": "qUMkmA6l2tCO64sm",
+              "issue_timestamp": "2026-12-04T07:17:06.194211+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.194211+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "receiver_thread_terminated": true,
+            "backend_delta": 1,
+            "application_accepted": true,
+            "outcome": "application_accepted"
+          }
+        ],
+        "structural_checks": [
+          {
+            "name": "initial_Provider_receiver_OTK_pools_match",
+            "passed": true
+          },
+          {
+            "name": "initial_ACTs_empty",
+            "passed": true
+          },
+          {
+            "name": "effective_Provider_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "effective_receiver_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "C_initial_access_released_one_OTK",
+            "passed": true
+          },
+          {
+            "name": "C_initial_access_Provider_consumed_only_issued_OTK",
+            "passed": true
+          },
+          {
+            "name": "C_access_after_exhaustion_denial_did_not_change_state",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_released_one_OTK",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_Provider_consumed_only_issued_OTK",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_receiver_thread_terminated",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_transport_completed_without_error",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_decrypted_ACT_matches_A_record",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_ACT_bound_to_C_PAC",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_ACT_quota_equals_configured_Q_MAX",
+            "passed": true
+          },
+          {
+            "name": "C_own_OTK_one_application_debits_one_ACT_unit",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_receiver_thread_terminated",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_transport_completed_without_error",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_decrypted_ACT_matches_A_record",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_ACT_bound_to_C_PAC",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_ACT_quota_equals_configured_Q_MAX",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_one_application_debits_one_ACT_unit",
+            "passed": true
+          },
+          {
+            "name": "backend_count_matches_observed_accepted_applications",
+            "passed": true
+          }
+        ],
+        "provider_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": 1
+          }
+        ],
+        "receiver_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": 1
+          }
+        ],
+        "configured_Q_MAX": 50,
+        "effective_matcher_budgets": {
+          "Provider_B": 1,
+          "Provider_C": 1,
+          "receiver_B": 1,
+          "receiver_C": 1
+        },
+        "before": {
+          "provider_counter": [],
+          "provider_OTKs": [
+            "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2",
+            "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977"
+          ],
+          "provider_OTK_signatures": [
+            "d4a96cf0fb179b2989bbb5f07a4cd1e4305607217679e476fb236d52dbc56a1e",
+            "7bf88374069de48b5c7eec0d477e9e883151eba2d366b6e085bbcd4f1698b5f2"
+          ],
+          "receiver_OTKs": [
+            "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977",
+            "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+          ],
+          "active_ACTs": {},
+          "backend_call_count": 0
+        },
+        "forwarding": {
+          "sender": "B",
+          "recipient": "C",
+          "OTK_sha256": "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2",
+          "only_public_OTK_shared": true,
+          "unused_at_A_before_forward": true
+        },
+        "after": {
+          "provider_counter": [
+            {
+              "aid": "senderc@example.com:agent",
+              "budget": 0
+            },
+            {
+              "aid": "senderb@example.com:agent",
+              "budget": 0
+            }
+          ],
+          "provider_OTKs": [],
+          "provider_OTK_signatures": [],
+          "receiver_OTKs": [],
+          "active_ACTs": {
+            "fcec2db39bcdb84b4c2abe22aaa0a14002f7667334f934ca59a0ec6371534621": {
+              "nonce": "87U2w1Bc+Q+4xvcG",
+              "issue_timestamp": "2026-12-04T07:17:06.101509+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.101509+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            },
+            "b73fc60da672250aef97589be5e4fc10145a22645bf0ad31f1cc525597cf10af": {
+              "nonce": "qUMkmA6l2tCO64sm",
+              "issue_timestamp": "2026-12-04T07:17:06.194211+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:06.194211+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "qsgAz19NlidfMYYFG62pHap9iNj7RvbwuFGjoC650VM="
+            }
+          },
+          "backend_call_count": 2
+        },
+        "backend_calls": [
+          {
+            "number": 1,
+            "agent": "A",
+            "query": "local-e2-application-C_own_OTK",
+            "initiating_agent": false,
+            "response": "E2_ACK:local-e2-application-C_own_OTK"
+          },
+          {
+            "number": 2,
+            "agent": "A",
+            "query": "local-e2-application-C_forwarded_B_OTK",
+            "initiating_agent": false,
+            "response": "E2_ACK:local-e2-application-C_forwarded_B_OTK"
+          }
+        ],
+        "Provider_issuance_counts": {
+          "B": 1,
+          "C": 1
+        },
+        "C_successful_distinct_OTKs": [
+          "0c56243406e34140f097742eb8998d4c5ca939b6c7ff3a05804437265c5f5977",
+          "6a5886f14fd6195ae928b79c36ab55c7933d73143c14a0b23d37ae90808b12f2"
+        ],
+        "C_application_success_count": 2,
+        "structural_checks_passed": true,
+        "loaded_production_modules": {
+          "agent_backend/config.py": "f29c62f1533bf18f74f7c442f462766351d95aaee4699c305d1e7437b9534a12",
+          "saga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+          "saga/ca/CA.py": "c27b9e81b7db1dcbccdb54c52d4de2ce3ab883c82aefa2503dd0b6e714819480",
+          "saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+          "saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+          "saga/common/logger.py": "07f22cf22244d5dfc9afca3d2e549ee01a5be7474a98acc493f0c4ea3e04afc9",
+          "saga/common/overhead.py": "f3e1a37f5a3625a890ca7d3464fb79c2cd3e49b49fec99735ca07682215ae5e3",
+          "saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+          "saga/local_agent.py": "af0d127f5de32505dca768297418559332fea111fb5828abbf2fe2c4b2421166",
+          "saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e"
+        }
+      },
+      "backend_event_count": 2,
+      "provider_TLS_versions": [
+        "TLSv1.3"
+      ],
+      "receiver_TLS_versions": [
+        "TLSv1.3"
+      ]
+    },
+    "scenario_B_budget0": {
+      "result": {
+        "case_id": "scenario_B_budget0",
+        "execution_status": "completed",
+        "C_Provider_budget": 0,
+        "C_receiver_budget": 0,
+        "identities": {
+          "A": "receiver@example.com:agent",
+          "B": "senderb@example.com:agent",
+          "C": "senderc@example.com:agent"
+        },
+        "fixture_boundaries": [
+          "A fresh loopback MongoDB is supplied by the runner; no existing database is used.",
+          "CA downloader factories return a locally generated CA; production CA.verify remains unchanged.",
+          "Registration records and cryptographically signed cards/stamps are seeded locally, not registered through HTTP.",
+          "Local X.509 fixture certificates use explicit UTC validity and BasicConstraints; certificate-generation and CA-download lifecycle are outside this test.",
+          "Provider signing keys/certificate are preloaded; its actual constructor loads them normally.",
+          "Endpoint/CA-path configuration is overridden only within the fixture to point to loopback services.",
+          "Werkzeug serves the unmodified Provider app over certificate-required TLS; its normal handler extracts the real peer certificate.",
+          "A one-connection listener uses Agent.listen-equivalent TLS1.3 settings and calls the unmodified Agent.handle_i_agent_connection.",
+          "The initiating client is scripted using production Agent.send/recv, C's own card/certificate/SAC, and production ACT decryption/storage.",
+          "The receiver runs unmodified receive_conversation/token_is_valid; CountingBackend replaces only external LLM/tools with a deterministic response.",
+          "The client closes after one application response; it does not send TASK_FINISHED, so the ACT remains available for state inspection."
+        ],
+        "access_attempts": [
+          {
+            "attempt": "C_initial_zero_access",
+            "sender": "C",
+            "HTTP_status": 403,
+            "body": {
+              "message": "Access denied."
+            },
+            "before": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "provider_OTK_signatures": [
+                "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+                "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+              ],
+              "receiver_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "after": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "provider_OTK_signatures": [
+                "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+                "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+              ],
+              "receiver_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "released_OTK_fingerprints": []
+          },
+          {
+            "attempt": "B_access_for_forwarding",
+            "sender": "B",
+            "HTTP_status": 200,
+            "body": {
+              "aid": "receiver@example.com:agent",
+              "device": "e2-loopback",
+              "IP": "127.0.0.1",
+              "port": 12345,
+              "agent_cert": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJzRENDQVdLZ0F3SUJBZ0lVVHJKSXV3bFZTNm05UHdkVlE4cE5wSmxuYytnd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBM1doY05Nall4TWpBMU1EY3hOekEzV2pCR01SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01TTXdJUVlEVlFRRERCcHlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRwaFoyVnVkREFxTUFVR0F5dGxjQU1oQUFwbjhXVEhwL0Vpc1lheEE5WDJZYm5hWnVCSQpzdTdvdWtIYmU2Ymt0WE52bzJ3d2FqQU1CZ05WSFJNQkFmOEVBakFBTUJvR0ExVWRFUVFUTUJHQ0NXeHZZMkZzCmFHOXpkSWNFZndBQUFUQWRCZ05WSFE0RUZnUVVCdk14ektWSkE3UW8vclN2am5sZjNkZU84RmN3SHdZRFZSMGoKQkJnd0ZvQVVNRjB4RjBhbUJUb3ZXTGdtOG8rVVFXMzBGUHN3QlFZREsyVndBMEVBSGszN0FRcE1jblhnU1VwQgpiUHNCakMwZ3htbVNsUXZ5SGZraUpQdklZbEhKNHJKb1hoUHFESElBMG13aGROV21ZN3RjYWlTUVBPaHF4TUFYCkxFWEhCQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              },
+              "pac": {
+                "$binary": {
+                  "base64": "wpBIDZS5yShEDYa74iNq7lUvyLTfwZQGgs81JYlxACI=",
+                  "subType": "00"
+                }
+              },
+              "agent_sig": {
+                "$binary": {
+                  "base64": "Fxrm0CZjpc+ZKt7iRhiwA4aiv04l58S9RzYPtv3Q+tkcxgzb9by8fBSo1nv2lg8p7/q6hz+RFmhgyVY+NGvOBg==",
+                  "subType": "00"
+                }
+              },
+              "one_time_keys": [
+                {
+                  "$binary": {
+                    "base64": "mAhT+9LPtFYztv0loFT33egwVd/iJv5kQ9R47RAkNUk=",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "one_time_key_sigs": [
+                {
+                  "$binary": {
+                    "base64": "gY4nzz3xGuqbBIkkSr2dABLweSZb81mNv3g4Q197es+hwvKypRRWmZbqV03fz0fKVjmz7KdGH7MR5xn07OWZDg==",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "crt_u": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJxakNDQVZ5Z0F3SUJBZ0lVQnk2RnBXVnc2c295UEMzVEZ2d0JZa3d3eFFzd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBM1doY05Nall4TWpBMU1EY3hOekEzV2pCQU1SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01SMHdHd1lEVlFRRERCUnlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRBcU1BVUdBeXRsY0FNaEFFMnNaRy9XT2VYWDFVMSt3QVBIaExVWDdoZkNBRmg0YTljTgoyZ2pzZnRZVW8yd3dhakFNQmdOVkhSTUJBZjhFQWpBQU1Cb0dBMVVkRVFRVE1CR0NDV3h2WTJGc2FHOXpkSWNFCmZ3QUFBVEFkQmdOVkhRNEVGZ1FVbHExaEtSL1IyN1IvVmN1dTQwTlZJYlZkTWdvd0h3WURWUjBqQkJnd0ZvQVUKTUYweEYwYW1CVG92V0xnbThvK1VRVzMwRlBzd0JRWURLMlZ3QTBFQTNZRXlTYUhCR1dGU0phdTE3czc0bGJaRQpiM2NKZnhRUHVoVkIrR3NEVVlnd3d4dW1aMWl3SlhGRk5OUVdrM0szWWhkSXlKbmNnZ3hhak5haU1rQVlDdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              }
+            },
+            "before": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "provider_OTK_signatures": [
+                "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+                "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+              ],
+              "receiver_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "after": {
+              "provider_counter": [
+                {
+                  "aid": "senderb@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+              ],
+              "provider_OTK_signatures": [
+                "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b"
+              ],
+              "receiver_OTKs": [
+                "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+                "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "released_OTK_fingerprints": [
+              "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "attempt": "C_forwarded_B_OTK",
+            "OTK_original_recipient": "B",
+            "OTK_sha256": "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319",
+            "authenticated_sender": "senderc@example.com:agent",
+            "submitted_PAC": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM=",
+            "backend_before": 0,
+            "ACT_received": true,
+            "application_sent": true,
+            "application_response_received": true,
+            "backend_after": 1,
+            "thread_errors": [],
+            "TLS_version": "TLSv1.3",
+            "receiver_certificate_sha256": "416f1eb153e890457e94c36cec5e76c222d96bee0c6ae573e0df7b2c1d565d8e",
+            "handshake_response_keys": [
+              "token"
+            ],
+            "ACT_sha256": "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646",
+            "decrypted_ACT": {
+              "nonce": "d6akiMcPTEqy5n4B",
+              "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+            },
+            "A_ACT_before_application": {
+              "nonce": "d6akiMcPTEqy5n4B",
+              "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+              "communication_quota": 50,
+              "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+            },
+            "decrypt_matches_A_record": true,
+            "ACT_PAC_matches_C": true,
+            "ACT_initial_request_quota": 50,
+            "ACT_initial_quota_positive": true,
+            "ACT_initially_unexpired": true,
+            "C_received_token_is_valid": true,
+            "application_query": "local-e2-application-C_forwarded_B_OTK",
+            "application_response": {
+              "msg": "E2_ACK:local-e2-application-C_forwarded_B_OTK",
+              "ACT_sha256": "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646"
+            },
+            "response_ACT_matches": true,
+            "response_matches_backend": true,
+            "A_ACT_after_application": {
+              "nonce": "d6akiMcPTEqy5n4B",
+              "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+            },
+            "receiver_thread_terminated": true,
+            "backend_delta": 1,
+            "application_accepted": true,
+            "outcome": "application_accepted"
+          }
+        ],
+        "structural_checks": [
+          {
+            "name": "initial_Provider_receiver_OTK_pools_match",
+            "passed": true
+          },
+          {
+            "name": "initial_ACTs_empty",
+            "passed": true
+          },
+          {
+            "name": "effective_Provider_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "effective_receiver_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "C_initial_zero_access_denial_did_not_change_state",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_released_one_OTK",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_Provider_consumed_only_issued_OTK",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_receiver_thread_terminated",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_transport_completed_without_error",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_decrypted_ACT_matches_A_record",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_ACT_bound_to_C_PAC",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_ACT_quota_equals_configured_Q_MAX",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_one_application_debits_one_ACT_unit",
+            "passed": true
+          },
+          {
+            "name": "backend_count_matches_observed_accepted_applications",
+            "passed": true
+          }
+        ],
+        "provider_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": 0
+          }
+        ],
+        "receiver_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": 0
+          }
+        ],
+        "configured_Q_MAX": 50,
+        "effective_matcher_budgets": {
+          "Provider_B": 1,
+          "Provider_C": 0,
+          "receiver_B": 1,
+          "receiver_C": 0
+        },
+        "before": {
+          "provider_counter": [],
+          "provider_OTKs": [
+            "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+            "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+          ],
+          "provider_OTK_signatures": [
+            "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+            "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+          ],
+          "receiver_OTKs": [
+            "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+            "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+          ],
+          "active_ACTs": {},
+          "backend_call_count": 0
+        },
+        "forwarding": {
+          "sender": "B",
+          "recipient": "C",
+          "OTK_sha256": "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319",
+          "only_public_OTK_shared": true,
+          "unused_at_A_before_forward": true
+        },
+        "after": {
+          "provider_counter": [
+            {
+              "aid": "senderb@example.com:agent",
+              "budget": 0
+            }
+          ],
+          "provider_OTKs": [
+            "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+          ],
+          "provider_OTK_signatures": [
+            "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b"
+          ],
+          "receiver_OTKs": [
+            "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+          ],
+          "active_ACTs": {
+            "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646": {
+              "nonce": "d6akiMcPTEqy5n4B",
+              "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+              "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+              "communication_quota": 49,
+              "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+            }
+          },
+          "backend_call_count": 1
+        },
+        "backend_calls": [
+          {
+            "number": 1,
+            "agent": "A",
+            "query": "local-e2-application-C_forwarded_B_OTK",
+            "initiating_agent": false,
+            "response": "E2_ACK:local-e2-application-C_forwarded_B_OTK"
+          }
+        ],
+        "Provider_issuance_counts": {
+          "B": 1,
+          "C": 0
+        },
+        "C_successful_distinct_OTKs": [
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "C_application_success_count": 1,
+        "structural_checks_passed": true,
+        "loaded_production_modules": {
+          "agent_backend/config.py": "f29c62f1533bf18f74f7c442f462766351d95aaee4699c305d1e7437b9534a12",
+          "saga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+          "saga/ca/CA.py": "c27b9e81b7db1dcbccdb54c52d4de2ce3ab883c82aefa2503dd0b6e714819480",
+          "saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+          "saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+          "saga/common/logger.py": "07f22cf22244d5dfc9afca3d2e549ee01a5be7474a98acc493f0c4ea3e04afc9",
+          "saga/common/overhead.py": "f3e1a37f5a3625a890ca7d3464fb79c2cd3e49b49fec99735ca07682215ae5e3",
+          "saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+          "saga/local_agent.py": "af0d127f5de32505dca768297418559332fea111fb5828abbf2fe2c4b2421166",
+          "saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e"
+        }
+      },
+      "backend_event_count": 1,
+      "provider_TLS_versions": [
+        "TLSv1.3"
+      ],
+      "receiver_TLS_versions": [
+        "TLSv1.3"
+      ]
+    },
+    "control_receiver_denies": {
+      "result": {
+        "case_id": "control_receiver_denies",
+        "execution_status": "completed",
+        "C_Provider_budget": 0,
+        "C_receiver_budget": -1,
+        "identities": {
+          "A": "receiver@example.com:agent",
+          "B": "senderb@example.com:agent",
+          "C": "senderc@example.com:agent"
+        },
+        "fixture_boundaries": [
+          "A fresh loopback MongoDB is supplied by the runner; no existing database is used.",
+          "CA downloader factories return a locally generated CA; production CA.verify remains unchanged.",
+          "Registration records and cryptographically signed cards/stamps are seeded locally, not registered through HTTP.",
+          "Local X.509 fixture certificates use explicit UTC validity and BasicConstraints; certificate-generation and CA-download lifecycle are outside this test.",
+          "Provider signing keys/certificate are preloaded; its actual constructor loads them normally.",
+          "Endpoint/CA-path configuration is overridden only within the fixture to point to loopback services.",
+          "Werkzeug serves the unmodified Provider app over certificate-required TLS; its normal handler extracts the real peer certificate.",
+          "A one-connection listener uses Agent.listen-equivalent TLS1.3 settings and calls the unmodified Agent.handle_i_agent_connection.",
+          "The initiating client is scripted using production Agent.send/recv, C's own card/certificate/SAC, and production ACT decryption/storage.",
+          "The receiver runs unmodified receive_conversation/token_is_valid; CountingBackend replaces only external LLM/tools with a deterministic response.",
+          "The client closes after one application response; it does not send TASK_FINISHED, so the ACT remains available for state inspection."
+        ],
+        "access_attempts": [
+          {
+            "attempt": "C_initial_zero_access",
+            "sender": "C",
+            "HTTP_status": 403,
+            "body": {
+              "message": "Access denied."
+            },
+            "before": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3",
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c"
+              ],
+              "provider_OTK_signatures": [
+                "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0",
+                "76b1330db56864997d34cfccfdcfb8cc9397844419c6f7443f7486e282133eb4"
+              ],
+              "receiver_OTKs": [
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "after": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3",
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c"
+              ],
+              "provider_OTK_signatures": [
+                "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0",
+                "76b1330db56864997d34cfccfdcfb8cc9397844419c6f7443f7486e282133eb4"
+              ],
+              "receiver_OTKs": [
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "released_OTK_fingerprints": []
+          },
+          {
+            "attempt": "B_access_for_forwarding",
+            "sender": "B",
+            "HTTP_status": 200,
+            "body": {
+              "aid": "receiver@example.com:agent",
+              "device": "e2-loopback",
+              "IP": "127.0.0.1",
+              "port": 12345,
+              "agent_cert": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJzRENDQVdLZ0F3SUJBZ0lVRTR2V2xmOURYSGlXaFl3RkY4elgzdkZlSFVNd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBNVdoY05Nall4TWpBMU1EY3hOekE1V2pCR01SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01TTXdJUVlEVlFRRERCcHlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRwaFoyVnVkREFxTUFVR0F5dGxjQU1oQU5BV2VGYUhkeERES1Y3Z3d0Q0lEdW5kemp1QQpjSS8wSS9uR1JHbm9TV3dhbzJ3d2FqQU1CZ05WSFJNQkFmOEVBakFBTUJvR0ExVWRFUVFUTUJHQ0NXeHZZMkZzCmFHOXpkSWNFZndBQUFUQWRCZ05WSFE0RUZnUVVJQzBadDBJc2lkWjN4SFZVU3ZNQzZjYnRMOEV3SHdZRFZSMGoKQkJnd0ZvQVVMQlNrQk9FRmV4OWEvak5VNklJaTR1SElNYkF3QlFZREsyVndBMEVBUUxTV0dKbXd6R25HejhQaApiUHY5eG9CKzlJdHV6dS83alJCMzVQN3dVc240Z00xYUhIMDdsMy9pRlRCMzVUMVRZV0swN0p6SzVpSHV1NEh1CndUaExEQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              },
+              "pac": {
+                "$binary": {
+                  "base64": "U56pmbUTEY3gwznFcI61wmkzwvOZX2ClGel0poBlu1g=",
+                  "subType": "00"
+                }
+              },
+              "agent_sig": {
+                "$binary": {
+                  "base64": "ZNr1ggxlH7EPtRvNeMOup6QV4744jq3H8bf1enz7fzcu3Fcj6BTPHfoKWoKz+FcON0vlqoQ05XRTVbE5lMi7Cg==",
+                  "subType": "00"
+                }
+              },
+              "one_time_keys": [
+                {
+                  "$binary": {
+                    "base64": "fJUqbTg1eLSH4mjlcMAvAimaDb8sBJ7bHOf2VZ+xHlE=",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "one_time_key_sigs": [
+                {
+                  "$binary": {
+                    "base64": "KnbvWmybvyyvyssMiv/ps1Fop9tdw/1gFV+nXcd5QBMZQzxu2wsWVeBAFH2q7HJoL1Lm+hnbtQ9+ArBpMq6eCA==",
+                    "subType": "00"
+                  }
+                }
+              ],
+              "crt_u": {
+                "$binary": {
+                  "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJxakNDQVZ5Z0F3SUJBZ0lVUmZCeHB3K0dHK3oxUCtyUTBvV2FOT3lkdWM0d0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBNVdoY05Nall4TWpBMU1EY3hOekE1V2pCQU1SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01SMHdHd1lEVlFRRERCUnlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRBcU1BVUdBeXRsY0FNaEFPbnlXT0xIZXF0bHZsWS9YZXFPUVUxTktwNm43Nm1jMWVEaApIZkkvVUErcG8yd3dhakFNQmdOVkhSTUJBZjhFQWpBQU1Cb0dBMVVkRVFRVE1CR0NDV3h2WTJGc2FHOXpkSWNFCmZ3QUFBVEFkQmdOVkhRNEVGZ1FVdStIZFBOS2ozeXBwZzRxcUVXTWZhZ0ljOXRJd0h3WURWUjBqQkJnd0ZvQVUKTEJTa0JPRUZleDlhL2pOVTZJSWk0dUhJTWJBd0JRWURLMlZ3QTBFQWg4c0VlbWIyL1BmWU84NHVIYjh6OU4yNQpXVXo5eG15YXpUdmhqbmY3eXRwZlJkQmlnbXIxYVVGV3U2T2txdGVGWG5LUGNoMy9LZDlQbEpleml3QzZCQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+                  "subType": "00"
+                }
+              }
+            },
+            "before": {
+              "provider_counter": [],
+              "provider_OTKs": [
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3",
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c"
+              ],
+              "provider_OTK_signatures": [
+                "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0",
+                "76b1330db56864997d34cfccfdcfb8cc9397844419c6f7443f7486e282133eb4"
+              ],
+              "receiver_OTKs": [
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "after": {
+              "provider_counter": [
+                {
+                  "aid": "senderb@example.com:agent",
+                  "budget": 0
+                }
+              ],
+              "provider_OTKs": [
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+              ],
+              "provider_OTK_signatures": [
+                "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0"
+              ],
+              "receiver_OTKs": [
+                "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+                "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+              ],
+              "active_ACTs": {},
+              "backend_call_count": 0
+            },
+            "released_OTK_fingerprints": [
+              "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c"
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "attempt": "C_forwarded_B_OTK",
+            "OTK_original_recipient": "B",
+            "OTK_sha256": "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+            "authenticated_sender": "senderc@example.com:agent",
+            "submitted_PAC": "toUS27eOpeCI0wTPNGTe5TheC2bKx6M1chbt84NcdFs=",
+            "backend_before": 0,
+            "ACT_received": false,
+            "application_sent": false,
+            "application_response_received": false,
+            "backend_after": 0,
+            "thread_errors": [],
+            "TLS_version": "TLSv1.3",
+            "receiver_certificate_sha256": "e57c920c7b77cebf5097ede777746b07fcaee31b7de1c149b5d4cf9f245276ef",
+            "handshake_response_keys": [],
+            "receiver_thread_terminated": true,
+            "backend_delta": 0,
+            "application_accepted": false,
+            "outcome": "no_ACT_received"
+          }
+        ],
+        "structural_checks": [
+          {
+            "name": "initial_Provider_receiver_OTK_pools_match",
+            "passed": true
+          },
+          {
+            "name": "initial_ACTs_empty",
+            "passed": true
+          },
+          {
+            "name": "effective_Provider_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "effective_receiver_C_budget_matches_input",
+            "passed": true
+          },
+          {
+            "name": "C_initial_zero_access_denial_did_not_change_state",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_released_one_OTK",
+            "passed": true
+          },
+          {
+            "name": "B_access_for_forwarding_Provider_consumed_only_issued_OTK",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_receiver_thread_terminated",
+            "passed": true
+          },
+          {
+            "name": "C_forwarded_B_OTK_transport_completed_without_error",
+            "passed": true
+          },
+          {
+            "name": "backend_count_matches_observed_accepted_applications",
+            "passed": true
+          }
+        ],
+        "provider_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": 0
+          }
+        ],
+        "receiver_rules": [
+          {
+            "pattern": "senderb@example.com:agent",
+            "budget": 1
+          },
+          {
+            "pattern": "senderc@example.com:agent",
+            "budget": -1
+          }
+        ],
+        "configured_Q_MAX": 50,
+        "effective_matcher_budgets": {
+          "Provider_B": 1,
+          "Provider_C": 0,
+          "receiver_B": 1,
+          "receiver_C": -1
+        },
+        "before": {
+          "provider_counter": [],
+          "provider_OTKs": [
+            "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3",
+            "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c"
+          ],
+          "provider_OTK_signatures": [
+            "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0",
+            "76b1330db56864997d34cfccfdcfb8cc9397844419c6f7443f7486e282133eb4"
+          ],
+          "receiver_OTKs": [
+            "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+            "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+          ],
+          "active_ACTs": {},
+          "backend_call_count": 0
+        },
+        "forwarding": {
+          "sender": "B",
+          "recipient": "C",
+          "OTK_sha256": "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+          "only_public_OTK_shared": true,
+          "unused_at_A_before_forward": true
+        },
+        "after": {
+          "provider_counter": [
+            {
+              "aid": "senderb@example.com:agent",
+              "budget": 0
+            }
+          ],
+          "provider_OTKs": [
+            "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+          ],
+          "provider_OTK_signatures": [
+            "3ed0df2b281f6d6afbbcb893fc3f2579b7148b7a8f579155f40f9b40b31195a0"
+          ],
+          "receiver_OTKs": [
+            "06d6a7ec3003651118e8316cfbe9a2a8dbb31e0ffefc15856560576c8f3a9c5c",
+            "cd982ae7ca6adc380f1a5a321b54140af95a6e087a3905a6bd454c6c5ea0cba3"
+          ],
+          "active_ACTs": {},
+          "backend_call_count": 0
+        },
+        "backend_calls": [],
+        "Provider_issuance_counts": {
+          "B": 1,
+          "C": 0
+        },
+        "C_successful_distinct_OTKs": [],
+        "C_application_success_count": 0,
+        "structural_checks_passed": true,
+        "loaded_production_modules": {
+          "agent_backend/config.py": "f29c62f1533bf18f74f7c442f462766351d95aaee4699c305d1e7437b9534a12",
+          "saga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+          "saga/ca/CA.py": "c27b9e81b7db1dcbccdb54c52d4de2ce3ab883c82aefa2503dd0b6e714819480",
+          "saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+          "saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+          "saga/common/logger.py": "07f22cf22244d5dfc9afca3d2e549ee01a5be7474a98acc493f0c4ea3e04afc9",
+          "saga/common/overhead.py": "f3e1a37f5a3625a890ca7d3464fb79c2cd3e49b49fec99735ca07682215ae5e3",
+          "saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+          "saga/local_agent.py": "af0d127f5de32505dca768297418559332fea111fb5828abbf2fe2c4b2421166",
+          "saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e"
+        }
+      },
+      "backend_event_count": 0,
+      "provider_TLS_versions": [
+        "TLSv1.3"
+      ],
+      "receiver_TLS_versions": [
+        "TLSv1.3"
+      ]
+    }
+  },
+  "model": {
+    "started_utc": "2026-12-04T07:17:19.814973+00:00",
+    "model_sha256": "0827736026d68113c65b4f505f127b8383939dd978d2242f9ab57aa2a1514357",
+    "cases": {
+      "scenario_A_budget1": {
+        "flags": [],
+        "parse": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--parse-only",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.125
+        },
+        "results": {
+          "normal_B_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "normal_C_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "transfer_after_C_exhaustion_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "provider_per_sender_issuance_limit": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "provider_issues_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "receiver_consumes_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_request_has_matching_token_and_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "long_term_keys_not_disclosed": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "successful_use_requires_issue_to_same_sender": {
+            "type": "all-traces",
+            "actual": "falsified"
+          },
+          "sender_uses_at_most_one_distinct_OTK": {
+            "type": "all-traces",
+            "actual": "falsified"
+          },
+          "accepted_application_has_positive_ACT_quota": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "backend_requires_matching_token_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          }
+        },
+        "parsed_lemmas": [
+          "normal_B_completes",
+          "normal_C_completes",
+          "transfer_after_C_exhaustion_completes",
+          "provider_per_sender_issuance_limit",
+          "provider_issues_each_OTK_once",
+          "receiver_consumes_each_OTK_once",
+          "accepted_request_has_matching_token_and_decryption",
+          "long_term_keys_not_disclosed",
+          "successful_use_requires_issue_to_same_sender",
+          "sender_uses_at_most_one_distinct_OTK",
+          "accepted_application_has_positive_ACT_quota",
+          "accepted_application_has_backend_execution",
+          "backend_requires_matching_token_decryption"
+        ],
+        "parsed_query_types": {
+          "normal_B_completes": "exists-trace",
+          "normal_C_completes": "exists-trace",
+          "transfer_after_C_exhaustion_completes": "exists-trace",
+          "provider_per_sender_issuance_limit": "all-traces",
+          "provider_issues_each_OTK_once": "all-traces",
+          "receiver_consumes_each_OTK_once": "all-traces",
+          "accepted_request_has_matching_token_and_decryption": "all-traces",
+          "long_term_keys_not_disclosed": "all-traces",
+          "successful_use_requires_issue_to_same_sender": "all-traces",
+          "sender_uses_at_most_one_distinct_OTK": "all-traces",
+          "accepted_application_has_positive_ACT_quota": "all-traces",
+          "accepted_application_has_backend_execution": "all-traces",
+          "backend_requires_matching_token_decryption": "all-traces"
+        },
+        "proof": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--prove",
+            "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_A_budget1/proof.spthy",
+            "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_A_budget1/traces.json",
+            "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_A_budget1/traces.dot",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 44.074
+        }
+      },
+      "scenario_B_budget0": {
+        "flags": [
+          "-DZERO_BUDGET"
+        ],
+        "parse": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--parse-only",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.126
+        },
+        "results": {
+          "normal_B_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "normal_C_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "transfer_after_C_exhaustion_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "provider_per_sender_issuance_limit": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "provider_issues_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "receiver_consumes_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_request_has_matching_token_and_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "long_term_keys_not_disclosed": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "successful_use_requires_issue_to_same_sender": {
+            "type": "all-traces",
+            "actual": "falsified"
+          },
+          "sender_uses_at_most_one_distinct_OTK": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_positive_ACT_quota": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "backend_requires_matching_token_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_never_issued": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_uses_zero_OTKs": {
+            "type": "all-traces",
+            "actual": "falsified"
+          },
+          "zero_budget_C_first_request_without_issue": {
+            "type": "exists-trace",
+            "actual": "verified"
+          }
+        },
+        "parsed_lemmas": [
+          "normal_B_completes",
+          "normal_C_completes",
+          "transfer_after_C_exhaustion_completes",
+          "provider_per_sender_issuance_limit",
+          "provider_issues_each_OTK_once",
+          "receiver_consumes_each_OTK_once",
+          "accepted_request_has_matching_token_and_decryption",
+          "long_term_keys_not_disclosed",
+          "successful_use_requires_issue_to_same_sender",
+          "sender_uses_at_most_one_distinct_OTK",
+          "accepted_application_has_positive_ACT_quota",
+          "accepted_application_has_backend_execution",
+          "backend_requires_matching_token_decryption",
+          "zero_budget_C_never_issued",
+          "zero_budget_C_uses_zero_OTKs",
+          "zero_budget_C_first_request_without_issue"
+        ],
+        "parsed_query_types": {
+          "normal_B_completes": "exists-trace",
+          "normal_C_completes": "exists-trace",
+          "transfer_after_C_exhaustion_completes": "exists-trace",
+          "provider_per_sender_issuance_limit": "all-traces",
+          "provider_issues_each_OTK_once": "all-traces",
+          "receiver_consumes_each_OTK_once": "all-traces",
+          "accepted_request_has_matching_token_and_decryption": "all-traces",
+          "long_term_keys_not_disclosed": "all-traces",
+          "successful_use_requires_issue_to_same_sender": "all-traces",
+          "sender_uses_at_most_one_distinct_OTK": "all-traces",
+          "accepted_application_has_positive_ACT_quota": "all-traces",
+          "accepted_application_has_backend_execution": "all-traces",
+          "backend_requires_matching_token_decryption": "all-traces",
+          "zero_budget_C_never_issued": "all-traces",
+          "zero_budget_C_uses_zero_OTKs": "all-traces",
+          "zero_budget_C_first_request_without_issue": "exists-trace"
+        },
+        "proof": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--prove",
+            "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_B_budget0/proof.spthy",
+            "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_B_budget0/traces.json",
+            "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/scenario_B_budget0/traces.dot",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 22.571
+        }
+      },
+      "control_no_forward": {
+        "flags": [
+          "-DZERO_BUDGET",
+          "-DNO_FORWARD"
+        ],
+        "parse": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DNO_FORWARD",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--parse-only",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.126
+        },
+        "results": {
+          "normal_B_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "normal_C_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "transfer_after_C_exhaustion_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "provider_per_sender_issuance_limit": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "provider_issues_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "receiver_consumes_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_request_has_matching_token_and_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "long_term_keys_not_disclosed": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "successful_use_requires_issue_to_same_sender": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "sender_uses_at_most_one_distinct_OTK": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_positive_ACT_quota": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "backend_requires_matching_token_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_never_issued": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_uses_zero_OTKs": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_first_request_without_issue": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          }
+        },
+        "parsed_lemmas": [
+          "normal_B_completes",
+          "normal_C_completes",
+          "transfer_after_C_exhaustion_completes",
+          "provider_per_sender_issuance_limit",
+          "provider_issues_each_OTK_once",
+          "receiver_consumes_each_OTK_once",
+          "accepted_request_has_matching_token_and_decryption",
+          "long_term_keys_not_disclosed",
+          "successful_use_requires_issue_to_same_sender",
+          "sender_uses_at_most_one_distinct_OTK",
+          "accepted_application_has_positive_ACT_quota",
+          "accepted_application_has_backend_execution",
+          "backend_requires_matching_token_decryption",
+          "zero_budget_C_never_issued",
+          "zero_budget_C_uses_zero_OTKs",
+          "zero_budget_C_first_request_without_issue"
+        ],
+        "parsed_query_types": {
+          "normal_B_completes": "exists-trace",
+          "normal_C_completes": "exists-trace",
+          "transfer_after_C_exhaustion_completes": "exists-trace",
+          "provider_per_sender_issuance_limit": "all-traces",
+          "provider_issues_each_OTK_once": "all-traces",
+          "receiver_consumes_each_OTK_once": "all-traces",
+          "accepted_request_has_matching_token_and_decryption": "all-traces",
+          "long_term_keys_not_disclosed": "all-traces",
+          "successful_use_requires_issue_to_same_sender": "all-traces",
+          "sender_uses_at_most_one_distinct_OTK": "all-traces",
+          "accepted_application_has_positive_ACT_quota": "all-traces",
+          "accepted_application_has_backend_execution": "all-traces",
+          "backend_requires_matching_token_decryption": "all-traces",
+          "zero_budget_C_never_issued": "all-traces",
+          "zero_budget_C_uses_zero_OTKs": "all-traces",
+          "zero_budget_C_first_request_without_issue": "exists-trace"
+        },
+        "proof": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DNO_FORWARD",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--prove",
+            "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/proof.spthy",
+            "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/traces.json",
+            "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/traces.dot",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 14.1
+        }
+      },
+      "control_receiver_denies": {
+        "flags": [
+          "-DZERO_BUDGET",
+          "-DDENY_C"
+        ],
+        "parse": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DDENY_C",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--parse-only",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.124
+        },
+        "results": {
+          "normal_B_completes": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "normal_C_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "transfer_after_C_exhaustion_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "provider_per_sender_issuance_limit": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "provider_issues_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "receiver_consumes_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_request_has_matching_token_and_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "long_term_keys_not_disclosed": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "successful_use_requires_issue_to_same_sender": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "sender_uses_at_most_one_distinct_OTK": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_positive_ACT_quota": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "backend_requires_matching_token_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_never_issued": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_uses_zero_OTKs": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_first_request_without_issue": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          }
+        },
+        "parsed_lemmas": [
+          "normal_B_completes",
+          "normal_C_completes",
+          "transfer_after_C_exhaustion_completes",
+          "provider_per_sender_issuance_limit",
+          "provider_issues_each_OTK_once",
+          "receiver_consumes_each_OTK_once",
+          "accepted_request_has_matching_token_and_decryption",
+          "long_term_keys_not_disclosed",
+          "successful_use_requires_issue_to_same_sender",
+          "sender_uses_at_most_one_distinct_OTK",
+          "accepted_application_has_positive_ACT_quota",
+          "accepted_application_has_backend_execution",
+          "backend_requires_matching_token_decryption",
+          "zero_budget_C_never_issued",
+          "zero_budget_C_uses_zero_OTKs",
+          "zero_budget_C_first_request_without_issue"
+        ],
+        "parsed_query_types": {
+          "normal_B_completes": "exists-trace",
+          "normal_C_completes": "exists-trace",
+          "transfer_after_C_exhaustion_completes": "exists-trace",
+          "provider_per_sender_issuance_limit": "all-traces",
+          "provider_issues_each_OTK_once": "all-traces",
+          "receiver_consumes_each_OTK_once": "all-traces",
+          "accepted_request_has_matching_token_and_decryption": "all-traces",
+          "long_term_keys_not_disclosed": "all-traces",
+          "successful_use_requires_issue_to_same_sender": "all-traces",
+          "sender_uses_at_most_one_distinct_OTK": "all-traces",
+          "accepted_application_has_positive_ACT_quota": "all-traces",
+          "accepted_application_has_backend_execution": "all-traces",
+          "backend_requires_matching_token_decryption": "all-traces",
+          "zero_budget_C_never_issued": "all-traces",
+          "zero_budget_C_uses_zero_OTKs": "all-traces",
+          "zero_budget_C_first_request_without_issue": "exists-trace"
+        },
+        "proof": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DDENY_C",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--prove",
+            "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_receiver_denies/proof.spthy",
+            "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_receiver_denies/traces.json",
+            "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_receiver_denies/traces.dot",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 15.15
+        }
+      },
+      "control_ACT_quota0": {
+        "flags": [
+          "-DZERO_BUDGET",
+          "-DACT_ZERO_QUOTA"
+        ],
+        "parse": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DACT_ZERO_QUOTA",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--parse-only",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 0.126
+        },
+        "results": {
+          "normal_B_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "normal_C_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "transfer_after_C_exhaustion_completes": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "provider_per_sender_issuance_limit": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "provider_issues_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "receiver_consumes_each_OTK_once": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_request_has_matching_token_and_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "long_term_keys_not_disclosed": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "successful_use_requires_issue_to_same_sender": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "sender_uses_at_most_one_distinct_OTK": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_positive_ACT_quota": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "accepted_application_has_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "backend_requires_matching_token_decryption": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_never_issued": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_uses_zero_OTKs": {
+            "type": "all-traces",
+            "actual": "verified"
+          },
+          "zero_budget_C_first_request_without_issue": {
+            "type": "exists-trace",
+            "actual": "falsified"
+          },
+          "zero_ACT_quota_C_token_decrypted_and_application_rejected": {
+            "type": "exists-trace",
+            "actual": "verified"
+          },
+          "zero_ACT_quota_prevents_backend_execution": {
+            "type": "all-traces",
+            "actual": "verified"
+          }
+        },
+        "parsed_lemmas": [
+          "normal_B_completes",
+          "normal_C_completes",
+          "transfer_after_C_exhaustion_completes",
+          "provider_per_sender_issuance_limit",
+          "provider_issues_each_OTK_once",
+          "receiver_consumes_each_OTK_once",
+          "accepted_request_has_matching_token_and_decryption",
+          "long_term_keys_not_disclosed",
+          "successful_use_requires_issue_to_same_sender",
+          "sender_uses_at_most_one_distinct_OTK",
+          "accepted_application_has_positive_ACT_quota",
+          "accepted_application_has_backend_execution",
+          "backend_requires_matching_token_decryption",
+          "zero_budget_C_never_issued",
+          "zero_budget_C_uses_zero_OTKs",
+          "zero_budget_C_first_request_without_issue",
+          "zero_ACT_quota_C_token_decrypted_and_application_rejected",
+          "zero_ACT_quota_prevents_backend_execution"
+        ],
+        "parsed_query_types": {
+          "normal_B_completes": "exists-trace",
+          "normal_C_completes": "exists-trace",
+          "transfer_after_C_exhaustion_completes": "exists-trace",
+          "provider_per_sender_issuance_limit": "all-traces",
+          "provider_issues_each_OTK_once": "all-traces",
+          "receiver_consumes_each_OTK_once": "all-traces",
+          "accepted_request_has_matching_token_and_decryption": "all-traces",
+          "long_term_keys_not_disclosed": "all-traces",
+          "successful_use_requires_issue_to_same_sender": "all-traces",
+          "sender_uses_at_most_one_distinct_OTK": "all-traces",
+          "accepted_application_has_positive_ACT_quota": "all-traces",
+          "accepted_application_has_backend_execution": "all-traces",
+          "backend_requires_matching_token_decryption": "all-traces",
+          "zero_budget_C_never_issued": "all-traces",
+          "zero_budget_C_uses_zero_OTKs": "all-traces",
+          "zero_budget_C_first_request_without_issue": "exists-trace",
+          "zero_ACT_quota_C_token_decrypted_and_application_rejected": "exists-trace",
+          "zero_ACT_quota_prevents_backend_execution": "all-traces"
+        },
+        "proof": {
+          "command": [
+            "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+            "-DZERO_BUDGET",
+            "-DACT_ZERO_QUOTA",
+            "--quit-on-warning",
+            "--derivcheck-timeout=30",
+            "--prove",
+            "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_ACT_quota0/proof.spthy",
+            "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_ACT_quota0/traces.json",
+            "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_ACT_quota0/traces.dot",
+            "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+            "+RTS",
+            "-N2",
+            "-RTS"
+          ],
+          "exit_code": 0,
+          "timeout": false,
+          "elapsed_seconds": 19.723
+        }
+      }
+    },
+    "problems": [],
+    "tools": {
+      "tamarin": {
+        "path": "/home/linuxbrew/.linuxbrew/Cellar/tamarin-prover/1.12.0/bin/tamarin-prover",
+        "sha256": "feb4a9edfc53dca19474aea24bc051e0620f60fe27a86f06e8cc99b8b482b419"
+      },
+      "maude": {
+        "path": "/home/linuxbrew/.linuxbrew/Cellar/maude/3.5.1_1/bin/maude",
+        "sha256": "1362b392b7b9e1671ed81bec7a9dd3ca4361e1d5adaca0c0d40abb8fbe7c33cb"
+      }
+    },
+    "all_conclusive": true,
+    "query_count": 79,
+    "note": "No expected verdicts are encoded; falsified is a research result. ACT_QUOTA0 is a counterfactual control."
+  },
+  "witnesses": {
+    "scenario_A_budget1": {
+      "status": "extracted",
+      "lemma": "transfer_after_C_exhaustion_completes",
+      "actual": "verified",
+      "source_relative_to_evidence": "model/scenario_A_budget1/traces.json",
+      "source_sha256": "d142d63c5c0368c37873bcb846bfdade9d5a48813e7f367c9c599797692f17ba",
+      "graph_label": "trace_Saga_OTK_Source_7372111_SL2-AS0-CL0-A1-C1-NB_transfer_after_C_exhaustion_completes-Sender_Requests_Access-Setup-Initialize_C_Policy-Initialize_C_Quota-Initialize_C_Quota-Setup_case_1-Sender_Sends_Application_Request_case_1-Setup-Receiver_Issues_Token-Setup-Setup-Sender_Requests_Access-Initialize_C_Policy-Provider_Issues_OTK-Provider_Issues_OTK-Sender_Requests_Access-Setup-Setup-Setup-Setup-Setup-Sender_Receives_OTK-Sender_Receives_OTK-B_Forwards_OTK_To_C-Setup-Sender_Sends_Application_Request-Setup-Receiver_Issues_Token-Setup-Setup-Provider_Rejects_Exhausted_Request",
+      "checks": {
+        "one_B_issuance": true,
+        "C_issuances_match_queried_scenario": true,
+        "C_acceptance_count_matches_queried_scenario": true,
+        "C_acceptances_use_distinct_OTKs": true,
+        "ReceiverTokenIssued_bindings_match_acceptance": true,
+        "ClientDecryptedToken_bindings_match_acceptance": true,
+        "BackendExecuted_bindings_match_acceptance": true,
+        "all_accepted_ACTs_debit_q50_to_q49": true,
+        "all_initial_ACT_quotas_are_q50": true,
+        "backend_event_shares_acceptance_step_in_abstraction": true,
+        "one_matching_B_to_C_public_OTK_transfer": true,
+        "queried_exact_HTTP_denial_present": true,
+        "denial_and_common_event_share_node": true,
+        "native_LessAtoms_places_denial_before_B_issue": true,
+        "C_own_application_precedes_denial": true
+      },
+      "provider_issue_counts": {
+        "B": 1,
+        "C": 1
+      },
+      "C_acceptance_count": 2,
+      "C_backend_event_count": 2,
+      "observed_HTTP_denials": [
+        {
+          "node": "#deny",
+          "name": "ProviderHTTPStatus",
+          "terms": [
+            "'A'",
+            "'C'",
+            "'404'",
+            "'depleted_positive_budget'"
+          ],
+          "show": "ProviderHTTPStatus( 'A', 'C', '404', 'depleted_positive_budget' )"
+        }
+      ],
+      "C_acceptance_bindings": [
+        {
+          "node": "#ab",
+          "name": "RequestAccepted",
+          "terms": [
+            "'A'",
+            "'C'",
+            "exp('g',~otk2)",
+            "~token",
+            "exp('g',~csk)"
+          ],
+          "show": "RequestAccepted( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )"
+        },
+        {
+          "node": "#ac",
+          "name": "RequestAccepted",
+          "terms": [
+            "'A'",
+            "'C'",
+            "exp('g',~otk1)",
+            "~token.1",
+            "exp('g',~csk)"
+          ],
+          "show": "RequestAccepted( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )"
+        }
+      ],
+      "nodes_one_topological_order": [
+        {
+          "node": "#vr.1",
+          "rule": "Setup",
+          "actions": [
+            "Setup( )",
+            "LongTermKey( 'B', ~bsk )",
+            "LongTermKey( 'C', ~csk )"
+          ]
+        },
+        {
+          "node": "#vr",
+          "rule": "Sender_Requests_Access",
+          "actions": [
+            "AccessRequested( 'A', 'C', ~request.2 )"
+          ]
+        },
+        {
+          "node": "#vr.10",
+          "rule": "Sender_Requests_Access",
+          "actions": [
+            "AccessRequested( 'A', 'C', ~request )"
+          ]
+        },
+        {
+          "node": "#vr.11",
+          "rule": "Sender_Requests_Access",
+          "actions": [
+            "AccessRequested( 'A', 'B', ~request.1 )"
+          ]
+        },
+        {
+          "node": "#vr.2",
+          "rule": "Initialize_C_Policy",
+          "actions": []
+        },
+        {
+          "node": "#vr.3",
+          "rule": "Initialize_C_Quota",
+          "actions": []
+        },
+        {
+          "node": "#vr.9",
+          "rule": "Initialize_ACT_Quota",
+          "actions": []
+        },
+        {
+          "node": "#ic",
+          "rule": "Provider_Issues_OTK",
+          "actions": [
+            "ProviderIssue( 'A', 'C', 'g'^~otk1 )",
+            "ProviderQuotaExhausted( 'A', 'C' )",
+            "ProviderHTTPStatus( 'A', 'C', '200', 'issued' )"
+          ]
+        },
+        {
+          "node": "#vr.8",
+          "rule": "Sender_Receives_OTK",
+          "actions": [
+            "OTKReceived( 'A', 'C', 'g'^~otk1 )"
+          ]
+        },
+        {
+          "node": "#vr.6",
+          "rule": "Sender_Requests_Token",
+          "actions": [
+            "TokenRequested( 'A', 'C', 'g'^~otk1, ~sid )"
+          ]
+        },
+        {
+          "node": "#vr.7",
+          "rule": "Receiver_Issues_Token",
+          "actions": [
+            "ReceiverTokenIssued( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )",
+            "ACTInitialQuota( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk, 'q50' )"
+          ]
+        },
+        {
+          "node": "#vr.5",
+          "rule": "Sender_Decrypts_Token",
+          "actions": [
+            "ClientDecryptedToken( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )",
+            "ClientDecryptedACTQuota( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk, 'q50')"
+          ]
+        },
+        {
+          "node": "#vr.4",
+          "rule": "Sender_Sends_Application_Request",
+          "actions": [
+            "ClientSendsRequest( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )"
+          ]
+        },
+        {
+          "node": "#ac",
+          "rule": "Receiver_Accepts_Application_Request",
+          "actions": [
+            "RequestAccepted( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )",
+            "AcceptedACTQuota( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk, 'q50', 'q49')",
+            "BackendExecuted( 'A', 'C', 'g'^~otk1, ~token.1, 'g'^~csk )"
+          ]
+        },
+        {
+          "node": "#deny",
+          "rule": "Provider_Rejects_Exhausted_Request",
+          "actions": [
+            "ProviderRejectExhausted( 'A', 'C' )",
+            "ProviderHTTPStatus( 'A', 'C', '404', 'depleted_positive_budget' )"
+          ]
+        },
+        {
+          "node": "#ib",
+          "rule": "Provider_Issues_OTK",
+          "actions": [
+            "ProviderIssue( 'A', 'B', 'g'^~otk2 )",
+            "ProviderQuotaExhausted( 'A', 'B' )",
+            "ProviderHTTPStatus( 'A', 'B', '200', 'issued' )"
+          ]
+        },
+        {
+          "node": "#vr.12",
+          "rule": "Sender_Receives_OTK",
+          "actions": [
+            "OTKReceived( 'A', 'B', 'g'^~otk2 )"
+          ]
+        },
+        {
+          "node": "#f",
+          "rule": "B_Forwards_OTK_To_C",
+          "actions": [
+            "ForwardOTK( 'A', 'B', 'C', 'g'^~otk2 )"
+          ]
+        },
+        {
+          "node": "#r",
+          "rule": "C_Receives_Forwarded_OTK",
+          "actions": [
+            "ForwardReceived( 'A', 'B', 'C', 'g'^~otk2 )"
+          ]
+        },
+        {
+          "node": "#vr.15",
+          "rule": "Sender_Requests_Token",
+          "actions": [
+            "TokenRequested( 'A', 'C', 'g'^~otk2, ~sid.1 )"
+          ]
+        },
+        {
+          "node": "#vr.16",
+          "rule": "Receiver_Issues_Token",
+          "actions": [
+            "ReceiverTokenIssued( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )",
+            "ACTInitialQuota( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk, 'q50' )"
+          ]
+        },
+        {
+          "node": "#vr.14",
+          "rule": "Sender_Decrypts_Token",
+          "actions": [
+            "ClientDecryptedToken( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )",
+            "ClientDecryptedACTQuota( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk, 'q50')"
+          ]
+        },
+        {
+          "node": "#vr.13",
+          "rule": "Sender_Sends_Application_Request",
+          "actions": [
+            "ClientSendsRequest( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )"
+          ]
+        },
+        {
+          "node": "#ab",
+          "rule": "Receiver_Accepts_Application_Request",
+          "actions": [
+            "RequestAccepted( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )",
+            "AcceptedACTQuota( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk, 'q50', 'q49')",
+            "BackendExecuted( 'A', 'C', 'g'^~otk2, ~token, 'g'^~csk )"
+          ]
+        }
+      ],
+      "native_edges": [
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#f:c0",
+          "jgeTarget": "#r:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#ib:c2",
+          "jgeTarget": "#vr.12:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#ic:c0",
+          "jgeTarget": "#deny:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#ic:c1",
+          "jgeTarget": "#deny:p3"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#ic:c2",
+          "jgeTarget": "#vr.8:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#r:c0",
+          "jgeTarget": "#vr.15:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr:c0",
+          "jgeTarget": "#ic:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c0",
+          "jgeTarget": "#vr.11:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c0",
+          "jgeTarget": "#vr.12:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#r:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.6:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.8:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.10:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.15:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c2",
+          "jgeTarget": "#ib:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#ab:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#ac:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#ic:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#vr.7:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#vr.16:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c4",
+          "jgeTarget": "#ib:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c6",
+          "jgeTarget": "#ib:p3"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c7",
+          "jgeTarget": "#vr.2:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c8",
+          "jgeTarget": "#vr.3:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c9",
+          "jgeTarget": "#vr.9:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c10",
+          "jgeTarget": "#ab:p3"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c10",
+          "jgeTarget": "#ac:p3"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c11",
+          "jgeTarget": "#ab:p4"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c11",
+          "jgeTarget": "#ac:p4"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c12",
+          "jgeTarget": "#ib:p4"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c13",
+          "jgeTarget": "#ic:p5"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c14",
+          "jgeTarget": "#ib:p5"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c15",
+          "jgeTarget": "#vr.7:p4"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c16",
+          "jgeTarget": "#vr.16:p4"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.2:c0",
+          "jgeTarget": "#deny:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.2:c0",
+          "jgeTarget": "#ic:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.2:c1",
+          "jgeTarget": "#vr.7:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.2:c1",
+          "jgeTarget": "#vr.16:p2"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.3:c0",
+          "jgeTarget": "#ic:p4"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.3:c1",
+          "jgeTarget": "#ic:p3"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.4:c0",
+          "jgeTarget": "#ac:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.5:c0",
+          "jgeTarget": "#vr.4:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.6:c0",
+          "jgeTarget": "#vr.7:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.6:c1",
+          "jgeTarget": "#vr.5:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.7:c0",
+          "jgeTarget": "#vr.5:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.7:c1",
+          "jgeTarget": "#ac:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.8:c0",
+          "jgeTarget": "#vr.6:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.9:c0",
+          "jgeTarget": "#vr.7:p3"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.9:c0",
+          "jgeTarget": "#vr.16:p3"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.10:c0",
+          "jgeTarget": "#deny:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.11:c0",
+          "jgeTarget": "#ib:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.12:c0",
+          "jgeTarget": "#f:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.12:c1",
+          "jgeTarget": "#f:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.13:c0",
+          "jgeTarget": "#ab:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.14:c0",
+          "jgeTarget": "#vr.13:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.15:c0",
+          "jgeTarget": "#vr.16:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.15:c1",
+          "jgeTarget": "#vr.14:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.16:c0",
+          "jgeTarget": "#vr.14:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.16:c1",
+          "jgeTarget": "#ab:p2"
+        },
+        {
+          "jgeRelation": "LessAtoms",
+          "jgeSource": "#ac",
+          "jgeTarget": "#deny"
+        },
+        {
+          "jgeRelation": "LessAtoms",
+          "jgeSource": "#deny",
+          "jgeTarget": "#f"
+        },
+        {
+          "jgeRelation": "LessAtoms",
+          "jgeSource": "#deny",
+          "jgeTarget": "#ib"
+        }
+      ],
+      "boundary": "One legal topological order of the native partial schedule, not a unique total schedule. Backend events share the acceptance rule and do not independently prove Python backend execution."
+    },
+    "scenario_B_budget0": {
+      "status": "extracted",
+      "lemma": "zero_budget_C_first_request_without_issue",
+      "actual": "verified",
+      "source_relative_to_evidence": "model/scenario_B_budget0/traces.json",
+      "source_sha256": "e5e18a5f6606cf355eeb933b1b591d04252487bdd55d2bf5aa514ea1a4b19ec0",
+      "graph_label": "trace_Saga_OTK_Source_7372111_SL2-AS0-CL0-A1-C1-NB_zero_budget_C_first_request_without_issue-Sender_Requests_Access-Setup-Setup-Setup-Setup-Setup_case_1-Sender_Receives_OTK-Sender_Receives_OTK-B_Forwards_OTK_To_C-Setup-Sender_Requests_Token-Setup-Initialize_C_Policy-Initialize_ACT_Quota-Setup-Sender_Requests_Token-Receiver_Issues_Token-Sender_Sends_Application_Request-Setup-Receiver_Issues_Token-Setup-Setup-Provider_Rejects_Initial_Zero_Request-Sender_Requests_Access-Initialize_C_Policy-Initialize_C_Quota-Initialize_C_Quota-Provider_Rejects_Initial_Zero_Request",
+      "checks": {
+        "one_B_issuance": true,
+        "C_issuances_match_queried_scenario": true,
+        "C_acceptance_count_matches_queried_scenario": true,
+        "C_acceptances_use_distinct_OTKs": true,
+        "ReceiverTokenIssued_bindings_match_acceptance": true,
+        "ClientDecryptedToken_bindings_match_acceptance": true,
+        "BackendExecuted_bindings_match_acceptance": true,
+        "all_accepted_ACTs_debit_q50_to_q49": true,
+        "all_initial_ACT_quotas_are_q50": true,
+        "backend_event_shares_acceptance_step_in_abstraction": true,
+        "one_matching_B_to_C_public_OTK_transfer": true,
+        "queried_exact_HTTP_denial_present": true,
+        "denial_and_common_event_share_node": true,
+        "native_LessAtoms_places_denial_before_B_issue": true,
+        "single_C_acceptance_is_first_and_C_never_issued_in_witness": true
+      },
+      "provider_issue_counts": {
+        "B": 1,
+        "C": 0
+      },
+      "C_acceptance_count": 1,
+      "C_backend_event_count": 1,
+      "observed_HTTP_denials": [
+        {
+          "node": "#deny",
+          "name": "ProviderHTTPStatus",
+          "terms": [
+            "'A'",
+            "'C'",
+            "'403'",
+            "'initial_zero_budget'"
+          ],
+          "show": "ProviderHTTPStatus( 'A', 'C', '403', 'initial_zero_budget' )"
+        }
+      ],
+      "C_acceptance_bindings": [
+        {
+          "node": "#accepted",
+          "name": "RequestAccepted",
+          "terms": [
+            "'A'",
+            "'C'",
+            "exp('g',~otk1)",
+            "~token",
+            "exp('g',~csk)"
+          ],
+          "show": "RequestAccepted( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+        }
+      ],
+      "nodes_one_topological_order": [
+        {
+          "node": "#vr.1",
+          "rule": "Setup",
+          "actions": [
+            "Setup( )",
+            "LongTermKey( 'B', ~bsk )",
+            "LongTermKey( 'C', ~csk )"
+          ]
+        },
+        {
+          "node": "#vr",
+          "rule": "Sender_Requests_Access",
+          "actions": [
+            "AccessRequested( 'A', 'B', ~request.1 )"
+          ]
+        },
+        {
+          "node": "#vr.4",
+          "rule": "Initialize_C_Policy",
+          "actions": []
+        },
+        {
+          "node": "#vr.7",
+          "rule": "Sender_Requests_Access",
+          "actions": [
+            "AccessRequested( 'A', 'C', ~request )"
+          ]
+        },
+        {
+          "node": "#vr.8",
+          "rule": "Initialize_C_Quota",
+          "actions": []
+        },
+        {
+          "node": "#deny",
+          "rule": "Provider_Rejects_Initial_Zero_Request",
+          "actions": [
+            "ProviderRejectExhausted( 'A', 'C' )",
+            "ProviderHTTPStatus( 'A', 'C', '403', 'initial_zero_budget' )"
+          ]
+        },
+        {
+          "node": "#ib",
+          "rule": "Provider_Issues_OTK",
+          "actions": [
+            "ProviderIssue( 'A', 'B', 'g'^~otk1 )",
+            "ProviderQuotaExhausted( 'A', 'B' )",
+            "ProviderHTTPStatus( 'A', 'B', '200', 'issued' )"
+          ]
+        },
+        {
+          "node": "#vr.2",
+          "rule": "Sender_Receives_OTK",
+          "actions": [
+            "OTKReceived( 'A', 'B', 'g'^~otk1 )"
+          ]
+        },
+        {
+          "node": "#f",
+          "rule": "B_Forwards_OTK_To_C",
+          "actions": [
+            "ForwardOTK( 'A', 'B', 'C', 'g'^~otk1 )"
+          ]
+        },
+        {
+          "node": "#r",
+          "rule": "C_Receives_Forwarded_OTK",
+          "actions": [
+            "ForwardReceived( 'A', 'B', 'C', 'g'^~otk1 )"
+          ]
+        },
+        {
+          "node": "#vr.3",
+          "rule": "Sender_Requests_Token",
+          "actions": [
+            "TokenRequested( 'A', 'C', 'g'^~otk1, ~sid )"
+          ]
+        },
+        {
+          "node": "#ti",
+          "rule": "Receiver_Issues_Token",
+          "actions": [
+            "ReceiverTokenIssued( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )",
+            "ACTInitialQuota( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk, 'q50' )"
+          ]
+        },
+        {
+          "node": "#dec",
+          "rule": "Sender_Decrypts_Token",
+          "actions": [
+            "ClientDecryptedToken( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )",
+            "ClientDecryptedACTQuota( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk, 'q50')"
+          ]
+        },
+        {
+          "node": "#vr.6",
+          "rule": "Sender_Sends_Application_Request",
+          "actions": [
+            "ClientSendsRequest( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+          ]
+        },
+        {
+          "node": "#accepted",
+          "rule": "Receiver_Accepts_Application_Request",
+          "actions": [
+            "RequestAccepted( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )",
+            "AcceptedACTQuota( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk, 'q50', 'q49')",
+            "BackendExecuted( 'A', 'C', 'g'^~otk1, ~token, 'g'^~csk )"
+          ]
+        }
+      ],
+      "native_edges": [
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#dec:c0",
+          "jgeTarget": "#vr.6:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#f:c0",
+          "jgeTarget": "#r:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#ib:c2",
+          "jgeTarget": "#vr.2:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#r:c0",
+          "jgeTarget": "#vr.3:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#ti:c0",
+          "jgeTarget": "#dec:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#ti:c1",
+          "jgeTarget": "#accepted:p2"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr:c0",
+          "jgeTarget": "#ib:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c0",
+          "jgeTarget": "#vr:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c0",
+          "jgeTarget": "#vr.2:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#r:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.3:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c1",
+          "jgeTarget": "#vr.7:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c2",
+          "jgeTarget": "#ib:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#accepted:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c3",
+          "jgeTarget": "#ti:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c4",
+          "jgeTarget": "#ib:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c6",
+          "jgeTarget": "#ib:p3"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c7",
+          "jgeTarget": "#vr.4:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c8",
+          "jgeTarget": "#vr.8:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c9",
+          "jgeTarget": "#ti:p3"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c10",
+          "jgeTarget": "#accepted:p3"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.1:c11",
+          "jgeTarget": "#accepted:p4"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c12",
+          "jgeTarget": "#ib:p4"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c13",
+          "jgeTarget": "#ib:p5"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.1:c15",
+          "jgeTarget": "#ti:p4"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.2:c0",
+          "jgeTarget": "#f:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.2:c1",
+          "jgeTarget": "#f:p1"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.3:c0",
+          "jgeTarget": "#ti:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.3:c1",
+          "jgeTarget": "#dec:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.4:c0",
+          "jgeTarget": "#deny:p1"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.4:c1",
+          "jgeTarget": "#ti:p2"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.6:c0",
+          "jgeTarget": "#accepted:p0"
+        },
+        {
+          "jgeRelation": "ProtoFact",
+          "jgeSource": "#vr.7:c0",
+          "jgeTarget": "#deny:p0"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.8:c0",
+          "jgeTarget": "#deny:p2"
+        },
+        {
+          "jgeRelation": "PersistentFact",
+          "jgeSource": "#vr.8:c1",
+          "jgeTarget": "#deny:p3"
+        },
+        {
+          "jgeRelation": "LessAtoms",
+          "jgeSource": "#deny",
+          "jgeTarget": "#ib"
+        }
+      ],
+      "boundary": "One legal topological order of the native partial schedule, not a unique total schedule. Backend events share the acceptance rule and do not independently prove Python backend execution."
+    }
+  },
+  "all_checks_completed": true,
+  "audit_artifact_sha256": {
+    ".gitattributes": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+    "REPORT.zh-CN.md": "dcfac29532e02e283531b8c52e54fcf315c0a976e7fffaa91da710d5a98d7d2e",
+    "scenario_A_budget1.witness.json": "668f62187000b7bebd763e4fc4c7ea55aa5cda0c049828e9cdd2f9d01279209b",
+    "scenario_A_budget1.witness.zh-CN.md": "61c1142375411277fbacc87c3a3fd420178f2a691c2d68ad928391bd4fc6372f",
+    "scenario_B_budget0.witness.json": "cabeb59e0d674242bd6a2075806d2afd3268600f6ce66ceb25b872bf0afab853",
+    "scenario_B_budget0.witness.zh-CN.md": "27117fb233b3c53046bcfaf8219de966d4b696fe325d8b610922d5af00451d9f"
+  }
+}

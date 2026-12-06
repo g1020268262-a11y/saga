@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "-DZERO_BUDGET",
+    "-DNO_FORWARD",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--prove",
+    "--output=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/proof.spthy",
+    "--output-json=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/traces.json",
+    "--output-dot=/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/model/control_no_forward/traces.dot",
+    "/mnt/d/Users/10202/Desktop/saga/proofs/otk_transfer/implementation/evidence/20261204T071700532503Z/inputs/proofs/otk_transfer/implementation/saga_otk_source.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 14.1
+}

@@ -8,11 +8,11 @@
 \subsection{接触策略匹配错误}
 \label{subsec:policy-evaluation-consistency}
 
-对于发送方 \nolinkurl{alice@example.com:agent}，设置预算为 $-1$ 的规则 \nolinkurl{alice@example.com:*} 和预算为 $10$ 的全通配规则。当拒绝规则位于允许规则之前时，Tamarin 对 Provider 预算一致性，以及 OTK 发放、ACT 签发和应用请求接受须具有先前预期允许决策的四项安全性质均返回 \texttt{falsified}；预期拒绝而应用请求被接受的存在性引理返回 \texttt{verified}。
+对于发送方 \nolinkurl{alice@example.com:agent}，设置预算为 $-1$ 的规则 \nolinkurl{alice@example.com:*} 和预算为 $10$ 的全通配规则 \texttt{*}。当拒绝规则位于允许规则之前时，Tamarin 对 Provider 预算一致性，以及 OTK 发放、ACT 签发和应用请求接受须具有先前预期允许决策的四项安全性质均返回 \texttt{falsified}；预期拒绝而应用请求被接受的存在性引理返回 \texttt{verified}。
 
-反例中，预期预算为 $-1$，而 Provider 与接收方均求值得到 $10$，分别发放 OTK 和签发 ACT。发送方成功解密 ACT，其应用请求被接收方接受。请求接受与此前 ACT 签发及解密的对应性质均返回 \texttt{verified}。
+反例中，预期预算为 $-1$，但 Provider 与接收方均求值得到 $10$。Provider 发放 OTK，接收方签发 ACT，发送方成功解密后，其本应被拒绝的应用请求仍获接受。在模型设定的身份绑定与认证信道下，Tamarin 验证了请求接受仍以此前的 ACT 签发和解密为前提。
 
-该错误源于匹配函数更新预算时未同步更新当前最佳匹配规则 \texttt{best\_pattern}，导致后续低优先级规则覆盖高优先级规则对应的预算。Provider 与接收方采用相同的匹配函数，因此该错误影响了后续通信授权~\cite{sagaReferenceImpl2026}。
+匹配函数更新预算时未同步更新 \texttt{best\_pattern}，使低优先级规则覆盖高优先级规则对应的预算~\cite{sagaReferenceImpl2026}。两端采用相同的匹配函数，因而在各自的授权检查中出现了同样的策略求值错误。
 
 交换两条规则的顺序后，Provider 拒绝发放 OTK；单一全通配允许规则下应用请求接受可达，单一全通配拒绝规则下 OTK 发放请求被拒绝。三个对照配置中，预期拒绝而应用请求被接受的轨迹均不可达。
 
@@ -23,11 +23,11 @@
 
 在允许 OTK 转交且 Provider 与接收方均允许 $B,C$ 通信的配置中，发送方在自身 OTK 领取额度耗尽后，仍可使用其他发送方领取的 OTK 获得新的 ACT。Tamarin 对领取者与实际使用者身份一致性及领取额度为 $1$ 时同一发送方至多成功使用一枚不同 OTK 的两项安全性质均返回 \texttt{falsified}；额度耗尽后利用转交 OTK 完成通信的存在性引理返回 \texttt{verified}。
 
-反例中，Provider 分别向 $B$ 和 $C$ 发放一枚 OTK。$C$ 使用自己领取的 OTK 获得并解密接收方签发的 ACT，随后提交的首次应用请求由接收方接受。随后，Provider 因 $C$ 的领取额度耗尽而拒绝再次发放。$B$ 将自己领取且尚未消费的 OTK 公钥转交给 $C$；$C$ 以自身登记身份、PAC 和私钥申请 ACT，成功解密令牌并使其首次应用请求被接收方接受。由此，Provider 向 $C$ 发放了 $1$ 枚 OTK，而 $C$ 成功使用了 $2$ 枚不同的 OTK。请求接受与此前 ACT 签发及解密的对应性质返回 \texttt{verified}。
+基准反例中，Provider 向两名发送方各发放一枚 OTK，并在 $C$ 的领取额度耗尽后拒绝再次发放。接收方接受了两个绑定 $C$ 的 PAC 的 ACT 对应的请求，每个 ACT 通过不同的 OTK 建立。Tamarin 验证了请求接受与此前 ACT 签发及解密的对应性质。
 
-该问题源于 OTK 未与领取者身份绑定。Provider 按发送方身份维护 OTK 领取额度，而接收方在签发 ACT 时检查当前发送方的身份、本地接触许可及 OTK 消费状态，无法据此判断该 OTK 是否由当前发送方领取。在上述配置中，按发送方限制 OTK 发放次数，以及单枚 OTK 至多发放一次和至多消费一次的性质均返回 \texttt{verified}，但转交仍使 $C$ 成功使用超过自身领取额度的 OTK。
+接收方检查当前发送方和 OTK 的消费状态，但不核验原始领取者。Tamarin 验证了原有发放限制和单次消费约束，发放与使用仍可对应不同发送方。源码核查还表明，Provider 在零预算时拒绝发放 OTK，而接收方的策略检查仅拒绝负预算。ACT 初始请求额度由独立配置设定~\cite{sagaReferenceImpl2026}。
 
-在禁止 OTK 转交的配置中，$B,C$ 的正常通信均可达，两项安全性质返回 \texttt{verified}；当 Provider 与接收方均拒绝 $C$ 时，$C$ 无法利用 OTK 获得接收方签发的 ACT，其应用请求也不被接收方接受，而 $B$ 的正常通信仍可达；该配置中两项安全性质返回 \texttt{verified}。
+在禁止 OTK 转交的配置中，$B,C$ 的正常通信均可达，两项安全性质返回 \texttt{verified}；当 Provider 与接收方均显式拒绝 $C$ 时，$C$ 无法利用 OTK 获得接收方签发的 ACT，其应用请求也不被接收方接受，而 $B$ 的正常通信仍可达；该配置中两项安全性质返回 \texttt{verified}。
 
 \subsection{ACT 并发请求额度超限}
 \label{subsec:act-concurrent-quota}

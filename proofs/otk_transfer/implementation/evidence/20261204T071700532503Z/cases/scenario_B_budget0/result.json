@@ -1,0 +1,386 @@
+{
+  "case_id": "scenario_B_budget0",
+  "execution_status": "completed",
+  "C_Provider_budget": 0,
+  "C_receiver_budget": 0,
+  "identities": {
+    "A": "receiver@example.com:agent",
+    "B": "senderb@example.com:agent",
+    "C": "senderc@example.com:agent"
+  },
+  "fixture_boundaries": [
+    "A fresh loopback MongoDB is supplied by the runner; no existing database is used.",
+    "CA downloader factories return a locally generated CA; production CA.verify remains unchanged.",
+    "Registration records and cryptographically signed cards/stamps are seeded locally, not registered through HTTP.",
+    "Local X.509 fixture certificates use explicit UTC validity and BasicConstraints; certificate-generation and CA-download lifecycle are outside this test.",
+    "Provider signing keys/certificate are preloaded; its actual constructor loads them normally.",
+    "Endpoint/CA-path configuration is overridden only within the fixture to point to loopback services.",
+    "Werkzeug serves the unmodified Provider app over certificate-required TLS; its normal handler extracts the real peer certificate.",
+    "A one-connection listener uses Agent.listen-equivalent TLS1.3 settings and calls the unmodified Agent.handle_i_agent_connection.",
+    "The initiating client is scripted using production Agent.send/recv, C's own card/certificate/SAC, and production ACT decryption/storage.",
+    "The receiver runs unmodified receive_conversation/token_is_valid; CountingBackend replaces only external LLM/tools with a deterministic response.",
+    "The client closes after one application response; it does not send TASK_FINISHED, so the ACT remains available for state inspection."
+  ],
+  "access_attempts": [
+    {
+      "attempt": "C_initial_zero_access",
+      "sender": "C",
+      "HTTP_status": 403,
+      "body": {
+        "message": "Access denied."
+      },
+      "before": {
+        "provider_counter": [],
+        "provider_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "provider_OTK_signatures": [
+          "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+          "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+        ],
+        "receiver_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "active_ACTs": {},
+        "backend_call_count": 0
+      },
+      "after": {
+        "provider_counter": [],
+        "provider_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "provider_OTK_signatures": [
+          "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+          "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+        ],
+        "receiver_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "active_ACTs": {},
+        "backend_call_count": 0
+      },
+      "released_OTK_fingerprints": []
+    },
+    {
+      "attempt": "B_access_for_forwarding",
+      "sender": "B",
+      "HTTP_status": 200,
+      "body": {
+        "aid": "receiver@example.com:agent",
+        "device": "e2-loopback",
+        "IP": "127.0.0.1",
+        "port": 12345,
+        "agent_cert": {
+          "$binary": {
+            "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJzRENDQVdLZ0F3SUJBZ0lVVHJKSXV3bFZTNm05UHdkVlE4cE5wSmxuYytnd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBM1doY05Nall4TWpBMU1EY3hOekEzV2pCR01SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01TTXdJUVlEVlFRRERCcHlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRwaFoyVnVkREFxTUFVR0F5dGxjQU1oQUFwbjhXVEhwL0Vpc1lheEE5WDJZYm5hWnVCSQpzdTdvdWtIYmU2Ymt0WE52bzJ3d2FqQU1CZ05WSFJNQkFmOEVBakFBTUJvR0ExVWRFUVFUTUJHQ0NXeHZZMkZzCmFHOXpkSWNFZndBQUFUQWRCZ05WSFE0RUZnUVVCdk14ektWSkE3UW8vclN2am5sZjNkZU84RmN3SHdZRFZSMGoKQkJnd0ZvQVVNRjB4RjBhbUJUb3ZXTGdtOG8rVVFXMzBGUHN3QlFZREsyVndBMEVBSGszN0FRcE1jblhnU1VwQgpiUHNCakMwZ3htbVNsUXZ5SGZraUpQdklZbEhKNHJKb1hoUHFESElBMG13aGROV21ZN3RjYWlTUVBPaHF4TUFYCkxFWEhCQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+            "subType": "00"
+          }
+        },
+        "pac": {
+          "$binary": {
+            "base64": "wpBIDZS5yShEDYa74iNq7lUvyLTfwZQGgs81JYlxACI=",
+            "subType": "00"
+          }
+        },
+        "agent_sig": {
+          "$binary": {
+            "base64": "Fxrm0CZjpc+ZKt7iRhiwA4aiv04l58S9RzYPtv3Q+tkcxgzb9by8fBSo1nv2lg8p7/q6hz+RFmhgyVY+NGvOBg==",
+            "subType": "00"
+          }
+        },
+        "one_time_keys": [
+          {
+            "$binary": {
+              "base64": "mAhT+9LPtFYztv0loFT33egwVd/iJv5kQ9R47RAkNUk=",
+              "subType": "00"
+            }
+          }
+        ],
+        "one_time_key_sigs": [
+          {
+            "$binary": {
+              "base64": "gY4nzz3xGuqbBIkkSr2dABLweSZb81mNv3g4Q197es+hwvKypRRWmZbqV03fz0fKVjmz7KdGH7MR5xn07OWZDg==",
+              "subType": "00"
+            }
+          }
+        ],
+        "crt_u": {
+          "$binary": {
+            "base64": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJxakNDQVZ5Z0F3SUJBZ0lVQnk2RnBXVnc2c295UEMzVEZ2d0JZa3d3eFFzd0JRWURLMlZ3TUR3eEh6QWQKQmdOVkJBb01GbE5CUjBFZ1JUSWdiRzlqWVd3Z2NtVnpaV0Z5WTJneEdUQVhCZ05WQkFNTUVITmhaMkV0WlRJdApiRzlqWVd3dFkyRXdIaGNOTWpZeE1qQTBNRGN4TWpBM1doY05Nall4TWpBMU1EY3hOekEzV2pCQU1SOHdIUVlEClZRUUtEQlpUUVVkQklFVXlJR3h2WTJGc0lISmxjMlZoY21Ob01SMHdHd1lEVlFRRERCUnlaV05sYVhabGNrQmwKZUdGdGNHeGxMbU52YlRBcU1BVUdBeXRsY0FNaEFFMnNaRy9XT2VYWDFVMSt3QVBIaExVWDdoZkNBRmg0YTljTgoyZ2pzZnRZVW8yd3dhakFNQmdOVkhSTUJBZjhFQWpBQU1Cb0dBMVVkRVFRVE1CR0NDV3h2WTJGc2FHOXpkSWNFCmZ3QUFBVEFkQmdOVkhRNEVGZ1FVbHExaEtSL1IyN1IvVmN1dTQwTlZJYlZkTWdvd0h3WURWUjBqQkJnd0ZvQVUKTUYweEYwYW1CVG92V0xnbThvK1VRVzMwRlBzd0JRWURLMlZ3QTBFQTNZRXlTYUhCR1dGU0phdTE3czc0bGJaRQpiM2NKZnhRUHVoVkIrR3NEVVlnd3d4dW1aMWl3SlhGRk5OUVdrM0szWWhkSXlKbmNnZ3hhak5haU1rQVlDdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+            "subType": "00"
+          }
+        }
+      },
+      "before": {
+        "provider_counter": [],
+        "provider_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "provider_OTK_signatures": [
+          "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+          "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+        ],
+        "receiver_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "active_ACTs": {},
+        "backend_call_count": 0
+      },
+      "after": {
+        "provider_counter": [
+          {
+            "aid": "senderb@example.com:agent",
+            "budget": 0
+          }
+        ],
+        "provider_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+        ],
+        "provider_OTK_signatures": [
+          "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b"
+        ],
+        "receiver_OTKs": [
+          "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+          "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+        ],
+        "active_ACTs": {},
+        "backend_call_count": 0
+      },
+      "released_OTK_fingerprints": [
+        "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "attempt": "C_forwarded_B_OTK",
+      "OTK_original_recipient": "B",
+      "OTK_sha256": "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319",
+      "authenticated_sender": "senderc@example.com:agent",
+      "submitted_PAC": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM=",
+      "backend_before": 0,
+      "ACT_received": true,
+      "application_sent": true,
+      "application_response_received": true,
+      "backend_after": 1,
+      "thread_errors": [],
+      "TLS_version": "TLSv1.3",
+      "receiver_certificate_sha256": "416f1eb153e890457e94c36cec5e76c222d96bee0c6ae573e0df7b2c1d565d8e",
+      "handshake_response_keys": [
+        "token"
+      ],
+      "ACT_sha256": "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646",
+      "decrypted_ACT": {
+        "nonce": "d6akiMcPTEqy5n4B",
+        "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+        "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+        "communication_quota": 50,
+        "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+      },
+      "A_ACT_before_application": {
+        "nonce": "d6akiMcPTEqy5n4B",
+        "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+        "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+        "communication_quota": 50,
+        "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+      },
+      "decrypt_matches_A_record": true,
+      "ACT_PAC_matches_C": true,
+      "ACT_initial_request_quota": 50,
+      "ACT_initial_quota_positive": true,
+      "ACT_initially_unexpired": true,
+      "C_received_token_is_valid": true,
+      "application_query": "local-e2-application-C_forwarded_B_OTK",
+      "application_response": {
+        "msg": "E2_ACK:local-e2-application-C_forwarded_B_OTK",
+        "ACT_sha256": "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646"
+      },
+      "response_ACT_matches": true,
+      "response_matches_backend": true,
+      "A_ACT_after_application": {
+        "nonce": "d6akiMcPTEqy5n4B",
+        "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+        "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+        "communication_quota": 49,
+        "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+      },
+      "receiver_thread_terminated": true,
+      "backend_delta": 1,
+      "application_accepted": true,
+      "outcome": "application_accepted"
+    }
+  ],
+  "structural_checks": [
+    {
+      "name": "initial_Provider_receiver_OTK_pools_match",
+      "passed": true
+    },
+    {
+      "name": "initial_ACTs_empty",
+      "passed": true
+    },
+    {
+      "name": "effective_Provider_C_budget_matches_input",
+      "passed": true
+    },
+    {
+      "name": "effective_receiver_C_budget_matches_input",
+      "passed": true
+    },
+    {
+      "name": "C_initial_zero_access_denial_did_not_change_state",
+      "passed": true
+    },
+    {
+      "name": "B_access_for_forwarding_released_one_OTK",
+      "passed": true
+    },
+    {
+      "name": "B_access_for_forwarding_Provider_consumed_only_issued_OTK",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_receiver_thread_terminated",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_transport_completed_without_error",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_decrypted_ACT_matches_A_record",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_ACT_bound_to_C_PAC",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_ACT_quota_equals_configured_Q_MAX",
+      "passed": true
+    },
+    {
+      "name": "C_forwarded_B_OTK_one_application_debits_one_ACT_unit",
+      "passed": true
+    },
+    {
+      "name": "backend_count_matches_observed_accepted_applications",
+      "passed": true
+    }
+  ],
+  "provider_rules": [
+    {
+      "pattern": "senderb@example.com:agent",
+      "budget": 1
+    },
+    {
+      "pattern": "senderc@example.com:agent",
+      "budget": 0
+    }
+  ],
+  "receiver_rules": [
+    {
+      "pattern": "senderb@example.com:agent",
+      "budget": 1
+    },
+    {
+      "pattern": "senderc@example.com:agent",
+      "budget": 0
+    }
+  ],
+  "configured_Q_MAX": 50,
+  "effective_matcher_budgets": {
+    "Provider_B": 1,
+    "Provider_C": 0,
+    "receiver_B": 1,
+    "receiver_C": 0
+  },
+  "before": {
+    "provider_counter": [],
+    "provider_OTKs": [
+      "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+      "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+    ],
+    "provider_OTK_signatures": [
+      "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b",
+      "e42a2cf352ee992c000af684c5f1fe4079521660de839c86e2c694a2531ab311"
+    ],
+    "receiver_OTKs": [
+      "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c",
+      "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+    ],
+    "active_ACTs": {},
+    "backend_call_count": 0
+  },
+  "forwarding": {
+    "sender": "B",
+    "recipient": "C",
+    "OTK_sha256": "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319",
+    "only_public_OTK_shared": true,
+    "unused_at_A_before_forward": true
+  },
+  "after": {
+    "provider_counter": [
+      {
+        "aid": "senderb@example.com:agent",
+        "budget": 0
+      }
+    ],
+    "provider_OTKs": [
+      "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+    ],
+    "provider_OTK_signatures": [
+      "8e6287bb0d5120920f5232b215816d1b30ecb2930277c510b1970a815bb7699b"
+    ],
+    "receiver_OTKs": [
+      "c7ba2b5dc822636f1e056689b3d0fbf18d01d4083448aef46cc99a56f31f2d6c"
+    ],
+    "active_ACTs": {
+      "fb028391b4ec2346e467e72db39549a8b381565c484b6203761d64c93cd15646": {
+        "nonce": "d6akiMcPTEqy5n4B",
+        "issue_timestamp": "2026-12-04T07:17:07.909948+00:00",
+        "expiration_timestamp": "2026-12-04T08:17:07.909948+00:00",
+        "communication_quota": 49,
+        "recipient_pac": "0pce/LM6FegRHa7aV+2vCyEm2cx6zR2ypobKHthT5VM="
+      }
+    },
+    "backend_call_count": 1
+  },
+  "backend_calls": [
+    {
+      "number": 1,
+      "agent": "A",
+      "query": "local-e2-application-C_forwarded_B_OTK",
+      "initiating_agent": false,
+      "response": "E2_ACK:local-e2-application-C_forwarded_B_OTK"
+    }
+  ],
+  "Provider_issuance_counts": {
+    "B": 1,
+    "C": 0
+  },
+  "C_successful_distinct_OTKs": [
+    "e908849544a84f54fcfaa2548b1e2ddd77982ea8788c724553969d7d853c9319"
+  ],
+  "C_application_success_count": 1,
+  "structural_checks_passed": true,
+  "loaded_production_modules": {
+    "agent_backend/config.py": "f29c62f1533bf18f74f7c442f462766351d95aaee4699c305d1e7437b9534a12",
+    "saga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "saga/agent.py": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+    "saga/ca/CA.py": "c27b9e81b7db1dcbccdb54c52d4de2ce3ab883c82aefa2503dd0b6e714819480",
+    "saga/common/contact_policy.py": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+    "saga/common/crypto.py": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+    "saga/common/logger.py": "07f22cf22244d5dfc9afca3d2e549ee01a5be7474a98acc493f0c4ea3e04afc9",
+    "saga/common/overhead.py": "f3e1a37f5a3625a890ca7d3464fb79c2cd3e49b49fec99735ca07682215ae5e3",
+    "saga/config.py": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+    "saga/local_agent.py": "af0d127f5de32505dca768297418559332fea111fb5828abbf2fe2c4b2421166",
+    "saga/provider/provider.py": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e"
+  }
+}

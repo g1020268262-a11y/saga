@@ -1,0 +1,51 @@
+Traceback (most recent call last):
+  File "D:\Users\10202\Desktop\saga\proofs\otk_transfer\implementation\run_experiment.py", line 240, in main
+    with isolated_mongo(args.mongod, runtime, archive) as (uri, mongo):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\develop\python\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\otk_transfer\implementation\run_experiment.py", line 113, in isolated_mongo
+    info = client.server_info()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2340, in server_info
+    self.admin.command(
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\database.py", line 946, in command
+    return self._client._retryable_read(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2061, in _retryable_read
+    return self._retry_internal(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\_csot.py", line 126, in csot_wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2022, in _retry_internal
+    ).run()
+      ^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 2890, in run
+    res = self._read() if self._is_read else self._write()
+          ^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3118, in _read
+    self._server = self._get_server()
+                   ^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 3063, in _get_server
+    return self._client._select_server(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\mongo_client.py", line 1862, in _select_server
+    server = topology.select_server(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 357, in select_server
+    server = self._select_server(
+             ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 331, in _select_server
+    servers = self.select_servers(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 249, in select_servers
+    server_descriptions = self._select_servers_loop(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Users\10202\Desktop\saga\proofs\consumer_validation\.runtime\venv\Lib\site-packages\pymongo\synchronous\topology.py", line 297, in _select_servers_loop
+    raise ServerSelectionTimeoutError(
+pymongo.errors.ServerSelectionTimeoutError: 127.0.0.1:60017: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms), Timeout: 0.5s, Topology Description: <TopologyDescription id: 6b126815d4232b17769df9fb, topology_type: Unknown, servers: [<ServerDescription ('127.0.0.1', 60017) server_type: Unknown, rtt: None, error=AutoReconnect('127.0.0.1:60017: [WinError 10013] 以一种访问权限不允许的方式做了一个访问套接字的尝试。 (configured timeouts: socketTimeoutMS: 20000.0ms, connectTimeoutMS: 20000.0ms)')>]>
