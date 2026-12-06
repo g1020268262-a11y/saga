@@ -5,7 +5,7 @@
 \section{形式化建模与验证设置}
 \label{sec:formal-modeling-analysis-setup}
 
-Tamarin 使用线性事实表示有序规则遍历、有界额度和密钥的一次性消费，并在同一符号框架中描述密码学操作。基于这一表示，分别建立接触策略匹配与 OTK 发放和使用的符号模型。已获授权的发送方在多个并发连接中复用同一有效 ACT 时，额度约束的执行依赖于各连接对共享状态的操作如何交错。采用 TLA$^{+}$ 对这一过程建模，并使用 TLC 检查累计请求准入上限。
+Tamarin 使用线性事实表示有序规则遍历、有界额度和密钥的一次性消费，并在同一符号框架中描述密码学操作。基于这一表示，分别建立接触策略匹配与 OTK 发放和使用的符号模型。已获授权的发送方在多个并发连接中复用同一有效 ACT 时，额度约束的执行依赖于各连接对共享状态的操作如何交错。采用 TLA$^{+}$ 对这一过程建模，并使用 TLA$^{+}$ 模型检查器 TLC 检查累计请求准入上限。
 
 两个 Tamarin 模型均将发送方身份与 PAC 的对应关系设为初始事实，使用包含通信双方身份的私有事实表示经过身份认证的 TLS 通信。模型使用 Diffie--Hellman（DH）等式理论、带域标签的哈希密钥派生函数（Key Derivation Function，KDF）和理想对称加密表示密码学操作。ACT 加密前的明文包含发送方 PAC，以表示令牌与发送方访问控制公钥之间的绑定关系。
 
@@ -16,7 +16,7 @@ Tamarin 使用线性事实表示有序规则遍历、有界额度和密钥的一
 
 为追踪策略求值偏差如何影响 OTK 发放、ACT 签发与解密及请求接受，Tamarin 分别建模规范侧和实现侧的规则选择。两个选择过程在遍历规则时，以线性事实记录当前位置、最佳分值及预算。模型中的 Provider 与接收方均执行实现侧选择过程。独立策略求值程序与参考实现匹配函数在相同输入下分别核对两侧的求值结果。
 
-模型针对一对固定代理的首次通信，所检查的配置采用非零规则预算。依据参考实现，Provider 要求预算大于 $0$，接收方仅在预算小于 $0$ 时拒绝~\cite{sagaReferenceImpl2026}。第~\ref{subsec:otk-issuance-use} 节讨论参考实现中的这一边界。预算一致性由以下 Tamarin 引理表达：
+模型针对一对固定代理的首次通信，所检查的配置采用非零规则预算。依据参考实现，Provider 要求预算大于 $0$，接收方仅在预算小于 $0$ 时拒绝~\cite{sagaReferenceImpl2026}。第~\ref{subsec:otk-issuance-use-model} 节和第~\ref{subsec:otk-issuance-use} 节进一步分析这一边界差异与 OTK 转交的组合影响。预算一致性由以下 Tamarin 引理表达：
 
 \begingroup
 \renewcommand{\verbatimsize}{\footnotesize}
@@ -39,11 +39,9 @@ lemma policy_budget_agreement:
 \subsection{OTK 发放与使用模型}
 \label{subsec:otk-issuance-use-model}
 
-模型包含 Provider $P$、接收方 $A$ 和发送方 $B,C$。初始化时，$A$ 持有两枚 OTK，$B$ 和 $C$ 各有一次不可补充的 OTK 领取额度。模型使用线性事实表示 Provider 的领取额度、待发放 OTK 和接收方尚未消费的 OTK。Provider 发放 OTK 时消耗对应的领取额度和待发放密钥，接收方签发 ACT 时消耗相应的 OTK；发送方通过持久事实保存已获得的 OTK 公钥。
+为检验按身份实施的 OTK 发放限制能否约束实际通信授权，本文在理想认证信道下建立有限配置 Tamarin 模型，包含 Provider $P$、接收方 $A$ 和已注册发送方 $B$、$C$，初始有两枚可用 OTK。模型记录领取额度、发放归属与未消费密钥，并允许 $B$ 将未使用的 OTK 转交给 $C$；$C$ 使用自身身份及密钥材料建立 ACT。
 
-威胁模型允许 $B$ 将已领取的 OTK 公钥转交一次。基准配置中，Provider 与接收方均允许 $B,C$ 通信，两者各有一次领取额度。对照配置分别禁止转交，或在两端的授权检查中显式拒绝 $C$。模型将拒绝表示为策略判定结果，未设置零预算配置。转交使 $C$ 可获得绑定自身 PAC 的 ACT，后续请求无需由 $B$ 代发。
-
-模型检查原有的按发送方 OTK 发放次数限制及每枚 OTK 至多发放一次、消费一次的约束。在这些原有约束之外，检查领取者与实际使用者的身份一致性，并在每个发送方领取额度为 $1$ 的配置下，检查同一发送方成功使用的不同 OTK 数量是否至多为一枚。成功使用以接收方签发 ACT、发送方解密及接收方接受该 ACT 对应的首次应用请求为判据。领取者与实际使用者的身份一致性由以下 Tamarin 引理表达：
+基准配置中 $B$、$C$ 的领取预算均为 1；零预算配置中 $C$ 的预算为 0，$P$ 拒绝发放而 $A$ 的非负预算检查仍允许其通过。除发放和一次性消费限制外，模型检验成功使用的 OTK 是否由 $P$ 发放给同一发送方，以及使用数量是否符合相应预算。成功使用以首次应用请求获准为判据，模型同时检查其与此前 ACT 签发和解密的对应关系。
 
 \begingroup
 \renewcommand{\verbatimsize}{\footnotesize}
@@ -53,13 +51,12 @@ lemma policy_budget_agreement:
 lemma successful_use_requires_issue_to_same_sender:
   "All a s k t pac #i.
      RequestAccepted(a, s, k, t, pac) @i
-     ==> (Ex #j.
-       ProviderIssue(a, s, k) @j & j < i)"
+     ==> (Ex #j. ProviderIssue(a, s, k) @j & j < i)"
 \end{verbatim}
 \end{minipage}
 \endgroup
 
-其中，\texttt{ProviderIssue} 表示 Provider 发放 OTK 的事件，\texttt{RequestAccepted} 表示接收方接受应用请求的事件。该性质要求每个成功接受的应用请求均对应此前向同一发送方发放同一 OTK 的事件。模型同时检查请求接受与相应 ACT 签发及发送方解密的对应关系。
+其中，\texttt{ProviderIssue} 与 \texttt{RequestAccepted} 分别表示 $P$ 发放 OTK 与 $A$ 接受应用请求的事件。对照配置包括禁止转交、在两端或仅接收方侧以负预算显式拒绝 $C$，以及将 ACT 初始请求额度设为 0 的反事实配置。参考实现实验~\cite{sagaReferenceImpl2026} 使用本地注册与证书夹具、主动发送端、真实 TLS 通信和 MongoDB，以及未修改的 Provider 与接收端授权路径和计数后端，检验两种转交场景及接收方负预算对照。
 
 \subsection{ACT 并发请求额度模型}
 \label{subsec:act-quota-model}
@@ -86,4 +83,4 @@ ReceiverQuotaSafety == Accepted <= InitialQuota
 
 其中，\texttt{Accepted} 表示各连接完成额度扣减操作的请求总数，即 \texttt{ADebit} 的累计执行次数，不等同于余额实际减少量或后端调用次数。TLC 检查请求额度安全不变量，以及状态类型和额度、请求计数之间的一致性。有限状态检查将初始请求额度设为 $1$，设置两个连接，每个连接最多提交一个请求，保持令牌元数据有效，并采用无传输故障的配置。
 
-基于参考实现分别开展串行与并发请求实验，采用内存字节流传递消息和记录调用次数的测试后端。并发实验在原生 ACT 有效性检查成功返回后、额度扣减锁获取前设置线程屏障，使两个连接均通过有效性检查后再执行额度扣减，记录后端调用次数及剩余请求额度。
+参考实现实验~\cite{sagaReferenceImpl2026} 采用本地身份与 ACT 夹具、内存字节流和计数后端，以隔离原生授权与请求处理路径。并发实验在 ACT 有效性检查通过后、获取额度扣减锁前暂停各连接，选定不修改校验或扣减逻辑的执行交错。分别测试 2、4、8 个连接及对应串行对照，每组重复三次。

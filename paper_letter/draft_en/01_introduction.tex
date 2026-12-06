@@ -9,10 +9,10 @@ Multi-agent communication requires authentication of both parties and control ov
 
 The original SAGA study used ProVerif~\cite{blanchet2016proverif} to analyze agent--Provider authentication, inter-agent authentication, and ACT confidentiality~\cite{syros2025saga}. These properties do not guarantee correct authorization enforcement. Rule selection, OTK issuance and use, and concurrent ACT quota updates require separate analysis.
 
-Using SAGA's protocol specification and reference implementation~\cite{syros2025sagaV2,sagaReferenceImpl2026}, we formally analyze contact-policy matching and OTK issuance and use with Tamarin~\cite{meier2013tamarin}, model and verify ACT request quotas under concurrency with TLA$^{+}$ (Temporal Logic of Actions)~\cite{lamport2002specifying}, and complement these analyses with reference-implementation experiments. We identify three issues:
+Using SAGA's extended protocol specification~\cite{syros2025sagaV2} and reference implementation~\cite{sagaReferenceImpl2026}, we formally analyze contact-policy matching and OTK issuance and use with Tamarin~\cite{meier2013tamarin}, model and verify ACT request quotas under concurrency with TLA$^{+}$ (Temporal Logic of Actions)~\cite{lamport2002specifying}, and complement these analyses with reference-implementation experiments. We identify three issues:
 
 (1) The matcher fails to select the most specific matching rule, allowing a sender that should be denied access to obtain an ACT.
 
-(2) OTKs are not bound to the senders to which they are issued. An authorized sender can therefore obtain new ACTs using OTKs issued to and forwarded by other senders after exhausting its own retrieval quota.
+(2) OTK consumption is not bound to the original requester, allowing a sender to obtain new communication authorization through forwarding despite an exhausted retrieval quota or a zero initial issuance budget.
 
 (3) ACT validation and quota deduction do not form a single atomic operation. Concurrent connections can therefore cause the receiver to process more requests than the token's initial quota permits.

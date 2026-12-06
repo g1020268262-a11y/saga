@@ -9,11 +9,11 @@
 
 SAGA 原有研究采用 ProVerif~\cite{blanchet2016proverif} 对代理与 Provider 之间的通信认证、代理间通信认证以及 ACT 机密性进行了形式化分析~\cite{syros2025saga}。然而，通信认证与 ACT 机密性并不足以保证授权机制的正确执行。代理间通信还受到接触策略、OTK 发放与使用以及 ACT 请求额度的限制，因此有必要进一步分析这些授权机制在协议执行过程中的安全性。
 
-本文依据 SAGA 的协议规范与参考实现~\cite{syros2025sagaV2,sagaReferenceImpl2026}，采用 Tamarin~\cite{meier2013tamarin} 对接触策略匹配及 OTK 发放与使用进行形式化分析，采用 TLA$^{+}$~\cite{lamport2002specifying} 对 ACT 并发请求额度进行建模与验证，并结合参考实现实验开展安全分析。主要研究发现如下：
+本文依据 SAGA 的扩展协议规范~\cite{syros2025sagaV2} 与参考实现~\cite{sagaReferenceImpl2026}，采用 Tamarin~\cite{meier2013tamarin} 对接触策略匹配及 OTK 发放与使用进行形式化分析，采用 TLA$^{+}$~\cite{lamport2002specifying} 对 ACT 并发请求额度进行建模与验证，并结合参考实现实验开展安全分析。主要研究发现如下：
 
 （1）接触策略匹配函数未能正确选择最匹配的规则，使本应被拒绝的发送方能够获得 ACT。
 
-（2）OTK 未与领取者身份绑定，使获准通信的发送方在自身 OTK 领取额度耗尽后，仍可使用其他发送方领取并转交的 OTK 获得新的 ACT。
+（2）OTK 的实际消费不受原领取者身份约束，使发送方即使耗尽自身领取额度或初始领取预算为零，仍可能通过转交获得新的通信授权。
 
 （3）ACT 有效性检查与额度扣减未在同一原子操作内完成，使同一 ACT 的并发使用可能导致接收方处理的请求数超过 ACT 的初始请求额度。
 

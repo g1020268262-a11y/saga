@@ -42,7 +42,7 @@ South China Normal University, Guangzhou 510631, China.}
 % Keep natural heading and paragraph spacing; leave spare space at column bottoms.
 \raggedbottom
 \begin{summary}
-Using Tamarin and TLA$^{+}$ (Temporal Logic of Actions), together with reference-implementation experiments, we analyze authorization in SAGA (Security Architecture for Governing Agentic Systems), an architecture for AI (artificial intelligence) agents. A sender that should be denied access can obtain an ACT (access control token); an authorized sender can obtain new tokens using forwarded OTKs (one-time public keys) after exhausting its own OTK retrieval quota; and concurrent use of the same token can cause requests beyond its authorized quota to be processed.
+Using Tamarin, TLA$^{+}$ (Temporal Logic of Actions), and reference-implementation experiments, we analyze authorization in SAGA (Security Architecture for Governing Agentic Systems) for AI (artificial intelligence) agents. Contact-policy prioritization errors admit denied senders; forwarded OTKs (one-time public keys) bypass per-sender limits, including zero budgets; and concurrent ACT (access control token) reuse permits requests beyond authorized quotas.
 \end{summary}
 \begin{keywords}
 AI agents, SAGA, formal analysis, access control, protocol security
