@@ -56,7 +56,7 @@ lemma successful_use_requires_issue_to_same_sender:
 \end{minipage}
 \endgroup
 
-其中，\texttt{ProviderIssue} 与 \texttt{RequestAccepted} 分别表示 $P$ 发放 OTK 与 $A$ 接受应用请求的事件。对照配置包括禁止转交、在两端或仅接收方侧以负预算显式拒绝 $C$，以及将 ACT 初始请求额度设为 0 的反事实配置。参考实现实验~\cite{sagaReferenceImpl2026} 使用本地注册与证书夹具、主动发送端、真实 TLS 通信和 MongoDB，以及未修改的 Provider 与接收端授权路径和计数后端，检验两种转交场景及接收方负预算对照。
+其中，\texttt{ProviderIssue} 与 \texttt{RequestAccepted} 分别表示 $P$ 发放 OTK 与 $A$ 接受应用请求的事件。对照配置包括禁止转交、在两端或仅接收方侧以负预算显式拒绝 $C$，以及将 ACT 初始请求额度设为零。参考实现实验~\cite{sagaReferenceImpl2026} 使用本地注册与证书夹具、主动发送端、真实 TLS 通信和 MongoDB，以及未修改的 Provider 与接收端授权路径和计数后端，检验两种转交场景及接收方负预算对照。
 
 \subsection{ACT 并发请求额度模型}
 \label{subsec:act-quota-model}
