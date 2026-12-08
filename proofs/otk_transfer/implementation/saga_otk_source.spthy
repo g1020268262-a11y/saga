@@ -90,7 +90,7 @@ rule Initialize_C_Policy:
   --> [ !ProviderAllows(receiver, sender), !ExplicitlyDenied(receiver, sender) ]
 #endif
 
-#ifdef not (DENY_C | DENY_C_BOTH)
+#ifdef not DENY_C & not DENY_C_BOTH
 rule Initialize_C_Policy:
   [ CPolicyInitialization(receiver, sender) ]
   --> [ !ProviderAllows(receiver, sender), !LocalAllows(receiver, sender) ]
