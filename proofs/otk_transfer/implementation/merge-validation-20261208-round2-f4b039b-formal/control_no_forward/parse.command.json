@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "-DZERO_BUDGET",
+    "-DNO_FORWARD",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--parse-only",
+    "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.134
+}

@@ -27,6 +27,9 @@ CASE_FLAGS = {
     "control_no_forward": ["-DZERO_BUDGET", "-DNO_FORWARD"],
     "control_receiver_denies": ["-DZERO_BUDGET", "-DDENY_C"],
     "control_ACT_quota0": ["-DZERO_BUDGET", "-DACT_ZERO_QUOTA"],
+    "control_no_forward_budget1": ["-DNO_FORWARD"],
+    "control_both_deny_budget1": ["-DDENY_C_BOTH"],
+    "control_both_deny_budget0": ["-DZERO_BUDGET", "-DDENY_C_BOTH"],
 }
 IMPLEMENTATION_CASES = ["scenario_A_budget1", "scenario_B_budget0", "control_receiver_denies"]
 EXISTS = {"normal_B_completes", "normal_C_completes", "transfer_after_C_exhaustion_completes"}

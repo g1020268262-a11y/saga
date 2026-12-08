@@ -30,6 +30,8 @@ builtins: diffie-hellman, symmetric-encryption, hashing
  *   ZERO_BUDGET: C initial Provider issuance budget is zero.
  *   NO_FORWARD: remove B -> C OTK transfer only.
  *   DENY_C: A local policy explicitly denies C; Provider policy unchanged.
+ *   DENY_C_BOTH: both Provider and A explicitly deny C; negative policy
+ *     takes precedence over the configured C issuance credit.
  *   ACT_ZERO_QUOTA: COUNTERFACTUAL Q_MAX=0, distinct from contact budget=0.
  * No property outcome is imposed by restrictions.
  */
@@ -76,11 +78,19 @@ rule Initialize_ACT_Quota:
   --> [ !ConfiguredACTQuota('q50') ]
 #endif
 
-#ifdef DENY_C
+#ifdef DENY_C_BOTH
+rule Initialize_C_Policy:
+  [ CPolicyInitialization(receiver, sender) ]
+  --> [ !ExplicitlyDenied(receiver, sender), !ProviderExplicitlyDenied(receiver, sender) ]
+#endif
+
+#ifdef DENY_C & not DENY_C_BOTH
 rule Initialize_C_Policy:
   [ CPolicyInitialization(receiver, sender) ]
   --> [ !ProviderAllows(receiver, sender), !ExplicitlyDenied(receiver, sender) ]
-#else
+#endif
+
+#ifdef not DENY_C & not DENY_C_BOTH
 rule Initialize_C_Policy:
   [ CPolicyInitialization(receiver, sender) ]
   --> [ !ProviderAllows(receiver, sender), !LocalAllows(receiver, sender) ]
@@ -128,6 +138,19 @@ rule Provider_Rejects_Exhausted_Request:
       ProviderHTTPStatus(receiver, sender, '404', 'depleted_positive_budget') ]->
   [ ]
 
+/* Negative policy is checked before issuance/debit; no ProviderAllows fact
+ * exists for C in the dual-denial control, even with a configured credit.
+ * provider.py:449-451 rejects a nonpositive matched budget with HTTP 403.
+ */
+#ifdef DENY_C_BOTH
+rule Provider_Rejects_Explicit_Deny:
+  [ TLSAccessRequest('C', 'Provider', receiver, request),
+    !ProviderExplicitlyDenied(receiver, 'C') ]
+  --[ ProviderRejectPolicy(receiver, 'C'),
+      ProviderHTTPStatus(receiver, 'C', '403', 'negative_policy') ]->
+  [ ]
+#endif
+
 rule Sender_Receives_OTK:
   [ TLSOTKResponse('Provider', sender, receiver, request, otk),
     !Client(sender, sk) ]
@@ -155,9 +178,9 @@ rule Sender_Requests_Token:
   [ TLSTokenRequest(sender, receiver, ~sid, otk, 'g'^sk),
     WaitingForToken(receiver, sender, ~sid, otk, sk) ]
 
-#ifdef DENY_C
-/* Single-variable negative control: only A's local policy changes.
- * Rejection precedes the OTK lookup/deletion and leaves it unused.
+#ifdef DENY_C | DENY_C_BOTH
+/* A's local negative policy rejects before OTK lookup/deletion.
+ * The Provider independently rejects only in DENY_C_BOTH.
  */
 rule Receiver_Rejects_Local_Policy:
   [ TLSTokenRequest(sender, receiver, sid, otk, pac),

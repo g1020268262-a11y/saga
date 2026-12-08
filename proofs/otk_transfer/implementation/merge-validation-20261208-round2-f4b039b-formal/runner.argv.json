@@ -1,0 +1,11 @@
+[
+  "python3",
+  "-B",
+  "proofs/otk_transfer/implementation/verify_model.py",
+  "--model",
+  "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+  "--output",
+  "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal",
+  "--timeout",
+  "180"
+]

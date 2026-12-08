@@ -1,0 +1,145 @@
+{
+  "flags": [
+    "-DZERO_BUDGET",
+    "-DDENY_C"
+  ],
+  "parse": {
+    "command": [
+      "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+      "-DZERO_BUDGET",
+      "-DDENY_C",
+      "--quit-on-warning",
+      "--derivcheck-timeout=30",
+      "--parse-only",
+      "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+      "+RTS",
+      "-N2",
+      "-RTS"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_seconds": 0.128
+  },
+  "results": {
+    "normal_B_completes": {
+      "type": "exists-trace",
+      "actual": "verified"
+    },
+    "normal_C_completes": {
+      "type": "exists-trace",
+      "actual": "falsified"
+    },
+    "transfer_after_C_exhaustion_completes": {
+      "type": "exists-trace",
+      "actual": "falsified"
+    },
+    "provider_per_sender_issuance_limit": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "provider_issues_each_OTK_once": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "receiver_consumes_each_OTK_once": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "accepted_request_has_matching_token_and_decryption": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "long_term_keys_not_disclosed": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "successful_use_requires_issue_to_same_sender": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "sender_uses_at_most_one_distinct_OTK": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "accepted_application_has_positive_ACT_quota": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "accepted_application_has_backend_execution": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "backend_requires_matching_token_decryption": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "zero_budget_C_never_issued": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "zero_budget_C_uses_zero_OTKs": {
+      "type": "all-traces",
+      "actual": "verified"
+    },
+    "zero_budget_C_first_request_without_issue": {
+      "type": "exists-trace",
+      "actual": "falsified"
+    }
+  },
+  "parsed_lemmas": [
+    "normal_B_completes",
+    "normal_C_completes",
+    "transfer_after_C_exhaustion_completes",
+    "provider_per_sender_issuance_limit",
+    "provider_issues_each_OTK_once",
+    "receiver_consumes_each_OTK_once",
+    "accepted_request_has_matching_token_and_decryption",
+    "long_term_keys_not_disclosed",
+    "successful_use_requires_issue_to_same_sender",
+    "sender_uses_at_most_one_distinct_OTK",
+    "accepted_application_has_positive_ACT_quota",
+    "accepted_application_has_backend_execution",
+    "backend_requires_matching_token_decryption",
+    "zero_budget_C_never_issued",
+    "zero_budget_C_uses_zero_OTKs",
+    "zero_budget_C_first_request_without_issue"
+  ],
+  "parsed_query_types": {
+    "normal_B_completes": "exists-trace",
+    "normal_C_completes": "exists-trace",
+    "transfer_after_C_exhaustion_completes": "exists-trace",
+    "provider_per_sender_issuance_limit": "all-traces",
+    "provider_issues_each_OTK_once": "all-traces",
+    "receiver_consumes_each_OTK_once": "all-traces",
+    "accepted_request_has_matching_token_and_decryption": "all-traces",
+    "long_term_keys_not_disclosed": "all-traces",
+    "successful_use_requires_issue_to_same_sender": "all-traces",
+    "sender_uses_at_most_one_distinct_OTK": "all-traces",
+    "accepted_application_has_positive_ACT_quota": "all-traces",
+    "accepted_application_has_backend_execution": "all-traces",
+    "backend_requires_matching_token_decryption": "all-traces",
+    "zero_budget_C_never_issued": "all-traces",
+    "zero_budget_C_uses_zero_OTKs": "all-traces",
+    "zero_budget_C_first_request_without_issue": "exists-trace"
+  },
+  "proof": {
+    "command": [
+      "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+      "-DZERO_BUDGET",
+      "-DDENY_C",
+      "--quit-on-warning",
+      "--derivcheck-timeout=30",
+      "--prove",
+      "--output=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/proof.spthy",
+      "--output-json=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/traces.json",
+      "--output-dot=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/traces.dot",
+      "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+      "+RTS",
+      "-N2",
+      "-RTS"
+    ],
+    "exit_code": 0,
+    "timeout": false,
+    "elapsed_seconds": 14.638
+  }
+}

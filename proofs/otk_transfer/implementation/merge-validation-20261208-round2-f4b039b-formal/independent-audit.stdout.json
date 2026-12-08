@@ -1,0 +1,188 @@
+{
+  "configurations_completed": 8,
+  "terminal_queries": 121,
+  "traces": 16,
+  "total_witnesses": 12,
+  "total_counterexamples": 4,
+  "regression": {
+    "E1": {
+      "match": 69
+    },
+    "E2": {
+      "match": 79
+    }
+  },
+  "unique_historical_case_lemma_pairs": 112,
+  "cases": {
+    "scenario_A_budget1": {
+      "queries": 13,
+      "proof_seconds": 41.724,
+      "verdict_counts": {
+        "verified": 11,
+        "falsified": 2
+      },
+      "json_and_dot_graphs": 5,
+      "witnesses": 3,
+      "counterexamples": 2,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "verified",
+        "transfer_after_C_exhaustion_completes": "verified",
+        "successful_use_requires_issue_to_same_sender": "falsified",
+        "sender_uses_at_most_one_distinct_OTK": "falsified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "scenario_B_budget0": {
+      "queries": 16,
+      "proof_seconds": 21.191,
+      "verdict_counts": {
+        "verified": 12,
+        "falsified": 4
+      },
+      "json_and_dot_graphs": 4,
+      "witnesses": 2,
+      "counterexamples": 2,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "falsified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "zero_budget_C_never_issued": "verified",
+        "zero_budget_C_uses_zero_OTKs": "falsified",
+        "zero_budget_C_first_request_without_issue": "verified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "control_no_forward": {
+      "queries": 16,
+      "proof_seconds": 14.149,
+      "verdict_counts": {
+        "verified": 13,
+        "falsified": 3
+      },
+      "json_and_dot_graphs": 1,
+      "witnesses": 1,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "zero_budget_C_never_issued": "verified",
+        "zero_budget_C_uses_zero_OTKs": "verified",
+        "zero_budget_C_first_request_without_issue": "falsified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "control_receiver_denies": {
+      "queries": 16,
+      "proof_seconds": 14.638,
+      "verdict_counts": {
+        "verified": 13,
+        "falsified": 3
+      },
+      "json_and_dot_graphs": 1,
+      "witnesses": 1,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "zero_budget_C_never_issued": "verified",
+        "zero_budget_C_uses_zero_OTKs": "verified",
+        "zero_budget_C_first_request_without_issue": "falsified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "control_ACT_quota0": {
+      "queries": 18,
+      "proof_seconds": 20.569,
+      "verdict_counts": {
+        "falsified": 4,
+        "verified": 14
+      },
+      "json_and_dot_graphs": 1,
+      "witnesses": 1,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "falsified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "zero_budget_C_never_issued": "verified",
+        "zero_budget_C_uses_zero_OTKs": "verified",
+        "zero_budget_C_first_request_without_issue": "falsified",
+        "accepted_application_has_positive_ACT_quota": "verified",
+        "zero_ACT_quota_C_token_decrypted_and_application_rejected": "verified",
+        "zero_ACT_quota_prevents_backend_execution": "verified"
+      }
+    },
+    "control_no_forward_budget1": {
+      "queries": 13,
+      "proof_seconds": 19.686,
+      "verdict_counts": {
+        "verified": 12,
+        "falsified": 1
+      },
+      "json_and_dot_graphs": 2,
+      "witnesses": 2,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "verified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "control_both_deny_budget1": {
+      "queries": 13,
+      "proof_seconds": 15.092,
+      "verdict_counts": {
+        "verified": 11,
+        "falsified": 2
+      },
+      "json_and_dot_graphs": 1,
+      "witnesses": 1,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    },
+    "control_both_deny_budget0": {
+      "queries": 16,
+      "proof_seconds": 14.365,
+      "verdict_counts": {
+        "verified": 13,
+        "falsified": 3
+      },
+      "json_and_dot_graphs": 1,
+      "witnesses": 1,
+      "counterexamples": 0,
+      "key_verdicts": {
+        "normal_B_completes": "verified",
+        "normal_C_completes": "falsified",
+        "transfer_after_C_exhaustion_completes": "falsified",
+        "successful_use_requires_issue_to_same_sender": "verified",
+        "sender_uses_at_most_one_distinct_OTK": "verified",
+        "zero_budget_C_never_issued": "verified",
+        "zero_budget_C_uses_zero_OTKs": "verified",
+        "zero_budget_C_first_request_without_issue": "falsified",
+        "accepted_application_has_positive_ACT_quota": "verified"
+      }
+    }
+  },
+  "problems": []
+}
