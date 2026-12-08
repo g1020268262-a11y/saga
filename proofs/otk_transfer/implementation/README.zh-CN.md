@@ -2,29 +2,35 @@
 
 参考版本固定为 `7372111bea150e32cee390a616849316d2780bfc`。本目录包括独立的源码对齐 Tamarin 模型和实际实现复现；上级目录的 E1 模型、脚本和历史证据保留。
 
-## 模型合并候选（待原生复验）
+## OTK 统一模型（已完成原生验证）
 
-新增 `DENY_C_BOTH` 独立开关表示 Provider 与 A 双端负预算拒绝；
-既有 `DENY_C` 仍只改变 A。增加正预算禁止转交、正预算双端拒绝、
-零预算双端拒绝三组模型控制。18 条引理原样保留，合计预期 8 组、121 项查询。
-以下 79 项查询及实现实验是合并前归档，不是合并后的结果。
-合并完成前不删除旧模型及任何旧证据。
+`saga_otk_source.spthy` 正式替代上级目录的旧版 E1 模型，保留原有 18 条引理的名称、类型和公式。旧版模型及其历史证据暂时保留在研究开发仓库中，后续正式维护统一模型。
 
-运行独立形式化验证（在 Tamarin/Maude 环境中，从仓库根目录执行）：
+`DENY_C` 保留仅接收方 A 拒绝 C 的含义。`DENY_C_BOTH` 表示 Provider 与 A 双端负预算拒绝。统一模型补齐正预算禁止转交、正预算双端拒绝和零预算双端拒绝三组历史控制。
+
+使用 WSL `TamarinVerify` 中的 Tamarin 1.12.0 与 Maude 3.5.1 完成了 8 组配置、121 项原生查询。E1 的 69 项及 E2 的 79 项历史查询类型与结论全部一致。本轮复验范围为形式化模型。下文的 E2 五组、79 项查询以及实现层实验均为合并前的历史结果。
+
+正式验证证据保存在 `merge-validation-20261208-round2-f4b039b-formal/`。
+
+- [正式验收报告](merge-validation-20261208-round2-f4b039b-formal/REPORT.zh-CN.md)
+- [原生验证摘要](merge-validation-20261208-round2-f4b039b-formal/summary.json)
+- [逐项回归记录](merge-validation-20261208-round2-f4b039b-formal/query-comparison.tsv)
+- [独立审计结果](merge-validation-20261208-round2-f4b039b-formal/independent-audit.stdout.json)
+- [归档文件与 SHA-256 清单](merge-validation-20261208-round2-f4b039b-formal/SHA256SUMS)
+
+如需复验，在 Tamarin/Maude 环境中从仓库根目录执行以下命令。每次运行使用新的输出目录。
 
 ```bash
-python3 -B proofs/otk_transfer/implementation/verify_model.py --model proofs/otk_transfer/implementation/saga_otk_source.spthy --output proofs/otk_transfer/implementation/merge-validation --timeout 180
-python3 -B proofs/otk_transfer/implementation/check_merge_results.py proofs/otk_transfer/implementation/merge-validation/summary.json
+validation_dir="proofs/otk_transfer/implementation/merge-validation-$(date -u +%Y%m%dT%H%M%S%NZ)"
+python3 -B proofs/otk_transfer/implementation/verify_model.py --model proofs/otk_transfer/implementation/saga_otk_source.spthy --output "$validation_dir" --timeout 180
+python3 -B proofs/otk_transfer/implementation/check_merge_results.py "$validation_dir/summary.json"
 ```
 
-第二条命令只比较原生归档的实际查询类型与结果，不预设 prover 的输出。
-如需运行完整实现验证与独立审计，必须生成新归档。
-历史归档及对应审计保持原样；使用原提交的审计代码核对历史归档，
-不能把当前文件的哈希变化解释为历史证据损坏。
+`check_merge_results.py` 按历史证据逐项比较原生查询的类型与结果。完整实现验证与独立审计使用新的归档。核对历史归档时使用对应提交的审计代码和历史快照。
 
-## 本次实际结果（合并前）
+## 合并前 E2 验证与实现实验结果
 
-完成运行：`evidence/20261204T071700532503Z/`。
+合并前 E2 运行归档为 `evidence/20261204T071700532503Z/`。
 
 [综合结果与独立核对报告](audit/20261204T071700532503Z/REPORT.zh-CN.md) 汇总实现数据、五组模型查询及两份原生见证投影。独立审计核对了原始 115 个产物、31 个参考源码绑定和全部 79 项查询，完整性检查通过；原始证据保持原样。
 
@@ -54,7 +60,7 @@ CA、已注册身份及其有效签名证书是本地预置夹具；不执行在
 
 本地 X.509 夹具显式给出 UTC 有效期与 CA 约束，以便真实 TLS 验证；没有跳过 TLS 或协议认证。所有夹具边界均记录在每个案例结果和 manifest 中。
 
-## 源码对齐模型
+## 合并前的源码对齐模型
 
 `saga_otk_source.spthy` 从已有 OTK 转交小模型扩展为一个新文件，显式加入：
 
@@ -63,7 +69,7 @@ CA、已注册身份及其有效签名证书是本地预置夹具；不执行在
 - 首次普通应用请求的后端调用观察事件；
 - 移除转交、仅 A 本地拒绝 C，以及 ACT 初始额度为 0 的反事实对照。
 
-五组配置共 79 条查询全部取得终局结果。场景 A 的“耗尽后转交完成第二次请求”和场景 B 的“未向 C 发放但首次请求成功”存在性查询均为 `verified`；同人领取安全性质在两主配置中均为 `falsified`。移除转交或 A 本地拒绝时，零预算首次成功的存在性查询为 `falsified`。
+合并前 E2 的五组配置共 79 条查询，全部取得终局结果。场景 A 的“耗尽后转交完成第二次请求”和场景 B 的“未向 C 发放但首次请求成功”存在性查询均为 `verified`；同人领取安全性质在两主配置中均为 `falsified`。移除转交或 A 本地拒绝时，零预算首次成功的存在性查询为 `falsified`。
 
 ACT 零额度仅是模型反事实对照：可签发和解密，但应用被拒绝，后端不可达。真实实现主实验始终保留源码 `Q_MAX=50`。
 
@@ -83,11 +89,11 @@ ACT 零额度仅是模型反事实对照：可签发和解密，但应用被拒�
 
 每次创建新的证据目录，保存固定 Git 版本的源码字节、工作文件哈希、加载模块绑定、实验脚本与模型快照、依赖版本、命令／退出码、HTTP 结果、事件流、ACT 元数据、后端调用以及 Tamarin 原生 proof/JSON/DOT。`all_completed` 与 `all_conclusive` 仅表示执行和证据完整，均不要求安全引理必须成立或失败。
 
-- [本次实现与模型运行报告](evidence/20261204T071700532503Z/REPORT.zh-CN.md)
+- [合并前实现与模型运行报告](evidence/20261204T071700532503Z/REPORT.zh-CN.md)
 - [综合独立核对报告及原生见证](audit/20261204T071700532503Z/REPORT.zh-CN.md)
 - [场景 A 原始观察](evidence/20261204T071700532503Z/cases/scenario_A_budget1/result.json)
 - [场景 B 原始观察](evidence/20261204T071700532503Z/cases/scenario_B_budget0/result.json)
-- [模型全部查询结果](evidence/20261204T071700532503Z/model/summary.json)
+- [合并前 E2 模型查询结果](evidence/20261204T071700532503Z/model/summary.json)
 - [源码与产物清单](evidence/20261204T071700532503Z/manifest.json)
 
 这些结果支持该固定版本和本地夹具下的实现复现，以及相应有限符号模型的结论；没有进行真实部署攻击或完整在线注册验证。
