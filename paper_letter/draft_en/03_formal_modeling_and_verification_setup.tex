@@ -16,7 +16,7 @@ A contact policy selects a budget for the sender's AID from ordered rules, givin
 
 To trace policy discrepancies through OTK issuance, ACT issuance and decryption, and request acceptance, Tamarin models both specified and implemented rule selection. Linear facts track the current position, best score, and budget as each selector traverses the rules. The modeled Provider and receiver execute the implementation selector. On identical inputs, we check the specification model against an independent evaluator and the implementation model against the reference matcher.
 
-The model covers first contact between two fixed agents and uses nonzero rule budgets. The Provider requires a positive budget, whereas the receiver rejects only negative budgets~\cite{sagaReferenceImpl2026}. Sections~\ref{subsec:otk-issuance-use-model} and~\ref{subsec:otk-issuance-use} examine the combined effect of this boundary mismatch and OTK forwarding. The following Tamarin lemma checks budget agreement:
+The model covers first contact between two fixed agents and uses nonzero rule budgets. The following Tamarin lemma checks budget agreement:
 
 \begingroup
 \renewcommand{\verbatimsize}{\footnotesize}
@@ -72,10 +72,6 @@ The model checks whether the number of requests that pass ACT validation and com
 \setlength{\verbatimbaselineskip}{10pt}
 \noindent\begin{minipage}{\linewidth}
 \begin{verbatim}
-Accepted ==
-    SumOn([c \in Connections |-> counts[c].admits],
-          Connections)
-
 ReceiverQuotaSafety == Accepted <= InitialQuota
 \end{verbatim}
 \end{minipage}

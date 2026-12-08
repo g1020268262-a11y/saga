@@ -16,7 +16,7 @@ Tamarin 使用线性事实表示有序规则遍历、有界额度和密钥的一
 
 为追踪策略求值偏差如何影响 OTK 发放、ACT 签发与解密及请求接受，Tamarin 分别建模规范侧和实现侧的规则选择。两个选择过程在遍历规则时，以线性事实记录当前位置、最佳分值及预算。模型中的 Provider 与接收方均执行实现侧选择过程。独立策略求值程序与参考实现匹配函数在相同输入下分别核对两侧的求值结果。
 
-模型针对一对固定代理的首次通信，所检查的配置采用非零规则预算。依据参考实现，Provider 要求预算大于 $0$，接收方仅在预算小于 $0$ 时拒绝~\cite{sagaReferenceImpl2026}。第~\ref{subsec:otk-issuance-use-model} 节和第~\ref{subsec:otk-issuance-use} 节进一步分析这一边界差异与 OTK 转交的组合影响。预算一致性由以下 Tamarin 引理表达：
+模型针对一对固定代理的首次通信，所检查的配置采用非零规则预算。预算一致性由以下 Tamarin 引理表达：
 
 \begingroup
 \renewcommand{\verbatimsize}{\footnotesize}
@@ -72,10 +72,6 @@ ACT 请求额度模型采用 TLA$^{+}$ 描述多个连接共享同一 ACT 请求
 \setlength{\verbatimbaselineskip}{10pt}
 \noindent\begin{minipage}{\linewidth}
 \begin{verbatim}
-Accepted ==
-    SumOn([c \in Connections |-> counts[c].admits],
-          Connections)
-
 ReceiverQuotaSafety == Accepted <= InitialQuota
 \end{verbatim}
 \end{minipage}
