@@ -2,7 +2,27 @@
 
 参考版本固定为 `7372111bea150e32cee390a616849316d2780bfc`。本目录包括独立的源码对齐 Tamarin 模型和实际实现复现；上级目录的 E1 模型、脚本和历史证据保留。
 
-## 本次实际结果
+## 模型合并候选（待原生复验）
+
+新增 `DENY_C_BOTH` 独立开关表示 Provider 与 A 双端负预算拒绝；
+既有 `DENY_C` 仍只改变 A。增加正预算禁止转交、正预算双端拒绝、
+零预算双端拒绝三组模型控制。18 条引理原样保留，合计预期 8 组、121 项查询。
+以下 79 项查询及实现实验是合并前归档，不是合并后的结果。
+合并完成前不删除旧模型及任何旧证据。
+
+运行独立形式化验证（在 Tamarin/Maude 环境中，从仓库根目录执行）：
+
+```bash
+python3 -B proofs/otk_transfer/implementation/verify_model.py --model proofs/otk_transfer/implementation/saga_otk_source.spthy --output proofs/otk_transfer/implementation/merge-validation --timeout 180
+python3 -B proofs/otk_transfer/implementation/check_merge_results.py proofs/otk_transfer/implementation/merge-validation/summary.json
+```
+
+第二条命令只比较原生归档的实际查询类型与结果，不预设 prover 的输出。
+如需运行完整实现验证与独立审计，必须生成新归档。
+历史归档及对应审计保持原样；使用原提交的审计代码核对历史归档，
+不能把当前文件的哈希变化解释为历史证据损坏。
+
+## 本次实际结果（合并前）
 
 完成运行：`evidence/20261204T071700532503Z/`。
 

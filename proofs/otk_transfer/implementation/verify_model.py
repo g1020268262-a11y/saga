@@ -24,6 +24,9 @@ CASES = {
     "control_no_forward": ["-DZERO_BUDGET", "-DNO_FORWARD"],
     "control_receiver_denies": ["-DZERO_BUDGET", "-DDENY_C"],
     "control_ACT_quota0": ["-DZERO_BUDGET", "-DACT_ZERO_QUOTA"],
+    "control_no_forward_budget1": ["-DNO_FORWARD"],
+    "control_both_deny_budget1": ["-DDENY_C_BOTH"],
+    "control_both_deny_budget0": ["-DZERO_BUDGET", "-DDENY_C_BOTH"],
 }
 RESULT = re.compile(r"^\s*(\w+)\s+\((all-traces|exists-trace)\):\s*(verified|falsified|analysis incomplete)\b", re.M)
 

@@ -267,7 +267,7 @@ def main():
             archived_verifier = archive / "inputs" / "proofs/otk_transfer/implementation/verify_model.py"
             command = ["python3", wsl_path(archived_verifier), "--model", wsl_path(archived_model),
                        "--output", wsl_path(archive / "model"), "--timeout", "180"]
-            print("[model] running five finite configurations", flush=True)
+            print("[model] running eight finite configurations", flush=True)
             verified = execute(["wsl.exe", "-d", "TamarinVerify", "--exec", "sh", "-lc", shlex.join(command)], archive, "symbolic", 2000)
             manifest["symbolic_command"] = verified
             if verified["exit_code"] or verified["timeout"]:
