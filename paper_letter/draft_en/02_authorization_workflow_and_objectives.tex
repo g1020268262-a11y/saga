@@ -23,6 +23,6 @@ We examine three aspects of this authorization workflow.
 
 \textbf{ACP:} Contact policies determine a sender's communication permission and OTK retrieval quota from its identity and policy rules. We examine whether matching respects rule priorities and authorization decisions conform to the specified policy~\cite{syros2025sagaV2,sagaReferenceImpl2026}.
 
-\textbf{OTK:} The Provider issues an OTK, which the receiver consumes when issuing an ACT. We examine whether per-sender issuance limits also constrain the identity and number of OTKs successfully used to establish communication authorization.
+\textbf{OTK:} SAGA allocates OTK retrieval budgets according to the initiating agent's identity~\cite{syros2025sagaV2}. In addition to one-time issuance and consumption, we examine whether senders successfully use only OTKs issued to themselves and whether the number of distinct OTKs they successfully use remains within their retrieval budgets.
 
 \textbf{ACT:} An ACT restricts subsequent requests through identity binding, a validity period, and a request quota. We examine token validation, request processing, and quota updates to assess quota enforcement.
