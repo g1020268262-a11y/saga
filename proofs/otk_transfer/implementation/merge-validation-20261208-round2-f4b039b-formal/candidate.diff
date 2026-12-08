@@ -1,0 +1,7 @@
+diff --git a/proofs/otk_transfer/implementation/saga_otk_source.spthy b/proofs/otk_transfer/implementation/saga_otk_source.spthy
+index 1f0ae2c..5e0c6b6 100644
+--- a/proofs/otk_transfer/implementation/saga_otk_source.spthy
++++ b/proofs/otk_transfer/implementation/saga_otk_source.spthy
+@@ -93 +93 @@ rule Initialize_C_Policy:
+-#ifdef not (DENY_C | DENY_C_BOTH)
++#ifdef not DENY_C & not DENY_C_BOTH

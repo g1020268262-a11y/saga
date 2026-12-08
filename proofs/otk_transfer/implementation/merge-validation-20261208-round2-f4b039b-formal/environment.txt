@@ -1,0 +1,7 @@
+distribution=TamarinVerify
+working_directory=isolated Git worktree repository root under WSL
+Linux 6.6.87.2-microsoft-standard-WSL2 x86_64
+Python 3.14.5
+dot - graphviz version 15.0.0 (20260523.1842)
+git version 2.52.0.windows.1
+f4b039b236936a40bdce7c5cb45d3f02d109d4d1

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/tamarin-prover",
+    "-DZERO_BUDGET",
+    "-DDENY_C",
+    "--quit-on-warning",
+    "--derivcheck-timeout=30",
+    "--prove",
+    "--output=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/proof.spthy",
+    "--output-json=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/traces.json",
+    "--output-dot=proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/control_receiver_denies/traces.dot",
+    "proofs/otk_transfer/implementation/saga_otk_source.spthy",
+    "+RTS",
+    "-N2",
+    "-RTS"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 14.638
+}

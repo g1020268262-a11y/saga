@@ -1,0 +1,23 @@
+{
+  "sha256": "1d0d87d9f5e6bb3d6629ffd41fe426147f50057bc04f11670aeb8ea6b562a98b",
+  "bytes": 37319,
+  "lines": 115,
+  "category_counts": {
+    "absolute_local_path": 3,
+    "account_or_principal_field": 0,
+    "database_or_collection_namespace": 19,
+    "host_field": 1,
+    "loopback_reference": 47,
+    "network_address_field": 36,
+    "non_loopback_ipv4_in_address_field": 0,
+    "os_or_software_metadata": 27,
+    "parsed_json_lines": 115,
+    "potential_secret_field": 0,
+    "potential_secret_text": 0,
+    "query_or_record_field": 0,
+    "service_or_runtime_identifier": 43,
+    "unparsed_lines": 0
+  },
+  "contains_environment_metadata": true,
+  "publication_disposition": "Keep the original local and exclude its raw text from the submission repository. Retain the existing historical manifest and cite it with this hash and review. Provide a separate redacted derivative only if individual log lines are needed."
+}

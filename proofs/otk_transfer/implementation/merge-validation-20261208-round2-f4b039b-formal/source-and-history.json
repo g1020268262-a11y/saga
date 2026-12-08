@@ -1,0 +1,124 @@
+{
+  "candidate_commit": "f4b039b236936a40bdce7c5cb45d3f02d109d4d1",
+  "previous_candidate_commit": "5470267acc71f751f41f5be09edccdd3554d168e",
+  "changed_paths": [
+    "proofs/otk_transfer/implementation/saga_otk_source.spthy"
+  ],
+  "model_sha256": "9ca6268e7e7f3e1f4c3af3036d09150057ae0f21a0ff417738c13bf8847ff9eb",
+  "previous_candidate_sha256": "a840bbfdc053d11ce47b84a81091cd28a1cad280d643af4ba00bc9b1f3453e0d",
+  "previous_diagnostic_sha256": "9ca6268e7e7f3e1f4c3af3036d09150057ae0f21a0ff417738c13bf8847ff9eb",
+  "previous_archive_sha256sums_ok": true,
+  "previous_archive_sha256sums_sha256": "22d5c9aaedc01b7214f404cbce672de07ff3b7b5cca82fbdd2beb132d5ea4f65",
+  "historical_tracked_files_checked": 416,
+  "historical_manifest_sha256": {
+    "E1": "6724627e4658b61db25a823d202889b6e004c870223b518fac65fb93f6c26bdf",
+    "E2": "52fa5ead5f02fed0f68bbc90bf02beec862beef538d7d582dcc09b764a7afe7f"
+  },
+  "historical_manifest_file_counts": {
+    "E1": 83,
+    "E2": 115
+  },
+  "e1_line_ending_checks": [
+    {
+      "file": "inputs/saga/agent.py",
+      "manifest_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+      "original_checkout_sha256": "94bebf70df4f76e55c0bb8a54c5f29b7fa688ead197ece18f8ac9dec8edae8d5",
+      "git_checkout_sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189",
+      "original_checkout_line_endings": {
+        "CRLF": 1192,
+        "LF": 0,
+        "CR": 0
+      },
+      "git_checkout_line_endings": {
+        "CRLF": 0,
+        "LF": 1192,
+        "CR": 0
+      },
+      "original_normalized_sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189",
+      "git_normalized_sha256": "c2f988509b7777340c77771aefab3319137ce4007d496a9d4376ad787f9b1189",
+      "confirmed_crlf_to_lf_only": true
+    },
+    {
+      "file": "inputs/saga/common/contact_policy.py",
+      "manifest_sha256": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+      "original_checkout_sha256": "2e37f59651acc31ed9fad8436462faabcb49c52ab3032eccd1529cd72870aa97",
+      "git_checkout_sha256": "c95b91e2d9bfa99d562423c4356e8e2532b202fe33e4d84da4b8059abe8e60b5",
+      "original_checkout_line_endings": {
+        "CRLF": 163,
+        "LF": 0,
+        "CR": 0
+      },
+      "git_checkout_line_endings": {
+        "CRLF": 0,
+        "LF": 163,
+        "CR": 0
+      },
+      "original_normalized_sha256": "c95b91e2d9bfa99d562423c4356e8e2532b202fe33e4d84da4b8059abe8e60b5",
+      "git_normalized_sha256": "c95b91e2d9bfa99d562423c4356e8e2532b202fe33e4d84da4b8059abe8e60b5",
+      "confirmed_crlf_to_lf_only": true
+    },
+    {
+      "file": "inputs/saga/common/crypto.py",
+      "manifest_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+      "original_checkout_sha256": "dca1a5fa145afbf419b1a71af068e0b98a3ac533a929862d12e023f5c8436b7b",
+      "git_checkout_sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9",
+      "original_checkout_line_endings": {
+        "CRLF": 510,
+        "LF": 0,
+        "CR": 0
+      },
+      "git_checkout_line_endings": {
+        "CRLF": 0,
+        "LF": 510,
+        "CR": 0
+      },
+      "original_normalized_sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9",
+      "git_normalized_sha256": "a6b92e8b6ea659c506e89cdd93986e5c4bdd9a7a3765090b22e50097d05701a9",
+      "confirmed_crlf_to_lf_only": true
+    },
+    {
+      "file": "inputs/saga/config.py",
+      "manifest_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+      "original_checkout_sha256": "5a42594196897d607c368c2cddc469a327d1dac92fe5d5de66c4b0bceb7f4e23",
+      "git_checkout_sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d",
+      "original_checkout_line_endings": {
+        "CRLF": 139,
+        "LF": 0,
+        "CR": 0
+      },
+      "git_checkout_line_endings": {
+        "CRLF": 0,
+        "LF": 139,
+        "CR": 0
+      },
+      "original_normalized_sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d",
+      "git_normalized_sha256": "22fa5c3a730cdf7fa046119a4bc4862c9db65e2e520a343b1224842dbc18d17d",
+      "confirmed_crlf_to_lf_only": true
+    },
+    {
+      "file": "inputs/saga/provider/provider.py",
+      "manifest_sha256": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+      "original_checkout_sha256": "097fd8ed76756d61336689259f496144484f8fa72d7d040dd2df90eedc934c6e",
+      "git_checkout_sha256": "e41619f38d7e09d44b8ae3f186af098b8ca153367ef480a331335cf98d5e4c85",
+      "original_checkout_line_endings": {
+        "CRLF": 603,
+        "LF": 0,
+        "CR": 0
+      },
+      "git_checkout_line_endings": {
+        "CRLF": 0,
+        "LF": 603,
+        "CR": 0
+      },
+      "original_normalized_sha256": "e41619f38d7e09d44b8ae3f186af098b8ca153367ef480a331335cf98d5e4c85",
+      "git_normalized_sha256": "e41619f38d7e09d44b8ae3f186af098b8ca153367ef480a331335cf98d5e4c85",
+      "confirmed_crlf_to_lf_only": true
+    }
+  ],
+  "e2_mongodb_log": {
+    "original_sha256": "1d0d87d9f5e6bb3d6629ffd41fe426147f50057bc04f11670aeb8ea6b562a98b",
+    "manifest_sha256": "1d0d87d9f5e6bb3d6629ffd41fe426147f50057bc04f11670aeb8ea6b562a98b",
+    "present_in_git_checkout": false
+  },
+  "problems": []
+}

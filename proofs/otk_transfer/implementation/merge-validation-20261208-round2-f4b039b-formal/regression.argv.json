@@ -1,0 +1,6 @@
+[
+  "python3",
+  "-B",
+  "proofs/otk_transfer/implementation/check_merge_results.py",
+  "proofs/otk_transfer/implementation/merge-validation-20261208-round2-f4b039b-formal/summary.json"
+]

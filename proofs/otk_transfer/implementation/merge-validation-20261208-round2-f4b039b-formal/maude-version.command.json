@@ -1,0 +1,9 @@
+{
+  "command": [
+    "/home/linuxbrew/.linuxbrew/bin/maude",
+    "--version"
+  ],
+  "exit_code": 0,
+  "timeout": false,
+  "elapsed_seconds": 0.044
+}
