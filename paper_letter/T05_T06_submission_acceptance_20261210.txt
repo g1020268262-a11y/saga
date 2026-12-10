@@ -1,3 +1,90 @@
+SAGA Letter 最终定点微调与投稿验收 · 当前记录
+核查日期：2026-12-11（Asia/Shanghai）
+状态：双语编译与版面验收通过；作者确认及最终提交冻结待完成。
+下方保留 2026-12-10 的历史记录。其访问状态及哈希仅适用于前一轮。
+
+一、本轮修改与双语核对
+
+本轮修改以下 9 个论文源文件，另更新本记录及正常生成的双语 PDF 和构建产物。
+  paper_letter/draft_en/02_authorization_workflow_and_objectives.tex
+  paper_letter/draft_en/03_formal_modeling_and_verification_setup.tex
+  paper_letter/draft_en/04_results_and_security_analysis.tex
+  paper_letter/draft_en/main.tex
+  paper_letter/draft_zh/02_授权流程与分析目标.tex
+  paper_letter/draft_zh/03_形式化建模与验证设置.tex
+  paper_letter/draft_zh/04_验证结果与安全分析.tex
+  paper_letter/draft_zh/main.tex
+  paper_letter/references.bib
+源文件 diff 为 19 行新增、19 行删除。
+
+摘要明确转交绕过的是按发送方身份约束的 OTK 使用限制。两版等价，英文 TLA$^{+}$ 的原有写法正确。
+2.1 节分别说明实际 AID 的 UID:name 格式及策略的 AID 匹配模式。
+第 3 章首段末尾统一引用 ACP、OTK 和 ACT 工件，把实现层材料表述为历史实验摘要。3.3 节末尾的旧引用句已删除。共同假设保留可信组件、信道和私钥限定，并将范围限定于固定注册身份、静态策略和有限配置。
+3.2 节分别列出原领取者一致性与不同 OTK 数量上限，并明确成功使用的判据是相应 ACT 下的首次应用请求获准。3.3 节明确发送端本地额度检查、更新及消息交付。
+4.2 节改用聚焦实际使用与原领取者绑定的标题。零预算配置的一般使用上界通过，零使用专属约束被证伪，两项结论独立陈述，并与固定工件中的查询结果相符。
+Laws 条目保护 Byzantine 的大小写，作者、题名、月份、编号和预印本标识与 https://arxiv.org/abs/2605.12364 一致。工件与官方参考实现分别引用为 [11] 和 [8]，两条 BibTeX 内容保持原样。
+
+逐项对照本轮双语技术改动，未发现含义或结论漂移。第 3 章三段 verbatim 逐字节比对一致。第 4.1、4.3、5 节正文、4.2 节其余段落及原有交叉引用标签保持原样。模型、验证配置、实验脚本、数据、历史证据、旧稿入口、模板、字号、版心和参考文献样式均未修改。
+
+二、编译与视觉验收
+
+使用 paper_letter/draft_en/build.ps1 和 paper_letter/draft_zh/build.ps1。实际入口分别为 paper_letter/draft_en/main.tex 和 paper_letter/draft_zh/main.tex。两版均成功编译，均为 4 页，各含 11 条参考文献。
+英文第 4 页末条参考文献字形框底边距正文版心底边约 2.82 毫米，少于一个 4.12 毫米的常规正文行距。实际生效的 TeX 版心底边换算为距页顶 745.0420 PDF pt，Poppler 提取的末行字形框底边为 737.0454 PDF pt。英文参考文献完整留在第 4 页。
+两版均逐页检查。TLA+ 的加号、UID:name、两个 Tamarin 引理及 TLA+ 的 == 和 <=、4.2 节标题、Byzantine 大写正常显示。工件 URL 各只显示一次，正常栏内续行；主页与短哈希 e71ba04 的固定版本链接目标正确。英文未见异常空白或越栏。中文第 4 页仅有参考文献 [8] 续行及 [9] 至 [11]，该页下部留白较多。
+最终日志无未定义引用、未定义交叉引用、缺失字符及 Overfull hbox。英文未检出排版警告。中文有两条 fontspec CJK 脚本提示（FandolSong-Regular、FandolFang-Regular），逐页检查未见缺字。中文 3.3 节 InitialQuota/Accepted 段有一处 Underfull hbox（badness 4479），首行字间距偏宽，文字完整且在栏内。模板出版信息栏保留刊方占位。
+
+三、版本记录
+
+构建基线：my-modification @ c7e5497238f9f8d42a98dcddc949c1fb127a3a19
+实际输入是该基线加本轮尚未提交的定点改动。以下 PDF 均来自本轮重新构建；输入文件指纹见附录。
+被分析的官方参考实现：gsiros/saga @ 7372111bea150e32cee390a616849316d2780bfc
+固定工件：g1020268262-a11y/SAGA-Authorization-Verification @ e71ba04b0a8a1c0cfe8206552995b5a1a319638c
+https://github.com/g1020268262-a11y/SAGA-Authorization-Verification/tree/e71ba04b0a8a1c0cfe8206552995b5a1a319638c
+references.bib SHA-256：81462168df47e2463398e915d0da6648eb32aef56642239e9eb0e432c0bf35db
+英文 PDF：paper_letter/draft_en/main.pdf（4 页）
+SHA-256：92b6fe2b10ac9587369c53e245dbfede08826415c92ad2226af7a16bae0a58af
+中文 PDF：paper_letter/draft_zh/main.pdf（4 页）
+SHA-256：aee3553651908c0080b872574e43e245f63b5c099d87cd5c16f8bc425f7fc81a
+
+四、T01–T12 验收与待确认事项
+
+T01 通过。ACT 解密对应性质限定于所建模的客户端路径，保留实证观察。
+T02 通过。共享信任假设及有限配置范围已明确。
+T03 通过。发放、一次性消费、原领取者一致性与不同 OTK 数量约束分别表述。
+T04 通过。第 5 节保留三项设计要求及修复验证的后续工作边界。
+T05 引用、固定版本、访问可达性及工件证据范围通过核查；材料公开范围及正式投稿访问安排仍待作者确认。
+T06 工作树来源、正式入口及哈希记录通过；负责任披露及投稿访问安排仍待作者确认。
+T07 通过。ACP 有限配置、规则匹配器根因及核心对照范围准确。
+T08 通过。OTK 发放与消费的原子抽象依据留在 3.2 节。
+T09 通过。发送端计账、接收端共享额度以及准入计数与后端调用的界限均已交代。
+T10 通过。Laws 等人的预印本引文已核实并正常显示。
+T11 通过。AID、引理参数 k、InitialQuota、Accepted 及两个实验场景的计数已核对。
+T12 双语编译、四页与视觉验收通过。本轮记录对应实际产物；正式提交版本待作者确认后冻结。
+
+2026-12-11 GitHub 返回 visibility=public，默认分支 main 仍指向 e71ba04b0a8a1c0cfe8206552995b5a1a319638c。未登录请求访问仓库主页与固定版本树均返回 HTTP 200，审稿人可通过链接访问。作者对公开材料范围及正式访问安排的确认仍无记录。本轮未调整仓库权限。
+负责任披露状态：待作者确认。前次可见记录核查未找到可确认的沟通记录，本轮搜索工件仓库披露议题也未检出记录。邮件及私聊仍未获核实。
+
+附录　本轮实际编译输入 SHA-256
+3c6925448fdc46521eb510760794be38de4507e2aa65877950404bc8341507c8  paper_letter/draft_en/01_introduction.tex
+e01b107b90ee5d168aa1649754f468cae11c54b3bf2eb9f389bfe3c789557ca0  paper_letter/draft_en/02_authorization_workflow_and_objectives.tex
+2a561bd005b804958f3b5f3ff87c295242103ee5a6fec16e2e9650e62602a754  paper_letter/draft_en/03_formal_modeling_and_verification_setup.tex
+976b6272d0196f4530f9b09d1d66c6345536d1de7b01a21ac5132ede38d9617b  paper_letter/draft_en/04_results_and_security_analysis.tex
+bb817cb384635bd16360d11b1410f19ea26debbec10ef54743139db32f3a8d10  paper_letter/draft_en/05_discussion_and_conclusion.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_en/build.ps1
+9f92ab0293e14b70f209f4fc4aacdf2891e871abbcc5e52986a996309519c23a  paper_letter/draft_en/main.tex
+7e323534ec384936ac536f20aadbe7b88c9d863654359548e1b70345b5565ce7  paper_letter/draft_zh/01_引言.tex
+2ce5096889abe0b37fcf625c09c46d9bb919aa95dc75689cdd09897e6b3aa973  paper_letter/draft_zh/02_授权流程与分析目标.tex
+468d15240a87769a3507f749d4756f107ee9fbea445ce5dc39cd7c551cc33043  paper_letter/draft_zh/03_形式化建模与验证设置.tex
+7ebe342f7e27bdba0d561fe4439e8e8927d0ab680b8d0ba70241bfac4f9a551b  paper_letter/draft_zh/04_验证结果与安全分析.tex
+d70e9bd7651d68eab7179dc93ebd43dac7ac51c34ca089eb62a629b79906c054  paper_letter/draft_zh/05_讨论与结论.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_zh/build.ps1
+4f113e7a3ae40d78ca9e165ade2771bd95b8b425903170430e22bf363ef75245  paper_letter/draft_zh/main.tex
+88f90d1b0cfb896ca92a00a61af01319beca06172a4ff27d1c0e8a89f6cc3b3a  paper_letter/ieice_template/ieice.cls
+4e2eecf70d4606cd1eb16b9243159d9714960d2d574bbe5ac5cd3f8e6ebda8bd  paper_letter/ieice_template/ieicetr.bst
+81462168df47e2463398e915d0da6648eb32aef56642239e9eb0e432c0bf35db  paper_letter/references.bib
+
+──────────────── 以下为 2026-12-10 的历史记录 ────────────────
+
 SAGA Letter 投稿阶段验收记录 · T05 / T06
 核查日期：2026-12-10（Asia/Shanghai）
 状态：双语阶段稿构建通过。正式提交仍待作者确认审稿人访问安排和负责任披露状态，最终冻结由 T12 完成。
