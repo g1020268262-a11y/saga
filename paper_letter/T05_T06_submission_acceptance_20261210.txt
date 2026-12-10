@@ -1,0 +1,97 @@
+SAGA Letter 投稿阶段验收记录 · T05 / T06
+核查日期：2026-12-10（Asia/Shanghai）
+状态：双语阶段稿构建通过。正式提交仍待作者确认审稿人访问安排和负责任披露状态，最终冻结由 T12 完成。
+
+一、修改范围与新增引用
+
+本轮修改以下三个论文源文件，另生成双语 PDF、正常构建产物及本记录。
+  paper_letter/draft_en/03_formal_modeling_and_verification_setup.tex
+  paper_letter/draft_zh/03_形式化建模与验证设置.tex
+  paper_letter/references.bib
+
+两句位于各稿第 3.3 节末段末尾、第四章之前。
+  EN  The formal models, verification results, and archived implementation observations are provided in our research artifact~\cite{sagaAuthorizationArtifact2026}.
+  ZH  本文的形式化模型、验证结果及归档的实现层实验记录见研究工件~\cite{sagaAuthorizationArtifact2026}。
+
+新增 BibTeX 原文：
+@misc{sagaAuthorizationArtifact2026,key = {SAGA Authorization Verification},
+  title = {{SAGA} Authorization Verification},
+  howpublished = {Research artifact},
+  year = {2026},
+  note = {Revision \href{https://github.com/g1020268262-a11y/SAGA-Authorization-Verification/tree/e71ba04b0a8a1c0cfe8206552995b5a1a319638c}{\texttt{e71ba04}}, \url{https://github.com/g1020268262-a11y/SAGA-Authorization-Verification}},
+  url = {https://github.com/g1020268262-a11y/SAGA-Authorization-Verification}
+}
+
+两稿均将官方参考实现 sagaReferenceImpl2026 编为 [8]，研究工件单独编为 [11]。
+论文作者栏为 Anchen GAN 和 Libin WANG。GitHub 元数据列出工件仓库所有者 g1020268262-a11y，工件未提供可核实的作者署名元数据。引用按题名著录。若最终提交需要作者字段，请由作者确认工件的正式署名。
+
+二、工件身份、内容与完整性
+
+工件：https://github.com/g1020268262-a11y/SAGA-Authorization-Verification
+固定版本：e71ba04b0a8a1c0cfe8206552995b5a1a319638c
+版本链接：https://github.com/g1020268262-a11y/SAGA-Authorization-Verification/tree/e71ba04b0a8a1c0cfe8206552995b5a1a319638c
+GitHub 连接器的 main 和 Git 远端 HEAD 均为该提交，与干净的本地工件检出一致。仓库实际包含 ACP、OTK 的 Tamarin 模型和 ACT 的 TLA+/TLC 模型及验证记录。
+已核阅 README.md、REPRODUCIBILITY_REPORT.md、EVIDENCE_PROVENANCE.json、docs/paper-artifact-map.md、docs/validation/formal-audit.json、docs/historical-evidence/implementation-summary.json 和 SHA256SUMS。
+SHA256SUMS 自身的 SHA-256：f517e3a85cdbd60ccb3595946968fa61b700332f9df18178fa3840f212cf5254
+逐项重算清单中的 633 个文件，全部匹配。SHA256SUMS 本身是唯一未列入自身清单的跟踪文件。
+溯源提交为 d9600cb7fe62d56b59d0d207e975cb5c9f867371。按 Git 对象核验三份历史归档清单的 SHA-256 和 Git blob ID，并逐项核对 24 个已审阅案例投影及其 24 份原始结果、24 份事件文件的 SHA-256。原始字节依据研究仓库的固定提交核查，工件中的公开范围仍待作者确认。
+
+三、逐项一致性核查
+
+ACP（§3.1、§4.1）
+  工件记录 4 组有限配置、64 项查询。特定拒绝在先的 da 配置中，预算一致性和 OTK 发放、ACT 签发、请求接受的预期允许前提这四项全轨迹性质均被证伪；拒绝情况下仍可接收请求的存在性查询通过。aa、dd、reverse 中该存在性查询均未找到见证；正常允许与拒绝配置的对应结果与论文一致。
+  历史实现记录 consumer_phase1-da 中两端均求值 10，/access 为 200，ACT 解密内容与存储记录一致；consumer_phase1-dd 是规则逆序，Provider 求值 −1，/access 为 403。工件按 A/A、D/A、D/D 对历史案例分类，形式化配置中的 reverse 与历史实现案例 dd 使用不同命名。
+
+OTK（§3.2、§4.2）
+  工件记录 8 组配置、121 项查询。正、零预算转交场景中，按发送方发放上限、一次性发放与一次性消费均通过，领取者绑定均被证伪。至多使用一枚不同 OTK 的上界在正预算场景被证伪，在零预算场景通过；零预算 C 不使用 OTK 的专属约束被证伪。两种场景的相应存在性查询通过。禁转交和负预算拒绝对照保留 B 的可达性，零 ACT 额度另有签发、解密并拒绝应用请求的见证。
+  历史实现归档中，正预算耗尽和零预算的 C 后续领取分别得到 404 和 403。正预算场景成功使用 2 枚不同 OTK 并触发 2 次后端调用；零预算场景分别为 1 枚、1 次；接收端拒绝对照为 0 次。三次成功会话的 ACT 解密数据与接收方记录相符，额度由 50 降为 49。HTTP 状态和详细会话字段由溯源归档补核，工件摘要主要提供各案例的发放、使用与成功次数。
+
+ACT（§3.3、§4.3）
+  工件审计记录 10 组 TLC 配置。论文中的无传输故障并发配置 concurrent_race 报告 ReceiverQuotaSafety 被违反；其他故障配置是补充工件证据。TLC 的 Accepted 统计准入，历史实验单独统计后端调用。
+  由 18 份固定原始结果复核历史计数。按 2、4、8 连接分组，三个并发组的累计后端调用分别为 51、53、57，各重复三次；九次串行对照均为 50，所有记录最终余额均为 0。记录的串行前缀为 49，初始额度为 50。
+
+在上述核查范围内，未发现论文结论或数值与对应工件及溯源记录冲突。工件提供可重跑的形式化模型和已存验证结果。实现层材料为可核查的历史摘要、案例投影和来源哈希，完整运行器及部分原始材料未随工件分发。本轮仅核验已有材料，未重跑验证或实验、未改动任何历史记录。
+
+四、论文的阶段性版本与编译验收
+
+构建基线 Git HEAD：1fc92b29a4d42923cf9cdeb0c6bcab2395aa8067（my-modification）。
+实际编译使用该 HEAD 上含未提交改动的工作树。下列 PDF 对应该工作树，不应归为干净 HEAD 的产物。源码输入 SHA-256 附在末尾。
+被分析的官方实现：gsiros/saga @ 7372111bea150e32cee390a616849316d2780bfc。
+references.bib SHA-256：a1fbb169d0fc1f2626fc838d22728fe220a51e7d06d4294bb05479f1ce821b5f
+  英文入口 paper_letter/draft_en/main.tex
+  构建脚本 paper_letter/draft_en/build.ps1
+  输出 paper_letter/draft_en/main.pdf · 4 页 · 11 条参考文献
+  SHA-256 77bb0af67fa1cbb552268b023b2e9e3c4dc5734ad98167169b9f2df09b1e8ed5
+  中文入口 paper_letter/draft_zh/main.tex
+  构建脚本 paper_letter/draft_zh/build.ps1
+  输出 paper_letter/draft_zh/main.pdf · 4 页 · 11 条参考文献
+  SHA-256 5da5664eb207f411bafba7bc32099fcc1a1a2868df0a0f7ab2e7797868831c7f
+
+初编将新增句单列一段时，英文第 5 页仅有工件 URL 的末行。将该句接入现有末段后复编，英文回到 4 页；句子、完整 URL 和两条链接的目标均保留。最终两版工件引用和固定版本均指向所核实仓库，URL 能在栏内换行。中文第 4 页载有参考文献续行及后续条目。编译日志无未定义引用、缺失字符或 Overfull hbox；中文仍有两项 CJK 字体提示及既有的第 3.3 节 Underfull hbox。逐页检查未见缺字或越栏。
+本轮未改动旧稿入口、IEICE 模板、字号、页边距、参考文献样式、模型、实验脚本和历史证据。工作树中本轮开始前的其他改动予以保留。
+
+五、访问、披露及任务状态
+
+GitHub 返回 visibility=private。当前已授权账户可以读取；未经授权的审稿人无法通过稿件链接读取工件，尚未验证已向任何指定审稿人开通访问。仓库能否公开、可公开材料范围和最终审稿访问方式待作者确认。
+披露状态：待作者确认。核查了当前研究仓库及工件中可见的相关文档和工件仓库议题，未找到足以确认已与导师或 SAGA 原作者沟通披露的记录。邮件及私聊未获查证。本轮无外发、公开或权限变更。
+T05 已完成：双语阶段稿引用、固定版本、完整性及论文对应证据核验、URL 和版面检查。待确认：工件访问安排和公开范围，随后方可使用该引用提交。
+T06 已完成：核实仓库为 Private、排查可见披露记录、记录工作树与工件及双语 PDF 版本。待确认：作者核实披露和访问安排，后续依 T12 冻结版本。
+
+附：本次编译的本地论文源码、构建脚本和模板输入 SHA-256
+3c6925448fdc46521eb510760794be38de4507e2aa65877950404bc8341507c8  paper_letter/draft_en/01_introduction.tex
+71f7143355f117d810a907482378ed5f2748cb52b3b4166f6d95e5b626bcd388  paper_letter/draft_en/02_authorization_workflow_and_objectives.tex
+ce449f4325871f9040ffba08c2e2cd649f457106d6fc5fd0cdde6afcf4a1adf7  paper_letter/draft_en/03_formal_modeling_and_verification_setup.tex
+7efcf8c4791c9d638df551633e0d4e1bcb56e318931130c316b8d8785cdbf656  paper_letter/draft_en/04_results_and_security_analysis.tex
+bb817cb384635bd16360d11b1410f19ea26debbec10ef54743139db32f3a8d10  paper_letter/draft_en/05_discussion_and_conclusion.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_en/build.ps1
+c2810a4bd98c6a40df9e40254b31695a8dc30327deaa29cb42de399425b2ae85  paper_letter/draft_en/main.tex
+7e323534ec384936ac536f20aadbe7b88c9d863654359548e1b70345b5565ce7  paper_letter/draft_zh/01_引言.tex
+b9ba5593dd5d8f2f598a312e4dc45d357d0b30e54a416f2eee26023b1d97fae4  paper_letter/draft_zh/02_授权流程与分析目标.tex
+4c02b769ca570d2cb17887e75fb8b9b8d89fe790bfdc30adaec664601c915e1b  paper_letter/draft_zh/03_形式化建模与验证设置.tex
+6357b41d0980ef80f00c758bc6346af22e3c2bf63ed63a8db51507c0f082c949  paper_letter/draft_zh/04_验证结果与安全分析.tex
+d70e9bd7651d68eab7179dc93ebd43dac7ac51c34ca089eb62a629b79906c054  paper_letter/draft_zh/05_讨论与结论.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_zh/build.ps1
+cb914177d98a57d319b5a7d6a78d55b346a3566a0401c40d4193afe3261bced9  paper_letter/draft_zh/main.tex
+88f90d1b0cfb896ca92a00a61af01319beca06172a4ff27d1c0e8a89f6cc3b3a  paper_letter/ieice_template/ieice.cls
+4e2eecf70d4606cd1eb16b9243159d9714960d2d574bbe5ac5cd3f8e6ebda8bd  paper_letter/ieice_template/ieicetr.bst
+a1fbb169d0fc1f2626fc838d22728fe220a51e7d06d4294bb05479f1ce821b5f  paper_letter/references.bib

@@ -7,7 +7,7 @@
 
 Multi-agent communication requires authentication of both parties and control over communication initiation and subsequent requests. SAGA (Security Architecture for Governing Agentic Systems)~\cite{syros2025saga} is a security architecture for AI (artificial intelligence) agents. Its contact policies determine whether a sender may retrieve a receiver's OTK (one-time public key) to obtain an ACT (access control token). Subsequent requests are constrained by the ACT's identity binding, validity period, and request quota.
 
-South et al.~\cite{south2025delegation} argue for authenticated and auditable delegation of authority to AI agents. Prior research has also addressed the verification of access-control policies~\cite{fisler2005margrave} and usage control with mutable authorization attributes~\cite{zhang2005usagecontrol}.
+South et al.~\cite{south2025delegation} argue for authenticated and auditable delegation of authority to AI agents. Prior research has also addressed the verification of access-control policies~\cite{fisler2005margrave} and usage control with mutable authorization attributes~\cite{zhang2005usagecontrol}. More recently, Laws et al.~\cite{laws2026byzantine} study attacks by compromised SAGA Provider components, whereas we examine authorization failures under an uncompromised Provider.
 
 The original SAGA study used ProVerif~\cite{blanchet2016proverif} to analyze agent--Provider authentication, inter-agent authentication, and ACT confidentiality~\cite{syros2025saga}. These properties do not guarantee correct authorization enforcement. Rule selection, OTK issuance and use, and concurrent ACT quota updates require separate analysis.
 

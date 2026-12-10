@@ -5,4 +5,4 @@
 \section{Discussion and Conclusion}
 \label{sec:discussion-conclusion}
 
-The results identify three requirements for secure authorization beyond authentication and ACT confidentiality. First, policy matching must respect rule priorities. Second, for new authorizations, both OTK and ACT issuance should reject nonpositive budgets, and each OTK should be bound to its original requester. For example, the Provider can sign the OTK and the requester's AID together so the receiver can verify the signature and compare the signed AID with the authenticated sender's AID. Third, ACT validation and quota deduction must form a single atomic admission step, with application execution outside the critical section.
+These findings identify three authorization requirements beyond authentication and ACT confidentiality: contact-policy matching must respect rule priorities, OTK consumption must remain consistent with its issuance authorization, and ACT validation and quota deduction must form a single atomic operation. These requirements follow directly from our analysis; designing and formally verifying a repaired protocol is left for future work.
