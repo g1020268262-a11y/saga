@@ -25,7 +25,7 @@ In both forwarding scenarios, Tamarin verifies per-sender issuance limits, one-t
 
 These results show that limiting OTK issuance per sender at $P$ does not ensure that $A$ checks the original requester. $A$ checks the current sender and OTK availability, but not whether $P$ issued the OTK to that sender. When $C$'s budget is zero, $P$ rejects issuance whereas $A$ rejects only negative budgets; combined with the missing original-requester check, this allows $C$ to obtain an ACT using a forwarded OTK.
 
-Reference-implementation experiments~\cite{sagaReferenceImpl2026} reproduce these behaviors: retrieval after quota exhaustion returns HTTP 404 even while an OTK remains available, and under an initial zero budget returns HTTP 403. Yet $C$ obtains ACTs bound to its own PAC using forwarded OTKs, with decrypted metadata matching $A$'s records. $C$ uses two distinct OTKs and triggers two backend calls under quota exhaustion, and uses one OTK with one backend call under a zero budget; each issued ACT has the default initial request quota of 50, reduced to 49 after its first request. Setting only $A$'s budget for $C$ to~$-1$ prevents ACT issuance and backend execution. After the transfer, $C$ completes its requests without further participation by $B$. The Provider counts the forwarded OTKs against $B$'s issuance budget, and $A$ authorizes $C$.
+Reference-implementation experiments~\cite{sagaReferenceImpl2026} reproduce these behaviors: retrieval after quota exhaustion returns HTTP 404 even while an OTK remains available, and under an initial zero budget returns HTTP 403. Yet $C$ obtains ACTs bound to its own PAC using forwarded OTKs, with decrypted metadata matching $A$'s records. $C$ uses two distinct OTKs and triggers two backend calls under quota exhaustion, and uses one OTK with one backend call under a zero budget; each issued ACT has the default initial request quota of 50, reduced to 49 after its first request. Setting only $A$'s budget for $C$ to~$-1$ prevents ACT issuance and backend execution. After the transfer, $C$ completes its requests without further participation by $B$.
 
 \subsection{ACT Quota Violations under Concurrency}
 \label{subsec:act-concurrent-quota}
@@ -34,4 +34,8 @@ TLC identifies a violation of the request-quota safety invariant \texttt{Receive
 
 The counterexample reveals non-atomic ACT validation and quota deduction. The reference implementation checks the ACT and deducts the quota in two separate critical sections protected by the same lock. The deduction step does not recheck the remaining quota; it only clamps the balance at zero. Connections that have passed validation may therefore proceed to application processing after quota exhaustion.
 
+\begingroup
+\clubpenalty=10000\relax
 Experiments on the reference implementation~\cite{sagaReferenceImpl2026} confirm that excess admissions reach the backend for ordinary requests under the controlled execution schedule, without estimating natural trigger probability. After 49 sequential requests against an ACT with an initial quota of 50, 2, 4, and 8 concurrent connections yield 51, 53, and 57 total backend calls, respectively, in all three repetitions per configuration. All nine serial controls yield 50 calls. Every trial ends with zero remaining quota, showing that a nonnegative balance does not guarantee compliance with the authorized request limit.
+\par
+\endgroup

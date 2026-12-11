@@ -1,3 +1,39 @@
+SAGA Letter 投稿验收补记 · 摘要首句调整（2026-12-11）
+以下版本与哈希取代后文旧记录中的对应字段。后文保留以便追溯。
+
+构建基线：my-modification @ a6ca56765142dd6a38553850cac6418ff4ad0e02
+实际构建输入：上述提交加两版 main.tex 中指定的摘要首句调整。
+两版摘要均先说明研究对象，再说明方法。其余摘要、关键词及稿件内容逐字节保留。
+采用两版现有 build.ps1 重新编译，逐页检查均通过。两版各 4 页，TLA+ 加号正常显示。英文第 4 页末条参考文献距版心底边约 2.82 毫米。
+本轮无未定义引用、缺字或 Overfull hbox。中文构建仍有两条 CJK 字体提示及原有第 3.3 节 Underfull hbox（badness 4479）。
+
+英文 PDF：paper_letter/draft_en/main.pdf
+SHA-256：0cc3df45b11942dc0dcdcd0c6e64462b956af7a768d1524e2f3bb027b0df7f28
+中文 PDF：paper_letter/draft_zh/main.pdf
+SHA-256：755afa5d4b30d0836ba4f33d2f182e72eeba2a56b123ccfaca2eb1d36be54328
+references.bib SHA-256：81462168df47e2463398e915d0da6648eb32aef56642239e9eb0e432c0bf35db
+
+本轮实际编译输入 SHA-256
+3c6925448fdc46521eb510760794be38de4507e2aa65877950404bc8341507c8  paper_letter/draft_en/01_introduction.tex
+e01b107b90ee5d168aa1649754f468cae11c54b3bf2eb9f389bfe3c789557ca0  paper_letter/draft_en/02_authorization_workflow_and_objectives.tex
+2a561bd005b804958f3b5f3ff87c295242103ee5a6fec16e2e9650e62602a754  paper_letter/draft_en/03_formal_modeling_and_verification_setup.tex
+976b6272d0196f4530f9b09d1d66c6345536d1de7b01a21ac5132ede38d9617b  paper_letter/draft_en/04_results_and_security_analysis.tex
+bb817cb384635bd16360d11b1410f19ea26debbec10ef54743139db32f3a8d10  paper_letter/draft_en/05_discussion_and_conclusion.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_en/build.ps1
+14464a749aa626940193ab9f459c445a0a3e103d51e70c411df40bc918e8188f  paper_letter/draft_en/main.tex
+7e323534ec384936ac536f20aadbe7b88c9d863654359548e1b70345b5565ce7  paper_letter/draft_zh/01_引言.tex
+2ce5096889abe0b37fcf625c09c46d9bb919aa95dc75689cdd09897e6b3aa973  paper_letter/draft_zh/02_授权流程与分析目标.tex
+468d15240a87769a3507f749d4756f107ee9fbea445ce5dc39cd7c551cc33043  paper_letter/draft_zh/03_形式化建模与验证设置.tex
+7ebe342f7e27bdba0d561fe4439e8e8927d0ab680b8d0ba70241bfac4f9a551b  paper_letter/draft_zh/04_验证结果与安全分析.tex
+d70e9bd7651d68eab7179dc93ebd43dac7ac51c34ca089eb62a629b79906c054  paper_letter/draft_zh/05_讨论与结论.tex
+f9932c2fe557e1271b5643c479f73ed3150596a39eb00e0834c50f74c1fbd54f  paper_letter/draft_zh/build.ps1
+4f18e38e3c20df6eb0e76ba2bad5d0604b0c9619ebedf687cea69dda003eeb73  paper_letter/draft_zh/main.tex
+88f90d1b0cfb896ca92a00a61af01319beca06172a4ff27d1c0e8a89f6cc3b3a  paper_letter/ieice_template/ieice.cls
+4e2eecf70d4606cd1eb16b9243159d9714960d2d574bbe5ac5cd3f8e6ebda8bd  paper_letter/ieice_template/ieicetr.bst
+81462168df47e2463398e915d0da6648eb32aef56642239e9eb0e432c0bf35db  paper_letter/references.bib
+
+──────────────── 之前的验收记录 ────────────────
+
 SAGA Letter 最终定点微调与投稿验收 · 当前记录
 核查日期：2026-12-11（Asia/Shanghai）
 状态：双语编译与版面验收通过；作者确认及最终提交冻结待完成。
